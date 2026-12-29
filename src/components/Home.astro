@@ -49,5 +49,11 @@ const phases=[
 <p>{t('官网源码采用 Apache-2.0。自研产品代码计划采用相同许可。第三方组件保留各自的许可，品牌标识另行管理。','Website code is licensed under Apache-2.0. We plan the same for original product code. Third-party licenses and brand terms apply separately.')}</p>
 <div class="actions"><a class="primary" href={repo+'/issues'}>{t('提交使用场景','Share a use case')} ↗</a><a href={repo+'/blob/main/LICENSE'}>{t('阅读许可','Read license')} ↗</a></div></div></div></section>
 </main>
-<footer class="wrap bar"><span>© 2026 EonLociDB contributors</span><a href={repo+'/blob/main/BRAND.md'}>{t('品牌指南','Brand guide')} ↗</a><a href="#top">{t('回到顶部','Back to top')} ↑</a></footer>
+<footer class="wrap bar">
+  <span>© 2026 EonLociDB contributors</span>
+  <span>{t('数据库与官网维护者：郭涛','Database and website maintainer: 郭涛 (Guo Tao)')} · <a href="mailto:guotao3s@163.com">guotao3s@163.com</a></span>
+  <a href={repo+'/blob/main/BRAND.md'}>{t('品牌指南','Brand guide')} ↗</a>
+  <a href="#top">{t('回到顶部','Back to top')} ↑</a>
+</footer>
+<style>footer.bar{flex-wrap:wrap;gap:12px 22px}footer span a{display:inline-block;color:var(--mint)}</style>
 </body></html>
