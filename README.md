@@ -8,9 +8,9 @@
 
 [数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [开发路线图 / Roadmap](ROADMAP.md) · [Apache-2.0](LICENSE)
 
-> **当前状态** · 这里发布官网和交互示例的源代码。数据库还在开发中，尚无安装包。下方命令只启动网站。
+> **当前状态** · 这里发布官网和交互示例的源代码。数据库已提供 Windows x64 便携预览包。下方命令只启动网站。
 >
-> **Status** · This repository contains the website and interactive example. The database is in development. The commands below run the website only.
+> **Status** · This repository contains the website and interactive example. A Windows x64 database alpha is available. The commands below run the website only.
 
 ## 从一次查询开始
 
@@ -111,3 +111,5 @@ The existing Pages URL remains the default. Test a root build with SITE_URL=http
 Page counting is off by default. Configure PUBLIC_STATS_ENDPOINT only for a reviewed HTTPS counter. Visitors can opt in or revoke on Subscribe. Only the pathname is posted. Respect DNT/GPC, disable raw logging, restrict allowed origins and document retention.
 
 Optional counter for a separately managed host: build the site, set COUNTS_FILE to a private writable JSON path outside dist, then run node scripts/count.mjs. The service binds to localhost port 8174. Reverse-proxy POST /count with HTTPS, no access logs and rate limiting. It accepts only known paths from the configured origin and keeps daily totals, pruning older entries on the next counted visit after 30 days. This service is not deployed by Pages.
+
+数据库预览和网站实验独立固定版本。databaseCommit 跟踪 Alpha，labCommit 指向旧版七条记录的查询示例。The Windows alpha and browser sample use separate pinned commits.

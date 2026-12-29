@@ -4,10 +4,12 @@ const json=path=>JSON.parse(readFileSync(path,'utf8'))
 const release=json('src/release.json')
 assert.equal(release.websiteVersion,json('package.json').version,'Site versions differ')
 assert.match(release.websiteVersion,/^\d+\.\d+\.\d+$/)
-assert.match(release.databaseVersion,/^\d+\.\d+\.\d+-dev\.\d+$/)
+assert.match(release.databaseVersion,/^\d+\.\d+\.\d+-alpha\.\d+$/)
 assert.match(release.databaseCommit,/^[a-f0-9]{40}$/)
-assert.equal(release.stage,'development')
-assert.deepEqual(release.packages,[])
+assert.equal(release.stage,'alpha')
+assert.equal(release.packages.length,1)
+assert.match(release.packages[0].sha256,/^[a-f0-9]{64}$/)
+assert(release.packages[0].url.includes('/v'+release.databaseVersion+'/'))
 if(process.argv.includes('--remote')){
  const options={signal:AbortSignal.timeout(30000)}
  let manifest

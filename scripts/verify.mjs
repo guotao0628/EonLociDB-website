@@ -34,10 +34,10 @@ for(const lang of ['','en/'])for(const part of paths){
   'hreflang="en" href="'+base+'en/'+part+'"','hreflang="x-default" href="'+base+part+'"',
   'id="locale" href="'+prefix+(lang?'':'en/')+part+'"']
  assert(map.includes('<loc>'+base+lang+part+'</loc>'))
- if(!part)tokens.push(lang?'PRE-RELEASE':'产品尚未发布','46 mm','B + C','EonLoci Studio','EonLoci MCP','id="plan"','16:00')
+ if(!part)tokens.push(lang?'PRE-RELEASE':'ALPHA 预览版','46 mm','B + C','EonLoci Studio','EonLoci MCP','id="plan"','16:00')
  if(part==='lab/'||part==='maps/')tokens.push('Rust / WASM','rain.csv')
  if(part==='api/')tokens.push('receipt_get','eonloci-cli example')
- if(part==='downloads/')tokens.push('source.zip','SHA256SUMS')
+ if(part==='downloads/')tokens.push('source.zip','SHA256SUMS',release.packages[0].url,release.packages[0].sha256)
  if(part==='community/')tokens.push('/discussions','case.yml')
  if(part==='agents/')tokens.push('observations_query','receipt_get')
  if(part==='docs/')tokens.push('/v1/query','/v1/datasets','/v1/receipts/')
@@ -45,7 +45,7 @@ for(const lang of ['','en/'])for(const part of paths){
  if(part==='family/')tokens.push('EonLoci Maps','EonLoci Studio','EonLoci MCP','EonLoci CLI')
  if(part==='search/')tokens.push('type="search"',(lang?'en':'zh')+'-search.json')
  if(part==='license/')for(const repo of [db,db+'-website'])for(const name of ['LICENSE','NOTICE'])tokens.push(repo+'/blob/main/'+name)
- if(part==='quickstart/')tokens.push(release.databaseCommit,'cargo build','cargo test','cargo run','B 16:00 46 mm','C 16:00 32 mm')
+ if(part==='quickstart/')tokens.push(release.labCommit,'cargo build','cargo test','cargo run','B 16:00 46 mm','C 16:00 32 mm')
  if(part==='architecture/')tokens.push('class="layers"', 'ARCHITECTURE.md')
  if(part==='roadmap/')tokens.push('P0','P1','P2','BACKLOG.md',...(lang?['Available','In development','Planned']:['已实现','开发中','规划中']))
  for(const token of tokens)assert(html.includes(token),lang+part+' missing '+token)

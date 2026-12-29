@@ -6,13 +6,16 @@ import {mkdtempSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 import assert from 'node:assert/strict'
 const release=JSON.parse(readFileSync('src/release.json'))
-const sha=release.databaseCommit
+const sha=release.labCommit
 const repo=resolve(process.argv[2]||'../database')
 const git=(...args)=>execFileSync('git',['-C',repo,...args])
 const source=path=>git('show',sha+':'+path).toString()
 const dir=mkdtempSync(join(tmpdir(),'eonloci-lab-'))
 const out='public/files/'
 mkdirSync(out,{recursive:true})
+const alphaCli=git('show',release.databaseCommit+':apps/eonloci-cli/src/main.rs').toString()
+const help=alphaCli.match(/println!\("(eonloci-cli \[--db[\s\S]*?)"\);/)[1]
+writeFileSync('src/data/cli.json',JSON.stringify({commit:release.databaseCommit,help},null,2)+'\n')
 const domain=source('crates/eonloci-domain/src/lib.rs')
 const cli=source('apps/eonloci-cli/src/main.rs')
 const contract=source('docs/DATA_AND_API.md')

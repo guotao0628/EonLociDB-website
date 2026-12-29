@@ -2,8 +2,11 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 const lab=JSON.parse(readFileSync('src/data/lab.json'))
+const cli=JSON.parse(readFileSync('src/data/cli.json'))
+assert.equal(cli.commit,JSON.parse(readFileSync('src/release.json')).databaseCommit)
+assert(cli.help.includes('verify RECEIPT'))
 const read=name=>readFileSync('public/files/'+name)
-assert.equal(lab.api.commit,JSON.parse(readFileSync('src/release.json')).databaseCommit)
+assert.equal(lab.api.commit,JSON.parse(readFileSync('src/release.json')).labCommit)
 assert.deepEqual(lab.api,JSON.parse(read('reference.json')))
 assert.equal(lab.bench.medianMs,[...lab.bench.samples].sort((a,b)=>a-b)[5])
 assert.deepEqual(JSON.parse(read('results.json')),{...lab.bench,commit:lab.api.commit})
