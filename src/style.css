@@ -46,3 +46,44 @@ h3{font-size:22px;margin:14px 0 6px;line-height:1.4}.family p,.step p{font-size:
 @media(max-width:800px){nav{display:none}.hero,.split{grid-template-columns:1fr;gap:30px}.hero{padding-top:56px}.scene{width:100%;max-width:580px;margin:auto}.words p{font-size:16px}.bar{min-height:68px;font-size:13px;flex-wrap:wrap;gap:10px}.logo{font-size:19px}.logo img{width:29px;margin-right:6px}.tools{gap:12px}.tools>a:nth-child(2){padding:5px 9px}.block{padding:52px 0}.actions{margin-top:24px;gap:16px;font-size:14px}.pin{height:54px}.step{grid-template-columns:1fr;gap:10px}.plot{mask-image:none}}
 @media(max-width:550px){.family{grid-template-columns:1fr}.family article{padding-top:18px}.family h3{margin:5px 0}.hero{padding-bottom:40px}h1{font-size:15vw}.actions .primary{padding:11px 14px}.times button{padding:9px}.logo{font-size:18px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+.skip{position:absolute;left:1rem;top:-100px;padding:10px;background:#102b3e;z-index:10}
+.skip:focus{top:1rem}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+em{display:inline-block;color:#9debd9;font:500 13px/1.5 "Segoe UI",sans-serif;padding:2px 9px;border:1px solid #32655e;border-radius:20px;vertical-align:middle}
+.family em{margin:5px 0 5px 10px}
+.scene strong{color:#ffbc85}
+.guide{max-width:980px;min-height:65vh;padding-top:60px}
+.guide h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.03em;line-height:1.2}
+.guide>p{max-width:780px;margin-bottom:32px;font-size:18px}
+.guide h2{font-size:clamp(19px,2vw,24px);margin:0}
+.guide .step{padding:30px 0}
+.guide .step>div{min-width:0}
+.guide a:not(.primary){color:var(--mint)}
+.guide .step .actions{margin-top:14px}
+.guide pre{padding:16px 20px;background:#081a28;border:1px solid var(--line);border-left:3px solid var(--mint);border-radius:6px;overflow:auto;font:14px/1.9 Consolas,monospace;color:#cdf8ed}
+.docgrid,.milestones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.milestones{grid-template-columns:repeat(3,minmax(0,1fr))}
+.docgrid a,.milestones>div,.layers li{border:1px solid #244351;border-radius:12px;background:#0b1f2dc9;padding:24px}
+.docgrid a:hover{border-color:var(--mint)}
+.milestones b{display:block;margin-top:10px}
+figure{margin:32px 0 40px}
+figcaption{color:var(--mint)}
+.layers{list-style:none;padding:0}
+.layers li{position:relative;display:grid;grid-template-columns:36% 1fr;align-items:center;gap:12px;margin-top:36px}
+.layers li:first-child{margin-top:16px}
+.layers li+li:before{content:"↓   ↑";white-space:pre;position:absolute;top:-34px;left:16%;color:var(--mint)}
+.layers li:nth-child(3){border-color:#438c84;background:#103339}
+.layers p{margin:0}
+.layers small{text-align:left;color:var(--mint);margin:0 0 6px}
+@media(max-width:800px){.guide{padding-top:40px}.docgrid,.milestones,.layers li{grid-template-columns:1fr}.guide>p{font-size:16px}.guide pre{padding:12px;font-size:13px}.milestones>div{padding:16px}.guide .step{padding:22px 0}}
+
+@media(max-width:550px){
+ .hero{padding-top:30px;gap:12px}
+ .hero h1{margin:15px 0 8px}
+ .words p{margin-top:14px;line-height:1.65}
+ .words .actions{margin-top:18px;gap:12px}
+ .scene .plot{width:min(100%,305px);margin:auto}
+ .scene .data{margin-top:0;gap:4px;padding:6px 10px}
+ .times button{padding:10px 8px}
+}

@@ -1,6 +1,6 @@
 {
   "name": "eonloci-website",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.25.0",
@@ -8,9 +8,10 @@
     "node": ">=24.0.0"
   },
   "scripts": {
+    "version:check": "node scripts/version.mjs",
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro build && node scripts/verify.mjs",
+    "build": "node scripts/version.mjs && astro build && node scripts/verify.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

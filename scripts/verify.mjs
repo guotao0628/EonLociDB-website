@@ -2,9 +2,27 @@ import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
 const db='https://github.com/guotao0628/EonLociDB'
 const prefix='/EonLociDB-website/'
-for(const lang of ['','en/'])for(const part of ['','about/','scenarios/','release/']){
+const base='https://guotao0628.github.io'+prefix
+const release=JSON.parse(readFileSync('src/release.json','utf8'))
+assert.deepEqual(JSON.parse(readFileSync('dist/api/release.json','utf8')),release)
+const map=readFileSync('dist/sitemap.xml','utf8')
+assert(readFileSync('dist/robots.txt','utf8').includes('Sitemap: '+base+'sitemap.xml'))
+const paths=['','about/','scenarios/','release/','quickstart/','docs/','architecture/','license/','roadmap/']
+assert.equal(map.split('<loc>').length-1,paths.length*2)
+for(const lang of ['','en/'])for(const part of paths){
  const html=readFileSync('dist/'+lang+part+'index.html','utf8')
- for(const token of ['EonLociDB', 'href="'+db+'"','href="'+db+'-website"',db+'/blob/main/LICENSE','mailto:guotao3s@163.com',prefix+lang+'#plan',prefix+'mark.svg',...part?[]:[lang?'PRE-RELEASE':'产品尚未发布','Apache-2.0',db+'/blob/main/ROADMAP.md',db+'/blob/main/docs/BACKLOG.md','P0','P1','P2','EonLoci Studio','EonLoci MCP']])assert(html.includes(token),token)
+ const tokens=['EonLociDB','href="'+db+'"','href="'+db+'-website"','mailto:guotao3s@163.com',prefix+'mark.svg',
+  'v'+release.websiteVersion,'v'+release.databaseVersion,'<html lang="'+(lang?'en':'zh-CN')+'"',
+  'rel="canonical" href="'+base+lang+part+'"','hreflang="zh-CN" href="'+base+part+'"',
+  'hreflang="en" href="'+base+'en/'+part+'"','hreflang="x-default" href="'+base+part+'"',
+  'id="locale" href="'+prefix+(lang?'':'en/')+part+'"']
+ assert(map.includes('<loc>'+base+lang+part+'</loc>'))
+ if(!part)tokens.push(lang?'PRE-RELEASE':'产品尚未发布','46 mm','B + C','EonLoci Studio','EonLoci MCP','id="plan"','16:00')
+ if(part==='license/')for(const repo of [db,db+'-website'])for(const name of ['LICENSE','NOTICE'])tokens.push(repo+'/blob/main/'+name)
+ if(part==='quickstart/')tokens.push(release.databaseCommit,'cargo build','cargo test','cargo run','B 16:00 46 mm','C 16:00 32 mm')
+ if(part==='architecture/')tokens.push('class="layers"', 'ARCHITECTURE.md')
+ if(part==='roadmap/')tokens.push('P0','P1','P2','BACKLOG.md',...(lang?['Available','In development','Planned']:['已实现','开发中','规划中']))
+ for(const token of tokens)assert(html.includes(token),lang+part+' missing '+token)
  for(const [,link] of html.matchAll(/(?:href|src|component-url|renderer-url)="([^"]+)"/g)){
   if(link.startsWith('#'))assert(html.includes('id="'+link.slice(1)+'"'),link)
   if(!link.startsWith('/'))continue
@@ -22,4 +40,4 @@ for(const lang of ['','en/'])for(const part of ['','about/','scenarios/','releas
  assert(!/GeoAgent/.test(html.replace(links[0][0],'')))
  assert(!/D:\\Workbook|localhost:/.test(html))
 }
-console.log('Eight bilingual pages, status, links, anchors and assets passed.')
+console.log('18 pages, SEO, versions, status, links, anchors and assets passed.')

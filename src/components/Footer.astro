@@ -1,11 +1,21 @@
 ---
 const {en}=Astro.props
+import release from '../release.json'
+import {website,db} from '../site'
+const root=import.meta.env.BASE_URL+(en?'en/':'')
 const geo='https://guotao0628.github.io/GeoAgent-Studio/'+(en?'en/':'')
 ---
 <footer class="wrap">
   <div class="related">
     <span>{en?'Related project':'关联项目'}</span>
     <a href={geo}>GeoAgent Studio {en?'(now GeoAgentBuddy)':'（现名 GeoAgentBuddy）'} ↗</a>
+  </div>
+  <div class="related resources">
+    <a href={root+'architecture/'}>{en?'Architecture':'技术架构'}</a>
+    <a href={root+'license/'}>{en?'License':'开源协议'}</a>
+    <a href={db}>{en?'Database source':'数据库源码'} ↗</a>
+    <a href={website}>{en?'Website source':'官网源码'} ↗</a>
+    <a href={root+'release/'}>{en?'Website':'官网'} v{release.websiteVersion} · {en?'Database preview':'数据库预览'} v{release.databaseVersion}</a>
   </div>
   <div class="bar">
     <span>© 2026 EonLociDB contributors</span>
@@ -18,7 +28,7 @@ const geo='https://guotao0628.github.io/GeoAgent-Studio/'+(en?'en/':'')
 footer{font-size:15px}
 .bar,.related{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;padding:18px 0}
 .related{border-block:1px solid var(--line)}
-.related a,span a{color:var(--mint)}
+.resources{border-top:0}.related a,span a{color:var(--mint)}
 a:hover{text-decoration:underline}
 @media(max-width:550px){footer{font-size:13px}.related{gap:6px}}
 </style>

@@ -67,3 +67,11 @@ Original website and database code is licensed under Apache-2.0. Third-party com
 ## 维护者 · Maintainer
 
 [郭涛 · Guo Tao](MAINTAINERS.md) · [guotao3s@163.com](mailto:guotao3s@163.com)
+
+## 官网发布检查 · Website release checks
+
+[快速开始](https://guotao0628.github.io/EonLociDB-website/quickstart/) · [Docs](https://guotao0628.github.io/EonLociDB-website/en/docs/) · [架构](https://guotao0628.github.io/EonLociDB-website/architecture/) · [路线图](https://guotao0628.github.io/EonLociDB-website/roadmap/) · [许可](https://guotao0628.github.io/EonLociDB-website/license/)
+
+官网发版时同步更新 package.json 和 src/release.json 中的官网版本。数据库版本来自已验证提交的 Cargo.toml，独立维护。升级基线时重新运行快速开始并核对输出。运行 pnpm version:check 做本地校验，CI 用 node scripts/version.mjs --remote 复核公开提交。pnpm build 检查双语路由、站点地图、版本、锚点和关键文案。
+
+Keep the website version in package.json and src/release.json in sync. Pin the verified database commit separately and repeat the quick start when changing it. CI checks the public Cargo manifest before deployment. [Release metadata](https://guotao0628.github.io/EonLociDB-website/api/release.json) tracks both versions.

@@ -1,0 +1,28 @@
+---
+import Nav from './Nav.astro'
+import Footer from './Footer.astro'
+import '../style.css'
+interface Props {en:boolean;title:string;desc:string;slug?:string}
+const {en,title,desc,slug=''}=Astro.props
+const base=import.meta.env.BASE_URL
+const url=(locale:string)=>new URL(base+locale+slug,Astro.site)
+---
+<!doctype html>
+<html lang={en?'en':'zh-CN'}>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title}</title>
+<meta name="description" content={desc}/>
+<link rel="icon" href={base+'mark.svg'}/>
+<link rel="canonical" href={url(en?'en/':'')}/>
+<link rel="alternate" hreflang="zh-CN" href={url('')}/>
+<link rel="alternate" hreflang="en" href={url('en/')}/>
+<link rel="alternate" hreflang="x-default" href={url('')}/>
+</head>
+<body id="top">
+<a class="skip" href="#content">{en?'Skip to content':'跳至正文'}</a>
+<Nav en={en} slug={slug}/>
+<main id="content"><slot/></main>
+<Footer en={en}/>
+</body>
+</html>
