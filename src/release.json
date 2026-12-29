@@ -1,17 +1,17 @@
 {
-  "websiteVersion": "0.4.0",
-  "databaseVersion": "0.1.0-alpha.1",
-  "databaseCommit": "df0c2db1bad2db9921389b0c93ce4a5868248969",
+  "websiteVersion": "0.4.1",
+  "databaseVersion": "0.1.0-alpha.2",
+  "databaseCommit": "45c1910d7ca1911587b510d59ae03923fd76f8bf",
   "stage": "alpha",
   "packages": [
     {
       "platform": "windows-x86_64",
       "signed": false,
-      "url": "https://github.com/guotao0628/EonLociDB/releases/download/v0.1.0-alpha.1/EonLociDB-v0.1.0-alpha.1-windows-x86_64.zip",
-      "size": 1377517,
-      "sha256": "2712fb8ac7b6fb30e27e8573813bdc204072bab7844b32ab71931abde39cf374",
-      "checksums": "https://github.com/guotao0628/EonLociDB/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt",
-      "name": "EonLociDB-v0.1.0-alpha.1-windows-x86_64.zip"
+      "url": "https://github.com/guotao0628/EonLociDB/releases/download/v0.1.0-alpha.2/EonLociDB-v0.1.0-alpha.2-windows-x86_64.zip",
+      "size": 1417672,
+      "sha256": "8e0493d42d11acfff662456a925c741d44dfaac8674393a1eead539c54c49724",
+      "checksums": "https://github.com/guotao0628/EonLociDB/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt",
+      "name": "EonLociDB-v0.1.0-alpha.2-windows-x86_64.zip"
     }
   ],
   "labVersion": "0.1.0-dev.1",

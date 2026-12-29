@@ -6,7 +6,7 @@ export function feed(en:boolean):APIRoute{
  return ({site})=>{
   const root=new URL(import.meta.env.BASE_URL+(en?'en/':''),site).href
   const items=[
-   ['changelog/#v040','EonLociDB website v0.4.0',en?'Rust WASM playground, map, downloads, API reference and benchmarks.':'Rust WASM 实验、地图、下载、接口参考与性能基准。'],
+   ['changelog/#v'+release.websiteVersion.replaceAll('.',''),'EonLociDB website v'+release.websiteVersion,en?'Verified downloads and release notes for v'+release.databaseVersion:'更新 v'+release.databaseVersion+' 的下载与发行说明。'],
    ...posts(en).map(([id,title,a,b])=>['blog/#'+id,title,a+' '+b]),
    ['release/','EonLociDB v'+release.databaseVersion,(en?'Verified source ':'验证基线 ')+release.databaseCommit]
   ]

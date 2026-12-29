@@ -38,10 +38,11 @@ const layers=[
 <figure><figcaption>{t('目标架构 · 请求向下传递，结果与来源向上返回','Target architecture · Requests flow down, results and sources return up')}</figcaption>
 <ol class="layers">{layers.map(([layer,name,desc])=><li><div><small>{layer}</small><h2>{name}</h2></div><p>{desc}</p></li>)}</ol></figure>
 <h2>{t('用一次查询串起数据流','Trace one query')}</h2>
-<p>{t('流域边界 + 16:00 + 小时雨量 > 30 mm → 检查访问范围 → 筛选观测 → 返回 B、C 两站。单机预览支持查询与回执复算，网络服务与智能体权限集成仍在规划。','Watershed + 16:00 + hourly rain above 30 mm → check scope → filter observations → return B and C. The local alpha supports queries and receipt replay. Network access and agent authorization are planned.')}</p>
+<p>{t('流域边界 + 16:00 + 小时雨量 > 30 mm → 检查访问范围 → 筛选观测 → 返回 B、C 两站。单机预览支持查询与回执复算，网络服务与智能体权限集成仍在规划。','Watershed + 16:00 + hourly rain above 30 mm → check scope → filter observations → return B and C. The local CLI supports queries and receipt replay. Network access and agent authorization are planned.')}</p>
 <div class="actions"><a href={notes+'ARCHITECTURE.md'}>{t('架构设计','Architecture notes')} ↗</a><a href={notes+'docs/TECHNICAL_ROADMAP.md'}>{t('内核技术路线','Engine design')} ↗</a></div></>}
 {(slug==='roadmap'||slug==='release')&&<>
 <div class="milestones">{[t('离线 CLI 与模拟观测','Offline CLI and fixtures'),t('单机 Rust 内核的性能优化','Local engine optimization'),t('MCP 与桌面核验','MCP and desktop review')].map((title,i)=><div><em>{status(en)[i]}</em><b>{title}</b></div>)}</div>
+<p>{t('查询按时间和空间范围选读数据页。用 --plan scan 对照查询摘要，用 doctor 检查完整活动页集。','Queries select pages by time and area. Compare digests with --plan scan and check all active pages with doctor.')} <a href={notes+'docs/VERSIONING.md'}>{t('版本更新规约','Version policy')} ↗</a></p>
 <p>{t('验证基线','Verified source')} · <a href={db+'/tree/'+ref}>v{release.databaseVersion} / {ref.slice(0,7)} ↗</a></p></>}
 {slug==='roadmap'&&<>
 {phases(en).map(([name,body,gate],i)=><section id={'p'+i} class="step"><span class="label">P{i}</span><div><h2>{name} <em>{status(en)[i?2:0]}</em></h2><p>{body}</p><p><strong>{t('验收目标','Acceptance target')} · </strong>{gate}</p></div></section>)}

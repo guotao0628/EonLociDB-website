@@ -1,4 +1,5 @@
 ---
+import release from '../release.json'
 import Layout from './Layout.astro'
 import {phases,status} from '../site'
 import Scene from './Scene.vue'
@@ -22,7 +23,7 @@ const family=[
 ---
 <Layout en={en} title={title} desc={desc}>
 <section class="wrap hero">
-<div class="words"><div class="label"><i></i>{t('开源预览版  /  v0.1.0-alpha.1','OPEN SOURCE  /  ALPHA 1')}</div>
+<div class="words"><div class="label"><i></i>{t(release.stage==='stable'?'开源正式版':'开源预览版','OPEN SOURCE')} / {release.stage.toUpperCase()} / v{release.databaseVersion}</div>
 <h1>EonLoci<span>DB</span></h1>
 <h2>{t('面向智能体的时空数据库','A spatiotemporal database for AI agents')}</h2>
 <p>{desc}</p>

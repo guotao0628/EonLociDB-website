@@ -34,7 +34,7 @@ for(const lang of ['','en/'])for(const part of paths){
   'hreflang="en" href="'+base+'en/'+part+'"','hreflang="x-default" href="'+base+part+'"',
   'id="locale" href="'+prefix+(lang?'':'en/')+part+'"']
  assert(map.includes('<loc>'+base+lang+part+'</loc>'))
- if(!part)tokens.push(lang?'ALPHA':'预览版','46 mm','B + C','EonLoci Studio','EonLoci MCP','id="plan"','16:00')
+ if(!part)tokens.push(release.stage.toUpperCase(),lang?'OPEN SOURCE':release.stage==='stable'?'开源正式版':'开源预览版','46 mm','B + C','EonLoci Studio','EonLoci MCP','id="plan"','16:00')
  if(part==='lab/'||part==='maps/')tokens.push('Rust / WASM','rain.csv')
  if(part==='api/')tokens.push('receipt_get','eonloci-cli example')
  if(part==='downloads/')tokens.push('source.zip','SHA256SUMS',release.packages[0].url,release.packages[0].sha256)
