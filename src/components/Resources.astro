@@ -1,4 +1,5 @@
 ---
+import {records as samples} from '../data/cli-0.1.0.json'
 import {db,website} from '../site'
 import {resources,posts} from '../resources'
 import release from '../release.json'
@@ -20,7 +21,7 @@ const max=Math.max(...bench.samples)
 ---
 {['downloads','release','quickstart'].includes(slug)&&<section class="note">
 <h2>Windows x64 · v{release.databaseVersion}</h2>
-<p>{t('未签名便携预览包，仅在可信单机上使用可重建数据。核对摘要后解压，用 PowerShell 7 运行 portable-check.ps1。无需安装 Rust。Linux 仅验证了源码构建。','Unsigned portable preview for reproducible data on a trusted machine. Verify the digest, extract and run portable-check.ps1 in PowerShell 7. No Rust installation is needed. Linux is source-tested only.')}</p>
+<p>{t('未签名便携包，仅在可信单机上使用可重建数据。核对摘要后解压，用 PowerShell 7 运行 portable-check.ps1。无需安装 Rust。Linux 仅验证了源码构建。','Unsigned portable CLI for reproducible data on a trusted machine. Verify the digest, extract and run portable-check.ps1 in PowerShell 7. No Rust installation is needed. Linux is source-tested only.')}</p>
 <div class="actions"><a class="primary" href={win.url}>{t('下载便携包','Portable ZIP')} ↓</a><a href={win.checksums}>SHA256SUMS.txt ↗</a><a href={db+'/releases/tag/v'+release.databaseVersion}>{t('发行说明','Release notes')} ↗</a><a href={db+'/tree/'+release.databaseCommit}>{t('版本源码','Source code')} ↗</a></div>
 <p>{win.size.toLocaleString('en-US')} B · SHA-256 · <code>{win.sha256}</code></p>
 <pre tabindex="0">Get-FileHash {win.name} -Algorithm SHA256</pre>
@@ -34,6 +35,12 @@ const max=Math.max(...bench.samples)
 <div class="actions"><a href={root+(slug==='maps'?'lab/':'maps/')}>{slug==='maps'?t('查询实验','Playground'):t('打开地图','Open map')} →</a><a href={files+'rain.csv'} download>CSV ↓</a><a href={source+'crates/eonloci-domain/src/lib.rs'}>Query::select ↗</a></div>
 </section></>}
 {slug==='benchmarks'&&<>
+<h2>{t('单机 CLI v0.1.0 · 1% 时间窗','Local CLI v0.1.0 · 1% time window')}</h2>
+<p>{t('Windows x64，Rust 1.100.0，Release 构建。每组导入合成 CSV 后新开只读进程，执行时间索引查询，摘要均与全扫描相同。每组仅一次，未清空系统缓存。页数统计数据页缓存未命中次数，不代表物理磁盘读取次数。','Windows x64, Rust 1.100.0, release build. Each synthetic CSV import was queried in a fresh reader process using the time plan. All digests matched full scans. One run per case with OS caches retained. Reads count data-page cache misses, not physical disk operations.')}</p>
+<div style="overflow-x:auto"><table><thead><tr>{[t('观测数','Rows'),t('站点分布','Stations'),t('读取 / 总页','Reads / pages'),t('解码行','Decoded'),t('耗时','Elapsed')].map(h=><th>{h}</th>)}</tr></thead>
+<tbody>{samples.map(({rows,clustered,stats,open_query_ms})=><tr><td>{rows.toLocaleString('en-US')}</td><td>{clustered?t('集中','Skewed'):t('随机','Random')}</td><td>{stats.operators[0].pages} / {stats.database_pages}</td><td>{stats.loaded_rows}</td><td>{open_query_ms} ms</td></tr>)}</tbody></table></div>
+<div class="actions"><a href={base+'api/cli-0.1.0.json'} download>{t('原始数据','Raw results')} ↓</a><a href={db+'/blob/v0.1.0/apps/eonloci-cli/examples/p0_import.rs'}>p0_import.rs ↗</a></div>
+<h2>{t('Rust WASM · 七条固定记录','Rust WASM · Seven fixed records')}</h2><p>{t('仅测 Node.js 调用筛选函数，不含启动、下载、存储、网络和绘图。','Measures Node.js filter calls only. Startup, download, storage, network and rendering are excluded.')}</p>
 <div class="metric"><strong>{bench.medianMs} ms</strong> · {t('每轮 10 万次调用的中位数','Median per 100,000 calls')}</div>
 <figure><figcaption>{t('11 轮耗时（毫秒）','11 timed batches (ms)')}</figcaption>
 <ol class="samples">{bench.samples.map((ms,i)=><li><span>{i+1}</span><meter min="0" max={max} value={ms} aria-label={t('第','Batch ')+(i+1)+t('轮','')}></meter><b>{ms}</b></li>)}</ol></figure>

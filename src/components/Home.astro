@@ -12,7 +12,7 @@ const root=base+(en?'en/':'')
 const db='https://github.com/guotao0628/EonLociDB'
 const repo='https://github.com/guotao0628/EonLociDB-website'
 const title=t('EonLociDB · 时空智能体数据库','EonLociDB · Spatiotemporal database for AI agents')
-const desc=t('在本地导入雨量站记录，按流域和时间筛选，重启后用回执复查结果。首个 Windows x64 预览版现已提供下载。','Import rainfall observations, filter by watershed and time, then replay a receipt after restarting. Try the Windows x64 preview.')
+const desc=t('在本地导入雨量站记录，按流域和时间筛选，重启后用回执复查结果。Windows x64 单机 CLI 已开放下载。','Import rainfall observations, filter by watershed and time, then replay a receipt after restarting. Download the Windows x64 CLI.')
 const family=[
  ['DB',t('时空数据库','Spatiotemporal database'),t('组合空间范围、时间窗口和数值条件，返回匹配事件和来源。','Combine geometry, time windows and numeric filters to find events with sources.')],
  ['Studio',t('桌面工作台','Desktop workbench'),t('在地图上选区，沿时间轴对比观测，在表格中检查结果。','Select an area, compare observations over time and inspect results in a table.')],
@@ -27,7 +27,7 @@ const family=[
 <h1>EonLoci<span>DB</span></h1>
 <h2>{t('面向智能体的时空数据库','A spatiotemporal database for AI agents')}</h2>
 <p>{desc}</p>
-<div class="actions"><a class="primary" href={root+'release/'}>{t('下载预览版','Get the preview')} →</a><a href={root+'quickstart/'}>{t('快速开始','Quick start')}</a><a href={root+'docs/'}>{t('阅读文档','Read docs')}</a><a href={db}>{t('查看源码','View source')} ↗</a></div>
+<div class="actions"><a class="primary" href={root+'release/'}>{t('下载单机版','Get the CLI')} →</a><a href={root+'quickstart/'}>{t('快速开始','Quick start')}</a><a href={root+'docs/'}>{t('阅读文档','Read docs')}</a><a href={db}>{t('查看源码','View source')} ↗</a></div>
 </div>
 <Scene client:load en={en}><Terrain/></Scene>
 </section>
@@ -44,7 +44,7 @@ const family=[
 <h3><a href={root+'family/#'+name.toLowerCase()}>EonLoci{name==='DB'?'':' '}{name}</a></h3><b>{title}</b><em>{status(en)[[0,2,0,0,2][i]]}{i===3?t(' · 本地',' · local'):''}</em><p>{text}</p>
 </article>)}</div>
 <div class="actions"><a href={root+'family/'}>{t('产品家族','Meet the family')} →</a><a href={root+'agents/'}>{t('智能体与证据','Agents and evidence')} →</a><a href={root+'ecosystem/'}>{t('产品生态','Ecosystem')} →</a><a href={root+'compare/'}>{t('技术对比','Compare')} →</a></div></div></section>
-<section class="wrap block split" id="plan"><div><div class="label">02 / ROADMAP</div><h2>{t('开发路线图','Development roadmap')}</h2><p>{t('P0 开放单机 CLI 预览。并发事务、智能体检索和桌面工作台属于后续阶段。','P0 ships a local CLI preview. Concurrent transactions, agent tools and desktop review are planned.')}</p><div class="actions"><a class="primary" href={root+'roadmap/'}>{t('完整路线图','Full roadmap')} ↗</a><a href={db+'/blob/main/docs/BACKLOG.md'}>{t('开发清单','Task list')} ↗</a></div></div>
+<section class="wrap block split" id="plan"><div><div class="label">02 / ROADMAP</div><h2>{t('开发路线图','Development roadmap')}</h2><p>{t('P0 已交付单机 CLI。并发事务、智能体检索和桌面工作台属于后续阶段。','P0 ships a local CLI. Concurrent transactions, agent tools and desktop review are planned.')}</p><div class="actions"><a class="primary" href={root+'roadmap/'}>{t('完整路线图','Full roadmap')} ↗</a><a href={db+'/blob/main/docs/BACKLOG.md'}>{t('开发清单','Task list')} ↗</a></div></div>
 <div>{phases(en).map(([title,body],i)=><article class="step"><div class="label">P{i}</div><div><h3>{title} <em>{status(en)[i===0?0:2]}</em></h3><p>{body}</p></div></article>)}</div></section>
 <section class="block" id="source"><div class="wrap split"><div><div class="label">03 / APACHE-2.0</div><h2>{t('开源与参与','Open source')}</h2></div><div>
 <p>{t('数据库和官网的自研代码均采用 Apache-2.0。第三方组件保留各自的许可，品牌标识另行管理。','Original database and website code is licensed under Apache-2.0. Third-party components retain their licenses. Separate brand guidelines apply.')}</p>

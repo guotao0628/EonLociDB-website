@@ -1,0 +1,192 @@
+{
+  "commit": "33eb5d80564f01f21771cc2da82f76241e17f4a9",
+  "platform": "Windows x64",
+  "rustc": "1.100.0",
+  "example": "p0_import",
+  "records": [
+    {
+      "clustered": false,
+      "import_publish_rows_sec": 182131.58059613852,
+      "open_query_ms": 13,
+      "rows": 100000,
+      "stage_seconds": 0.3282745,
+      "stats": {
+        "access_us": 8,
+        "cache_hits": 29,
+        "candidates": 1000,
+        "database_pages": 1941,
+        "input": 100000,
+        "loaded_rows": 1184,
+        "matched": 816,
+        "micros": 82,
+        "operators": [
+          {
+            "micros": 3784,
+            "name": "load_snapshot",
+            "pages": 41
+          },
+          {
+            "input": 100000,
+            "micros": 8,
+            "name": "access",
+            "output": 1000,
+            "pages": 0
+          },
+          {
+            "micros": 15,
+            "name": "predicate",
+            "pages": 0,
+            "rejected": 184
+          },
+          {
+            "micros": 59,
+            "name": "order_limit",
+            "output": 100,
+            "pages": 0
+          }
+        ],
+        "order_us": 59,
+        "plan": "time",
+        "predicate_us": 15
+      }
+    },
+    {
+      "clustered": true,
+      "import_publish_rows_sec": 190232.62025269738,
+      "open_query_ms": 15,
+      "rows": 100000,
+      "stage_seconds": 0.3006312,
+      "stats": {
+        "access_us": 15,
+        "cache_hits": 29,
+        "candidates": 1000,
+        "database_pages": 1941,
+        "input": 100000,
+        "loaded_rows": 1184,
+        "matched": 816,
+        "micros": 132,
+        "operators": [
+          {
+            "micros": 5099,
+            "name": "load_snapshot",
+            "pages": 41
+          },
+          {
+            "input": 100000,
+            "micros": 15,
+            "name": "access",
+            "output": 1000,
+            "pages": 0
+          },
+          {
+            "micros": 29,
+            "name": "predicate",
+            "pages": 0,
+            "rejected": 184
+          },
+          {
+            "micros": 88,
+            "name": "order_limit",
+            "output": 100,
+            "pages": 0
+          }
+        ],
+        "order_us": 88,
+        "plan": "time",
+        "predicate_us": 29
+      }
+    },
+    {
+      "clustered": false,
+      "import_publish_rows_sec": 166990.3579934285,
+      "open_query_ms": 33,
+      "rows": 1000000,
+      "stage_seconds": 3.6916577999999998,
+      "stats": {
+        "access_us": 47,
+        "cache_hits": 21,
+        "candidates": 10000,
+        "database_pages": 20110,
+        "input": 1000000,
+        "loaded_rows": 10048,
+        "matched": 8263,
+        "micros": 604,
+        "operators": [
+          {
+            "micros": 17277,
+            "name": "load_snapshot",
+            "pages": 226
+          },
+          {
+            "input": 1000000,
+            "micros": 47,
+            "name": "access",
+            "output": 10000,
+            "pages": 0
+          },
+          {
+            "micros": 287,
+            "name": "predicate",
+            "pages": 0,
+            "rejected": 1737
+          },
+          {
+            "micros": 270,
+            "name": "order_limit",
+            "output": 100,
+            "pages": 0
+          }
+        ],
+        "order_us": 270,
+        "plan": "time",
+        "predicate_us": 287
+      }
+    },
+    {
+      "clustered": true,
+      "import_publish_rows_sec": 178351.00583725006,
+      "open_query_ms": 28,
+      "rows": 1000000,
+      "stage_seconds": 3.6935839,
+      "stats": {
+        "access_us": 51,
+        "cache_hits": 21,
+        "candidates": 10000,
+        "database_pages": 20111,
+        "input": 1000000,
+        "loaded_rows": 10048,
+        "matched": 8263,
+        "micros": 632,
+        "operators": [
+          {
+            "micros": 16014,
+            "name": "load_snapshot",
+            "pages": 226
+          },
+          {
+            "input": 1000000,
+            "micros": 51,
+            "name": "access",
+            "output": 10000,
+            "pages": 0
+          },
+          {
+            "micros": 295,
+            "name": "predicate",
+            "pages": 0,
+            "rejected": 1737
+          },
+          {
+            "micros": 286,
+            "name": "order_limit",
+            "output": 100,
+            "pages": 0
+          }
+        ],
+        "order_us": 286,
+        "plan": "time",
+        "predicate_us": 295
+      }
+    }
+  ]
+}

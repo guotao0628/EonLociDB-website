@@ -36,6 +36,13 @@ for(const lang of ['','en/'])for(const part of paths){
  assert(map.includes('<loc>'+base+lang+part+'</loc>'))
  if(!part)tokens.push(release.stage.toUpperCase(),lang?'OPEN SOURCE':release.stage==='stable'?'开源正式版':'开源预览版','46 mm','B + C','EonLoci Studio','EonLoci MCP','id="plan"','16:00')
  if(part==='lab/'||part==='maps/')tokens.push('Rust / WASM','rain.csv')
+ if(part==='benchmarks/'){
+  const raw=JSON.parse(readFileSync('dist/api/cli-0.1.0.json','utf8'))
+  assert.deepEqual(raw,JSON.parse(readFileSync('src/data/cli-0.1.0.json','utf8')))
+  if(release.databaseVersion==='0.1.0')assert.equal(raw.commit,release.databaseCommit)
+  assert.equal(raw.records.length,4)
+  tokens.push('api/cli-0.1.0.json',...raw.records.map(r=>r.stats.operators[0].pages+' / '+r.stats.database_pages))
+ }
  if(part==='api/')tokens.push('receipt_get','eonloci-cli example')
  if(part==='downloads/')tokens.push('source.zip','SHA256SUMS',release.packages[0].url,release.packages[0].sha256)
  if(part==='community/')tokens.push('/discussions','case.yml')

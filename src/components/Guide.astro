@@ -18,7 +18,7 @@ const docs=[
  ['quickstart/',t('快速开始','Quick start'),t('编译、测试、核对雨量结果','Build, test and verify rainfall values')],
  ['architecture/',t('技术架构','Architecture'),t('数据流、模块与接口边界','Data flow and module boundaries')],
  ['roadmap/',t('开发路线图','Roadmap'),t('查看阶段目标和验收条件','Milestones and acceptance criteria')],
- ['release/',t('发行状态','Releases'),t('区分官网版本与数据库预览','Site version and database preview')],
+ ['release/',t('发行状态','Releases'),t('区分官网版本与数据库版本','Site version and database release')],
  ['license/',t('许可与品牌','License and brand'),t('查阅许可原文及声明','License texts and notices')],
  [notes+'docs/DATA_AND_API.md',t('数据与接口草案','Draft data and API contracts'),t('设计文档，接口尚未发布','Design notes for future interfaces')]
 ]
@@ -38,10 +38,11 @@ const layers=[
 <figure><figcaption>{t('目标架构 · 请求向下传递，结果与来源向上返回','Target architecture · Requests flow down, results and sources return up')}</figcaption>
 <ol class="layers">{layers.map(([layer,name,desc])=><li><div><small>{layer}</small><h2>{name}</h2></div><p>{desc}</p></li>)}</ol></figure>
 <h2>{t('用一次查询串起数据流','Trace one query')}</h2>
-<p>{t('流域边界 + 16:00 + 小时雨量 > 30 mm → 检查访问范围 → 筛选观测 → 返回 B、C 两站。单机预览支持查询与回执复算，网络服务与智能体权限集成仍在规划。','Watershed + 16:00 + hourly rain above 30 mm → check scope → filter observations → return B and C. The local CLI supports queries and receipt replay. Network access and agent authorization are planned.')}</p>
+<p>{t('流域边界 + 16:00 + 小时雨量 > 30 mm → 检查访问范围 → 筛选观测 → 返回 B、C 两站。单机版支持查询与回执复算，网络服务与智能体权限集成仍在规划。','Watershed + 16:00 + hourly rain above 30 mm → check scope → filter observations → return B and C. The local CLI supports queries and receipt replay. Network access and agent authorization are planned.')}</p>
 <div class="actions"><a href={notes+'ARCHITECTURE.md'}>{t('架构设计','Architecture notes')} ↗</a><a href={notes+'docs/TECHNICAL_ROADMAP.md'}>{t('内核技术路线','Engine design')} ↗</a></div></>}
 {(slug==='roadmap'||slug==='release')&&<>
 <div class="milestones">{[t('离线 CLI 与模拟观测','Offline CLI and fixtures'),t('单机 Rust 内核的性能优化','Local engine optimization'),t('MCP 与桌面核验','MCP and desktop review')].map((title,i)=><div><em>{status(en)[i]}</em><b>{title}</b></div>)}</div>
+{slug==='release'&&<section class="step"><h2>{t('从旧版升级','Upgrading')}</h2><p>{t('停写后使用旧版 backup 保留升级前备份。用新 CLI 恢复到新目录，运行 doctor，再用 verify 核对旧回执。回退时用旧程序恢复升级前备份。','Stop writes and keep a backup made with the previous CLI. Restore into a new directory, run doctor and verify an old receipt. For rollback, restore the original backup with the previous CLI.')}</p><a href={notes+'docs/P0_PREVIEW.md'}>{t('迁移与限制','Migration and limitations')} ↗</a></section>}
 <p>{t('查询按时间和空间范围选读数据页。用 --plan scan 对照查询摘要，用 doctor 检查完整活动页集。','Queries select pages by time and area. Compare digests with --plan scan and check all active pages with doctor.')} <a href={notes+'docs/VERSIONING.md'}>{t('版本更新规约','Version policy')} ↗</a></p>
 <p>{t('验证基线','Verified source')} · <a href={db+'/tree/'+ref}>v{release.databaseVersion} / {ref.slice(0,7)} ↗</a></p></>}
 {slug==='roadmap'&&<>

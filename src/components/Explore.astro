@@ -26,9 +26,10 @@ const compare=[
  ['PostgreSQL','https://www.postgresql.org/about/',t('客户端与数据库服务端','Client and server'),t('关系事务、多用户写入，空间需求可评估 PostGIS。','Relational transactions and multi-user writes. Consider PostGIS for spatial workloads.')],
  ['PostGIS','https://postgis.net/',t('PostgreSQL 空间扩展','PostgreSQL spatial extension'),t('为已有 PostgreSQL 增加空间类型、索引和空间 SQL 运算。','Add spatial types, indexes and spatial SQL to PostgreSQL.')],
  ['DuckDB','https://duckdb.org/docs/stable/core_extensions/spatial/overview',t('进程内分析数据库','In-process analytical database'),t('面向本地分析，可通过 spatial 扩展处理地理数据。','Local analytics with geospatial processing through the spatial extension.')],
- ['EonLociDB',root+'architecture/',t('Rust 单机预览版','Local Rust CLI'),t('适合复现实验。目标是受控时空检索和证据追溯，尚不具备生产能力。','Reproducible experiments today. Scoped retrieval and provenance are goals. Not production ready.')]
+ ['EonLociDB',root+'architecture/',t('Rust 单机版','Local Rust CLI'),t('适合复现实验。目标是受控时空检索和证据追溯，尚不具备生产能力。','Reproducible experiments today. Scoped retrieval and provenance are goals. Not production ready.')]
 ]
 const history=[
+ ['v0.4.2',t('同步单机 CLI 正式版 v0.1.0，增加升级回退说明和按需读页实测数据。','Published local CLI v0.1.0 downloads, upgrade instructions and page-read measurements.'),website+'/commits/main/'],
  ['v0.4.1',t('同步数据库 alpha.2 的按需读页、独立回执、下载校验和版本规约。','Updated downloads and version policy for alpha.2 page reads and independent receipts.'),website+'/commits/main/'],
  ['v0.4.0',t('发布 Rust WASM 实验、地图、基准、下载中心、接口参考、博客、社区和订阅。','Published the Rust WASM lab, map, benchmarks, downloads, API reference, engineering posts, community and feeds.'),website+'/commits/main/'],
  ['v0.3.1',t('首版 CLI 下载、校验值和恢复自检。','CLI download, checksum and recovery self-test.'),website+'/commit/fd85bfd'],
