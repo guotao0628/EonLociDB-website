@@ -1,7 +1,15 @@
 {
-  "websiteVersion": "0.3.0",
-  "databaseVersion": "0.1.0-dev.1",
-  "databaseCommit": "4aa48f5b3fa6a500f71cb5737074f6fbb396a6c2",
-  "stage": "development",
-  "packages": []
+  "websiteVersion": "0.3.1",
+  "databaseVersion": "0.1.0-alpha.1",
+  "databaseCommit": "df0c2db1bad2db9921389b0c93ce4a5868248969",
+  "stage": "alpha",
+  "packages": [
+    {
+      "name": "EonLociDB-v0.1.0-alpha.1-windows-x86_64.zip",
+      "url": "https://github.com/guotao0628/EonLociDB/releases/download/v0.1.0-alpha.1/EonLociDB-v0.1.0-alpha.1-windows-x86_64.zip",
+      "sha256": "2712fb8ac7b6fb30e27e8573813bdc204072bab7844b32ab71931abde39cf374",
+      "platform": "windows-x86_64",
+      "signed": false
+    }
+  ]
 }

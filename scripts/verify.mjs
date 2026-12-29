@@ -27,7 +27,8 @@ for(const lang of ['','en/'])for(const part of paths){
   'hreflang="en" href="'+base+'en/'+part+'"','hreflang="x-default" href="'+base+part+'"',
   'id="locale" href="'+prefix+(lang?'':'en/')+part+'"']
  assert(map.includes('<loc>'+base+lang+part+'</loc>'))
- if(!part)tokens.push(lang?'PRE-RELEASE':'产品尚未发布','46 mm','B + C','EonLoci Studio','EonLoci MCP','id="plan"','16:00')
+ if(!part)tokens.push(lang?'ALPHA':'预览版','46 mm','B + C','EonLoci Studio','EonLoci MCP','id="plan"','16:00')
+ if(part==='release/')tokens.push(release.packages[0].url,release.packages[0].sha256,'portable-check.ps1')
  if(part==='agents/')tokens.push('observations_query','receipt_get')
  if(part==='docs/')tokens.push('/v1/query','/v1/datasets','/v1/receipts/')
  if(part==='query/')tokens.push('type="range"','B + C','<table')
