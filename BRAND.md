@@ -2,7 +2,7 @@
 
 **EonLoci** 是家族名。Eon 表示时间跨度，Loci 是地点的复数。标准产品名为 **EonLociDB**，中文描述为“时空智能体数据库”。
 
-**品牌主张**　让每个时空判断都能回到观测记录。  
+**品牌主张**　让每个时空判断都能回到观测记录。<br>
 **Promise**　Trace every spatiotemporal finding back to its observations.
 
 | 标准拼写 | 角色 | 建议技术标识（未预留） |
