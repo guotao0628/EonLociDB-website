@@ -1,0 +1,24 @@
+---
+const {en,slug=''}=Astro.props
+const base=import.meta.env.BASE_URL
+const root=base+(en?'en/':'')
+const links=[['','首页','Home'],['#family','产品家族','Family'],['scenarios/','应用场景','Use cases'],['#plan','开放计划','Roadmap'],['release/','发行状态','Releases'],['about/','关于','About']]
+---
+<header><div class="wrap bar">
+<a href={root} class="logo"><img src={base+'mark.svg'} alt="" width="36" height="36"/>EonLoci<span>DB</span></a>
+<nav>{links.map(([url,z,e])=><a href={root+url}>{en?e:z}</a>)}</nav>
+<div class="tools"><a href={base+(en?'':'en/')+slug}>{en?'中文':'EN'}</a><a href="https://github.com/guotao0628/EonLociDB-website">GitHub ↗</a>
+<details><summary aria-label={en?'Navigation':'导航'}>☰</summary><div>{links.map(([url,z,e])=><a href={root+url}>{en?e:z}</a>)}</div></details></div>
+</div></header>
+<script>
+ const menu=document.querySelector('header details')
+ document.addEventListener('click',e=>{if(e.target instanceof Element&&!e.target.closest('summary'))menu?.removeAttribute('open')})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu?.removeAttribute('open')})
+</script>
+<style>
+details{display:none;position:relative}
+summary{list-style:none;cursor:pointer;padding:8px;font-size:19px}
+details div{position:absolute;right:0;top:100%;width:190px;background:#102b3e;border:1px solid #326076;border-radius:10px;z-index:5;padding:10px 18px}
+details a{display:block;padding:10px 0}
+@media(max-width:1100px){details{display:block}nav{display:none}}
+</style>
