@@ -1,5 +1,5 @@
 ---
-import {records as samples} from '../data/cli-0.1.0.json'
+import {records as samples,baseline,repeat} from '../data/cli-0.1.1.json'
 import {db,website} from '../site'
 import {resources,posts} from '../resources'
 import release from '../release.json'
@@ -35,11 +35,12 @@ const max=Math.max(...bench.samples)
 <div class="actions"><a href={root+(slug==='maps'?'lab/':'maps/')}>{slug==='maps'?t('查询实验','Playground'):t('打开地图','Open map')} →</a><a href={files+'rain.csv'} download>CSV ↓</a><a href={source+'crates/eonloci-domain/src/lib.rs'}>Query::select ↗</a></div>
 </section></>}
 {slug==='benchmarks'&&<>
-<h2>{t('单机 CLI v0.1.0 · 1% 时间窗','Local CLI v0.1.0 · 1% time window')}</h2>
-<p>{t('Windows x64，Rust 1.100.0，Release 构建。每组导入合成 CSV 后新开只读进程，执行时间索引查询，摘要均与全扫描相同。每组仅一次，未清空系统缓存。页数统计数据页缓存未命中次数，不代表物理磁盘读取次数。','Windows x64, Rust 1.100.0, release build. Each synthetic CSV import was queried in a fresh reader process using the time plan. All digests matched full scans. One run per case with OS caches retained. Reads count data-page cache misses, not physical disk operations.')}</p>
-<div style="overflow-x:auto"><table><thead><tr>{[t('观测数','Rows'),t('站点分布','Stations'),t('读取 / 总页','Reads / pages'),t('解码行','Decoded'),t('耗时','Elapsed')].map(h=><th>{h}</th>)}</tr></thead>
-<tbody>{samples.map(({rows,clustered,stats,open_query_ms})=><tr><td>{rows.toLocaleString('en-US')}</td><td>{clustered?t('集中','Skewed'):t('随机','Random')}</td><td>{stats.operators[0].pages} / {stats.database_pages}</td><td>{stats.loaded_rows}</td><td>{open_query_ms} ms</td></tr>)}</tbody></table></div>
-<div class="actions"><a href={base+'api/cli-0.1.0.json'} download>{t('原始数据','Raw results')} ↓</a><a href={db+'/blob/v0.1.0/apps/eonloci-cli/examples/p0_import.rs'}>p0_import.rs ↗</a></div>
+<h2>{t('单机 CLI v0.1.1 · 1% 时间窗','Local CLI v0.1.1 · 1% time window')}</h2>
+<p>{t('Windows x64，Rust 1.100.0，Release 构建。每组导入合成 CSV 后新开只读进程，执行时间索引查询，摘要均与全扫描相同。首轮测试后，按 v0.1.0、v0.1.1 的顺序各复测一次。未清空系统缓存，耗时仅供参考。页数统计数据页缓存未命中次数，不代表物理磁盘读取次数。','Windows x64, Rust 1.100.0, release build. Each synthetic CSV import was queried in a fresh reader process using the time plan. All digests matched full scans. After the first run we repeated the test with v0.1.0 and then v0.1.1. OS caches were retained. Timings are illustrative. Reads count data-page cache misses, not physical disk operations.')}</p>
+<div style="overflow-x:auto"><table><thead><tr>{[t('观测数','Rows'),t('站点分布','Stations'),t('读取 / 总页','Reads / pages'),t('解码行','Decoded'),t('首轮','First'),t('复测 0.1.0','Repeat 0.1.0'),t('复测 0.1.1','Repeat 0.1.1')].map(h=><th>{h}</th>)}</tr></thead>
+<tbody>{samples.map(({rows,clustered,stats,open_query_ms},i)=><tr><td>{rows.toLocaleString('en-US')}</td><td>{clustered?t('集中','Skewed'):t('随机','Random')}</td><td>{stats.operators[0].pages} / {stats.database_pages}</td><td>{stats.loaded_rows}</td><td>{open_query_ms} ms</td><td>{baseline[i].open_query_ms} ms</td><td>{repeat[i].open_query_ms} ms</td></tr>)}</tbody></table></div>
+<p>{t('百万行版本发布时，增量日志写入 368,652 字节，首次填充目标槽仍写入 117,039,104 字节。重复维护相同索引会跳过提交。','Publishing one million observations logged 368,652 bytes. Filling the target slot for the first time still wrote 117,039,104 data bytes. Reindexing an unchanged index skips the commit.')}</p>
+<div class="actions"><a href={base+'api/cli-0.1.0.json'} download>v0.1.0 ↓</a><a href={base+'api/cli-0.1.1.json'} download>{t('原始数据','Raw results')} ↓</a><a href={db+'/blob/v0.1.1/apps/eonloci-cli/examples/p0_import.rs'}>p0_import.rs ↗</a></div>
 <h2>{t('Rust WASM · 七条固定记录','Rust WASM · Seven fixed records')}</h2><p>{t('仅测 Node.js 调用筛选函数，不含启动、下载、存储、网络和绘图。','Measures Node.js filter calls only. Startup, download, storage, network and rendering are excluded.')}</p>
 <div class="metric"><strong>{bench.medianMs} ms</strong> · {t('每轮 10 万次调用的中位数','Median per 100,000 calls')}</div>
 <figure><figcaption>{t('11 轮耗时（毫秒）','11 timed batches (ms)')}</figcaption>

@@ -8,7 +8,7 @@
 
 已用 Rust 2024 Cargo workspace 组织产品。领域模型、接口契约、配置、存储、地理数据、查询运行时和应用服务划分为独立 crate。CLI、常驻服务、MCP 与 GPUI 桌面客户端复用应用层。首个里程碑优先实现 Rust 存储引擎和 CLI 建库、写入、重启查询。
 
-- EonLociDB 计划参考 PostgreSQL、PostGIS 和 pgvector 的源码，用 Rust 独立实现关系数据库内核、空间计算和向量检索。运行时无需安装这三个项目。
+- EonLociDB 的目标是开发面向智能体与地理应用的时空数据库。
 - 第一个示例以流域和观测站为对象，固定坐标系、时区、时间区间和单位。校验空间边界、阈值相等、缺失值及来源 ID。
 - 语义检索先建立精确参考结果，再比较近似检索的召回率与延迟。未发布任何性能结论。
 
@@ -33,5 +33,4 @@ The public Rust workspace runs an offline example. Plans include a native engine
 ## 许可依据
 
 - [Apache License 2.0](LICENSE) · 官网自有代码及[数据库自研代码](https://github.com/guotao0628/EonLociDB/blob/main/LICENSE)。
-- [PostgreSQL License](https://www.postgresql.org/about/licence/) 与 [pgvector LICENSE](https://github.com/pgvector/pgvector/blob/master/LICENSE) · 分别保留原许可。
-- [PostGIS GPL FAQ](https://postgis.net/documentation/faq/gpl-license/) · 参考源码和复用代码分别记录，复用前核查许可。官网不包含这些数据库二进制文件。
+- 第三方依赖按其许可保留版权和署名。

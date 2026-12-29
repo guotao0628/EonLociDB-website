@@ -8,9 +8,9 @@
 
 [数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [开发路线图 / Roadmap](ROADMAP.md) · [Apache-2.0](LICENSE)
 
-> **当前状态** · 这里发布官网和交互示例的源代码。数据库 v0.1.0-alpha.1 已提供未签名 Windows x64 便携预览包。下方命令只启动网站。
+> **当前状态** · 这里发布官网和交互示例的源代码。数据库 v0.1.1 提供未签名 Windows x64 单机便携包。下方命令只启动网站。
 >
-> **Status** · This repository contains the website and interactive example. The first Windows x64 CLI preview is available. The commands below run the website only.
+> **Status** · This repository contains the website and interactive example. The unsigned Windows x64 CLI is available for local use. The commands below run the website only.
 
 ## 从一次查询开始
 
@@ -30,7 +30,7 @@ The browser demo uses synthetic data. At 16:00 stations B and C exceed 30 mm. Re
 | EonLoci Maps | 矢量与栅格地图服务 | Vector and raster map services |
 | EonLoci MCP | 限定访问范围的智能体工具 | Scoped tools for agents |
 
-EonLociDB 计划参考 PostgreSQL、PostGIS 和 pgvector 的源码，用 Rust 独立实现关系数据库内核、空间计算和向量检索。运行时无需安装这三个项目。详见[技术与开发计划](ROADMAP.md)。
+EonLociDB 的目标是开发面向智能体与地理应用的时空数据库。详见[技术与开发计划](ROADMAP.md)。
 
 ## 数据库路线图 · Database roadmap
 
@@ -112,4 +112,4 @@ Page counting is off by default. Configure PUBLIC_STATS_ENDPOINT only for a revi
 
 Optional counter for a separately managed host: build the site, set COUNTS_FILE to a private writable JSON path outside dist, then run node scripts/count.mjs. The service binds to localhost port 8174. Reverse-proxy POST /count with HTTPS, no access logs and rate limiting. It accepts only known paths from the configured origin and keeps daily totals, pruning older entries on the next counted visit after 30 days. This service is not deployed by Pages.
 
-数据库预览和网站实验独立固定版本。databaseCommit 跟踪 Alpha，labCommit 指向旧版七条记录的查询示例。The Windows alpha and browser sample use separate pinned commits.
+数据库与网站实验独立固定版本。databaseCommit 指向已发布的数据库版本，labCommit 指向七条记录的查询示例。The CLI and browser sample use separate pinned commits.
