@@ -2,12 +2,12 @@
 const {en,slug=''}=Astro.props
 const base=import.meta.env.BASE_URL
 const root=base+(en?'en/':'')
-const links=[['','首页','Home'],['#family','产品家族','Family'],['scenarios/','应用场景','Use cases'],['#plan','开放计划','Roadmap'],['release/','发行状态','Releases'],['about/','关于','About']]
+const links=[['','首页','Home'],['#family','产品家族','Family'],['scenarios/','应用场景','Use cases'],['#plan','开发路线图','Roadmap'],['release/','发行状态','Releases'],['about/','关于','About']]
 ---
 <header><div class="wrap bar">
 <a href={root} class="logo"><img src={base+'mark.svg'} alt="" width="36" height="36"/>EonLoci<span>DB</span></a>
 <nav>{links.map(([url,z,e])=><a href={root+url}>{en?e:z}</a>)}</nav>
-<div class="tools"><a href={base+(en?'':'en/')+slug}>{en?'中文':'EN'}</a><a href="https://github.com/guotao0628/EonLociDB-website">GitHub ↗</a>
+<div class="tools"><a href={base+(en?'':'en/')+slug}>{en?'中文':'EN'}</a><a href="https://github.com/guotao0628/EonLociDB" aria-label={en?"Database on GitHub":"数据库 GitHub 仓库"}>GitHub ↗</a>
 <details><summary aria-label={en?'Navigation':'导航'}>☰</summary><div>{links.map(([url,z,e])=><a href={root+url}>{en?e:z}</a>)}</div></details></div>
 </div></header>
 <script>

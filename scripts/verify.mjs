@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
+const db='https://github.com/guotao0628/EonLociDB'
 const prefix='/EonLociDB-website/'
 for(const lang of ['','en/'])for(const part of ['','about/','scenarios/','release/']){
  const html=readFileSync('dist/'+lang+part+'index.html','utf8')
- for(const token of ['EonLociDB',prefix+'mark.svg',...part?[]:[lang?'PRE-RELEASE':'产品尚未发布','Apache-2.0','EonLoci Studio','EonLoci MCP']])assert(html.includes(token),token)
+ for(const token of ['EonLociDB', 'href="'+db+'"','href="'+db+'-website"',db+'/blob/main/LICENSE','mailto:guotao3s@163.com',prefix+lang+'#plan',prefix+'mark.svg',...part?[]:[lang?'PRE-RELEASE':'产品尚未发布','Apache-2.0',db+'/blob/main/ROADMAP.md',db+'/blob/main/docs/BACKLOG.md','P0','P1','P2','EonLoci Studio','EonLoci MCP']])assert(html.includes(token),token)
  for(const [,link] of html.matchAll(/(?:href|src|component-url|renderer-url)="([^"]+)"/g)){
   if(link.startsWith('#'))assert(html.includes('id="'+link.slice(1)+'"'),link)
   if(!link.startsWith('/'))continue

@@ -6,6 +6,8 @@
 
 [中文官网](https://guotao0628.github.io/EonLociDB-website/) · [English](https://guotao0628.github.io/EonLociDB-website/en/) · [应用场景](https://guotao0628.github.io/EonLociDB-website/scenarios/) · [品牌指南](BRAND.md) · [反馈](https://github.com/guotao0628/EonLociDB-website/issues)
 
+[数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [开发路线图 / Roadmap](ROADMAP.md) · [Apache-2.0](LICENSE)
+
 > **当前状态** · 这里发布官网和交互示例的源代码。数据库还在开发中，尚无安装包。下方命令只启动网站。
 >
 > **Status** · This repository contains the website and interactive example. The database is in development. The commands below run the website only.
@@ -14,7 +16,9 @@
 
 一个流域内，哪些站点在 16:00 的小时降雨量超过 30 mm？打开官网，切换站点和时间。三条模拟记录中，B 站和 C 站分别为 46 和 32 mm，符合条件。A 站为 29 mm。地图和读数均为演示数据，浏览器不连接数据库。
 
-EonLociDB 计划把位置、时间、语义和观测来源放进同一次查询。第一阶段将提供数据、查询与可核验的预期结果。产品源码与版本发布将使用独立仓库，开放后从本页和[发行状态](https://guotao0628.github.io/EonLociDB-website/release/)链接。
+用[数据库 README](https://github.com/guotao0628/EonLociDB#readme) 中的 Rust 命令复查结果。参阅[发行状态](https://guotao0628.github.io/EonLociDB-website/release/)。
+
+The browser demo uses synthetic data. At 16:00 stations B and C exceed 30 mm. Reproduce the result offline in the [Rust repository](https://github.com/guotao0628/EonLociDB) or check [release status](https://guotao0628.github.io/EonLociDB-website/en/release/).
 
 ## 产品家族 · Planned family
 
@@ -25,7 +29,19 @@ EonLociDB 计划把位置、时间、语义和观测来源放进同一次查询�
 | EonLoci CLI | 导入、检查和批处理 | Imports, checks and batch jobs |
 | EonLoci MCP | 限定访问范围的智能体工具 | Scoped tools for agents |
 
-产品计划使用 Rust、PostgreSQL、PostGIS 与 pgvector。详见[技术与开放计划](ROADMAP.md)。
+EonLociDB 计划参考 PostgreSQL、PostGIS 和 pgvector 的源码，用 Rust 独立实现关系数据库内核、空间计算和向量检索。运行时无需安装这三个项目。详见[技术与开发计划](ROADMAP.md)。
+
+## 数据库路线图 · Database roadmap
+
+| 阶段 / Phase | 验收目标 | What to verify |
+| --- | --- | --- |
+| P0 · 单机内核 | CLI 建库、导入观测，重启后重现时空查询 | Persist observations and reproduce the query after restart |
+| P1 · 智能体检索 | 并发快照、权限控制、向量排序，核对 CLI 与 MCP 结果 | Verify isolation, scoped vector search and CLI/MCP parity |
+| P2 · 历史追溯 | 按当时边界回查历史记录，在 Studio 核对证据 | Replay historical boundaries and review evidence in Studio |
+
+以上为计划目标，尚未确定发布日期。These are planned milestones without fixed release dates.
+
+[完整路线图 / Full roadmap](https://github.com/guotao0628/EonLociDB/blob/main/ROADMAP.md) · [任务清单 / Backlog](https://github.com/guotao0628/EonLociDB/blob/main/docs/BACKLOG.md)
 
 ## 官网开发 · Website development
 
@@ -42,8 +58,12 @@ pnpm dev
 
 Run `pnpm check` and `pnpm build` before submitting changes. Keep Chinese and English copy in sync. Share a reproducible use case in Issues with synthetic data, expected results and units. Omit private locations and credentials.
 
-## License
+## 开源协议 · License
 
-官网自有代码采用 [Apache-2.0](LICENSE)。自研产品代码计划采用同一许可。第三方组件按各自许可使用。名称与标识见 [BRAND.md](BRAND.md)。
+官网与数据库自研代码均采用 Apache-2.0。参阅[官网许可](LICENSE)、[NOTICE](NOTICE)、[数据库许可](https://github.com/guotao0628/EonLociDB/blob/main/LICENSE)和[品牌指南](BRAND.md)。
 
-Original website code is licensed under Apache-2.0. Original database code is planned for separate release under Apache-2.0. Third-party licenses and brand terms apply separately.
+Original website and database code is licensed under Apache-2.0. Third-party components retain their own licenses. Report website issues [here](https://github.com/guotao0628/EonLociDB-website/issues) and database issues [here](https://github.com/guotao0628/EonLociDB/issues).
+
+## 维护者 · Maintainer
+
+[郭涛 · Guo Tao](MAINTAINERS.md) · [guotao3s@163.com](mailto:guotao3s@163.com)

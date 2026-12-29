@@ -6,6 +6,7 @@ import '../style.css'
 const {en}=Astro.props
 const t=(zh:string,eng:string)=>en?eng:zh
 const base=import.meta.env.BASE_URL
+const db='https://github.com/guotao0628/EonLociDB'
 const repo='https://github.com/guotao0628/EonLociDB-website'
 const title=t('EonLociDB · 时空智能体数据库','EonLociDB · Spatiotemporal database for AI agents')
 const desc=t('让智能体按位置、时间和语义检索地理事件，并将每个结果追溯到原始观测记录。','Query events by location, time and meaning. Trace each result back to the observations behind it.')
@@ -16,9 +17,9 @@ const family=[
  ['MCP',t('智能体接口','Agent tools'),t('为智能体限定查询范围，随结果返回单位和数据来源。','Give agents scoped query tools that return units and provenance with each result.')]
 ]
 const phases=[
- [t('项目介绍与交互示例','Project site and interactive example'),t('本站已开放源代码。上方示例在浏览器中读取模拟数据。','The website source is public. The example above reads synthetic data in your browser.')],
- [t('首个可复现实验','First reproducible example'),t('计划提供样例数据、查询脚本和预期结果，先验证区域与时间筛选。','Publish sample data, queries and expected results for spatial and temporal filtering.')],
- [t('产品源码与试用版','Product source and preview'),t('完成依赖许可核查和安装测试后，计划独立公开产品仓库、部署说明与版本记录。','After license and installation checks, open a separate product repository with setup instructions and release notes.')]]
+ [t('单机时空数据库','Single-node database'),t('用 CLI 创建本地数据库、导入观测，重启后复查空间范围、时间窗口和雨量阈值，核对每条记录的来源。','Create a local database and import observations with the CLI. After restart, repeat the watershed query and verify the source of each match.')],
+ [t('并发事务与智能体检索','Transactions and agent access'),t('在同一数据快照上组合时空筛选与向量排序。通过 MCP 限定可读字段和行数，核对结果与 CLI 是否一致。','Combine spatial and temporal filters with vector ranking on a consistent snapshot. Limit fields and rows in MCP and compare results with the CLI.')],
+ [t('历史追溯与桌面核验','History and desktop review'),t('在 Studio 联动地图、时间轴与证据表，按观测时的地块边界还原历史事件，再用 CLI 复查。','Link the map, timeline and evidence table in Studio. Reconstruct events using parcel boundaries at observation time and replay the query in the CLI.')]]
 ---
 <!doctype html><html lang={en?'en':'zh-CN'}><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -29,7 +30,7 @@ const phases=[
 <Nav en={en}/>
 <main>
 <section class="wrap hero">
-<div class="words"><div class="label"><i></i>{t('项目预览  /  产品尚未发布','PROJECT PREVIEW  /  PRE-RELEASE')}</div>
+<div class="words"><div class="label"><i></i>{t('源码已公开  /  产品尚未发布','OPEN SOURCE  /  PRE-RELEASE')}</div>
 <h1>EonLoci<span>DB</span></h1>
 <h2>{t('面向智能体的时空数据库','A spatiotemporal database for AI agents')}</h2>
 <p>{desc}</p>
@@ -38,16 +39,16 @@ const phases=[
 <Scene client:load en={en}><Terrain/></Scene>
 </section>
 <section class="block" id="family"><div class="wrap"><div class="label">01 / EONLOCI</div>
-<h2>{t('产品家族','Product family')}</h2><p>{t('四个规划组件，共用同一套时空数据。','Four planned components working with the same spatiotemporal data.')}</p>
+<h2>{t('产品家族','Product family')}</h2><p>{t('以下是四个核心组件的规划。当前可运行 CLI 离线示例。','Four planned components share the same observations. Try the offline CLI example today.')}</p>
 <div class="family">{family.map(([name,title,text],i)=><article>
 <svg viewBox="0 0 40 40" width="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d={['M3 12 20 3 37 12 20 21Z M3 20 20 29 37 20M3 28 20 37 37 28','M3 6H37V34H3ZM3 14H37M15 14V34M20 25 26 19 32 25','M4 7H36V33H4ZM10 14 16 20 10 26M20 26H30','M6 18H15L25 7H34M15 18 25 31H34M6 14V22M34 3V11M34 27V35'][i]}/></svg>
 <h3>EonLoci{name==='DB'?'':' '}{name}</h3><b>{title}</b><p>{text}</p>
 </article>)}</div></div></section>
-<section class="wrap block split" id="plan"><div><div class="label">02 / ROADMAP</div><h2>{t('开放计划','Roadmap')}</h2></div>
-<div>{phases.map(([title,body],i)=><article class="step"><div class="label">{i===0?t('当前','NOW'):t('计划','PLANNED')}</div><div><h3>{title}</h3><p>{body}</p></div></article>)}</div></section>
+<section class="wrap block split" id="plan"><div><div class="label">02 / ROADMAP</div><h2>{t('开发路线图','Development roadmap')}</h2><p>{t('当前可用 Rust 示例复现 B、C 两站的筛选结果。以下三个阶段为开发目标。','The Rust example reproduces the matches for stations B and C. The three phases describe planned work.')}</p><div class="actions"><a class="primary" href={db+'/blob/main/ROADMAP.md'}>{t('完整路线图','Full roadmap')} ↗</a><a href={db+'/blob/main/docs/BACKLOG.md'}>{t('开发清单','Task list')} ↗</a></div></div>
+<div>{phases.map(([title,body],i)=><article class="step"><div class="label">P{i}</div><div><h3>{title}</h3><p>{body}</p></div></article>)}</div></section>
 <section class="block" id="source"><div class="wrap split"><div><div class="label">03 / APACHE-2.0</div><h2>{t('开源与参与','Open source')}</h2></div><div>
-<p>{t('官网源码采用 Apache-2.0。自研产品代码计划采用相同许可。第三方组件保留各自的许可，品牌标识另行管理。','Website code is licensed under Apache-2.0. We plan the same for original product code. Third-party licenses and brand terms apply separately.')}</p>
-<div class="actions"><a class="primary" href={repo+'/issues'}>{t('提交使用场景','Share a use case')} ↗</a><a href={repo+'/blob/main/LICENSE'}>{t('阅读许可','Read license')} ↗</a></div></div></div></section>
+<p>{t('数据库和官网的自研代码均采用 Apache-2.0。第三方组件保留各自的许可，品牌标识另行管理。','Original database and website code is licensed under Apache-2.0. Third-party components retain their licenses. Separate brand guidelines apply.')}</p>
+<div class="actions"><a class="primary" href={db}>{t('数据库源码','Database source')} ↗</a><a href={db+'/blob/main/LICENSE'}>Apache-2.0 ↗</a><a href={repo}>{t('官网源码','Website source')} ↗</a><a href={db+'/issues'}>{t('提交使用场景','Share a use case')} ↗</a></div></div></div></section>
 </main>
 <footer class="wrap bar">
   <span>© 2026 EonLociDB contributors</span>
