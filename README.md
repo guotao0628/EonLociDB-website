@@ -27,6 +27,7 @@ The browser demo uses synthetic data. At 16:00 stations B and C exceed 30 mm. Re
 | EonLociDB | 时空查询与可追溯结果 | Spatiotemporal queries with provenance |
 | EonLoci Studio | 地图、时间轴和数据核验 | Desktop exploration and verification |
 | EonLoci CLI | 导入、检查和批处理 | Imports, checks and batch jobs |
+| EonLoci Maps | 矢量与栅格地图服务 | Vector and raster map services |
 | EonLoci MCP | 限定访问范围的智能体工具 | Scoped tools for agents |
 
 EonLociDB 计划参考 PostgreSQL、PostGIS 和 pgvector 的源码，用 Rust 独立实现关系数据库内核、空间计算和向量检索。运行时无需安装这三个项目。详见[技术与开发计划](ROADMAP.md)。
@@ -75,3 +76,11 @@ Original website and database code is licensed under Apache-2.0. Third-party com
 官网发版时同步更新 package.json 和 src/release.json 中的官网版本。数据库版本来自已验证提交的 Cargo.toml，独立维护。升级基线时重新运行快速开始并核对输出。运行 pnpm version:check 做本地校验，CI 用 node scripts/version.mjs --remote 复核公开提交。pnpm build 检查双语路由、站点地图、版本、锚点和关键文案。
 
 Keep the website version in package.json and src/release.json in sync. Pin the verified database commit separately and repeat the quick start when changing it. CI checks the public Cargo manifest before deployment. [Release metadata](https://guotao0628.github.io/EonLociDB-website/api/release.json) tracks both versions.
+
+## v0.3.0 · 查询与搜索 / Query and search
+
+[交互查询](https://guotao0628.github.io/EonLociDB-website/query/) · [产品家族](https://guotao0628.github.io/EonLociDB-website/family/) · [开发者中心](https://guotao0628.github.io/EonLociDB-website/developers/) · [Search](https://guotao0628.github.io/EonLociDB-website/en/search/)
+
+模拟器与首页共用 src/observations.ts，在本地按范围、时刻和严格大于阈值筛选。查询页 URL 可重放条件。构建结束后 scripts/index-site.mjs 从 sitemap 和各页正文生成中英文索引，搜索词在浏览器内匹配。地形资源由 src/pages/terrain.svg.ts 生成。
+
+The simulator shares the homepage observations and stores filter choices in the URL. It uses no database connection. The build generates language-specific search indexes from page bodies, excluding search pages. Verify the output with pnpm build and pnpm preview.

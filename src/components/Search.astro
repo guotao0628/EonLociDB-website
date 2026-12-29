@@ -1,0 +1,70 @@
+---
+const {en}=Astro.props
+const base=import.meta.env.BASE_URL
+---
+<form role="search" id="lookup" data-index={base+(en?'en':'zh')+'-search.json'}>
+<label for="term">{en?'Keywords':'关键词'}</label>
+<input id="term" name="q" type="search" autocomplete="off" placeholder={en?'Try rainfall or MCP':'试试「降雨」或 MCP'}/>
+<button class="primary">{en?'Search':'搜索'}</button>
+</form>
+<p role="status" id="count"></p>
+<ul id="results"></ul>
+<noscript>{en?'Enable JavaScript to search or open Docs.':'请启用 JavaScript 搜索，或直接阅读文档。'}</noscript>
+<script>
+const form=document.querySelector<HTMLFormElement>('#lookup')
+if(form){
+ const input=form.querySelector('input')!
+ const list=document.querySelector('#results')!
+ const count=document.querySelector('#count')!
+ const en=document.documentElement.lang==='en'
+ type Item={title:string,body:string,url:string}
+ let data:Item[]|undefined
+ const render=()=>{
+  const words=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const url=new URL(location.href)
+  if(words.length)url.searchParams.set('q',input.value)
+  else url.searchParams.delete('q')
+  history.replaceState(history.state,'',url)
+  window.dispatchEvent(new Event('observation'))
+  if(!data)return
+  list.replaceChildren()
+  if(!words.length){count.textContent=en?'Enter a keyword to start.':'请输入关键词。';return}
+  const matches=data.filter(row=>words.every(w=>(row.title+' '+row.body).toLowerCase().includes(w)))
+  const score=(r:Item)=>words.filter(w=>r.title.toLowerCase().includes(w)).length
+  matches.sort((a,b)=>score(b)-score(a))
+  count.textContent=matches.length?(en?'Results · ':'结果 · ')+matches.length:(en?'No matches. Try fewer words.':'没有匹配结果，请减少关键词。')
+  for(const item of matches){
+   const li=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p')
+   a.href=item.url;a.textContent=item.title
+   const start=Math.max(0,item.body.toLowerCase().indexOf(words[0])-35)
+   p.textContent=(start?'…':'')+item.body.slice(start,start+155)
+   li.append(a,p);list.append(li)
+  }
+ }
+ input.value=new URL(location.href).searchParams.get('q')||''
+ input.addEventListener('input',render)
+ form.addEventListener('submit',e=>{e.preventDefault();render()})
+ count.textContent=en?'Loading index…':'正在加载索引…'
+ async function load():Promise<Item[]>{
+  if(!import.meta.env.DEV)return fetch(form!.dataset.index!).then(res=>res.json())
+  // During dev there is no build output. Read only local, same-language pages.
+  const root=import.meta.env.BASE_URL+(en?'en/':'')
+  const xml=await fetch(import.meta.env.BASE_URL+'sitemap.xml').then(r=>r.text())
+  const parser=new DOMParser()
+  const urls=Array.from(parser.parseFromString(xml,'application/xml').querySelectorAll('loc'),n=>new URL(n.textContent!).pathname)
+  return Promise.all(urls.filter(p=>p.startsWith(root)&&!p.endsWith('/search/')&&(en||!p.startsWith(root+'en/'))).map(async url=>{
+   const page=parser.parseFromString(await fetch(url).then(r=>r.text()),'text/html')
+   page.querySelectorAll('script,style').forEach(el=>el.remove())
+   return {url,title:page.title,body:page.querySelector('main')?.textContent||''}
+  }))
+ }
+ load().then(rows=>{data=rows;render()})
+ .catch(()=>{count.textContent=en?'Index unavailable. Open Docs or reload.':'索引加载失败，请刷新或访问文档。'})
+}
+</script>
+<style>
+form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+input{min-width:0;flex:1;font:inherit;background:#0a2432;border:1px solid #5a8491;color:white;padding:12px;border-radius:7px}
+ul{padding:0;list-style:none}
+@media(max-width:540px){label{width:100%}}
+</style>

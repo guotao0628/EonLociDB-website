@@ -1,5 +1,7 @@
 ---
 import Layout from '../components/Layout.astro'
+import {topics} from '../topics'
+import Explore from '../components/Explore.astro'
 import Guide from '../components/Guide.astro'
 import {sections,db} from '../site'
 import release from '../release.json'
@@ -10,17 +12,21 @@ const {slug,en}=Astro.props
 const t=(z:string,e:string)=>en?e:z
 const root=import.meta.env.BASE_URL+(en?'en/':'')
 const pages={
+ ...topics(en),
  quickstart:[t('快速开始','Quick start'),t('复现一次流域降雨查询','Reproduce a watershed query'),t('用 Rust 在本地筛选 16:00 小时雨量超过 30 mm 的模拟站点。无需数据库服务、模型密钥或真实位置。','Find simulated stations above 30 mm at 16:00 with Rust. No database server, API key or real location is needed.')],
  docs:[t('文档','Docs'),t('开发者文档','Developer documentation'),t('从运行样例开始，逐步了解 Rust 内核、接口设计与验收要求。仓库中的设计文档以中文为主。','Run the example, explore the Rust engine design and inspect the acceptance criteria. Repository design notes are mainly in Chinese.')],
  architecture:[t('技术架构','Architecture'),t('从观测到查询结果','From observation to result'),t('当前示例由 CLI 调用内存中的筛选函数。下图展示目标架构，持久化和智能体接口尚未发布。','Today the CLI filters in-memory observations. The diagram shows the target design. Persistence and agent tools have not shipped.')],
  roadmap:[t('开发路线图','Roadmap'),t('数据库开发路线图','Database roadmap'),t('当前可运行离线参考查询。优先级表示开发顺序，各阶段以可复测的结果验收，尚未确定发布日期。','The offline reference query runs today. Priorities indicate development order. Each milestone requires reproducible results. Release dates are open.')],
  license:[t('开源协议','License'),t('开源许可与品牌','Licensing and brand'),t('数据库与官网的自研代码采用 Apache License 2.0。请按所在仓库查阅许可全文与声明，第三方组件遵循各自条款。','Original database and website code is licensed under Apache License 2.0. See the license and notices in each repository. Dependencies retain their own licenses.')],
- scenarios:[t('应用场景','Use cases'),t('从一个空间问题开始','Start with a spatial question'),t('以下为计划验证的查询任务，示例不调用在线数据库。','These planned tests illustrate query behavior without connecting to a database.'),
+ scenarios:[t('应用场景','Use cases'),t('从一个空间问题开始','Start with a spatial question'),t('流域示例可在浏览器中试算，其他场景为待验证的查询设计。','Try the watershed example in your browser. Other scenarios are proposed tests.'),
  [t('流域监测','Watersheds'),t('流域内哪些站点在 16:00 的小时雨量超过 30 mm？假定首页三个模拟站点均在流域内，B 站 46 mm、C 站 32 mm 符合条件，A 站 29 mm 排除。','Which stations exceeded 30 mm of hourly rain at 16:00? Assuming all three demo stations lie in the watershed, B (46 mm) and C (32 mm) qualify. A (29 mm) does not.')],
+ [t('农业与墒情','Agricultural monitoring'),t('按地块版本筛选播种后 7 天内的土壤湿度。核对传感器深度和单位，缺测地块单列，避免把缺测当作干旱。','Filter soil moisture by parcel version for seven days after sowing. Check sensor depth and units. Report missing data separately from drought.')],
+ [t('遥感变化检测','Remote sensing'),t('比较同一湖区两期影像，按云量筛选并统一像元网格。输出水体面积差、有效像元比例和影像版本。','Compare two scenes of one lake. Filter cloud cover and align grids. Report water area change, valid pixel coverage and image versions.')],
+ [t('自然资源调查','Natural resources'),t('叠加保护区与两个年份的土地覆盖图，按当年边界计算林地转出面积。列出分类版本和需复核的斑块。','Overlay protected land with two annual land-cover maps. Use each year’s boundary to calculate forest conversion. Flag polygons for review and cite classification versions.')],
  [t('城市设施巡检','Urban inspections'),t('筛选距学校 500 米内、最近 30 天有积水描述的巡检记录。先核对地点和时间，再检索相似描述，返回原始工单供复查。','Find inspection notes about standing water within 500 m of a school in the last 30 days. Check place and time, rank matching descriptions and return the original tickets.')],
  [t('智能体的时空记忆','Agent memory'),t('查询智能体上次在同一地块发现的异常。地块边界可能变化，结果应同时标明观测日期和当时的边界版本。','Recall the last anomaly on the same parcel. Boundaries can change, so the result should identify the observation date and the boundary version used at that time.')]],
  release:[t('发行状态','Releases'),t('数据库源码已公开，正式版开发中','Database source available · pre-release'),t('目前没有官方数据库安装包、容器镜像或云服务。','No official database installer, container image or hosted service is available yet.'),
- [t('官网','Website')+' v'+release.websiteVersion,t('新增快速开始、文档、架构图、路线图与许可页面。中英文切换保留站点与时间。','Adds a quick start, docs, architecture, roadmap and licensing. Changing languages preserves station and time.')],
+ [t('官网','Website')+' v'+release.websiteVersion,t('新增交互查询、产品家族、智能体专题、站内搜索和开发者中心。','Adds a query lab, product family, agent guides, search and developer resources.')],
  [t('数据库开发预览','Database preview')+' v'+release.databaseVersion,t('数据库 README 提供 Rust 离线示例与测试命令。运行 example 可核对 B 站 46 mm 和 C 站 32 mm。后续安装包请查看数据库发行页。','The database README includes an offline Rust example and tests. Run example to verify 46 mm at B and 32 mm at C. Check GitHub Releases for future packages.')],
  [t('现在可以参与什么？','How can I participate?'),t('欢迎在 GitHub Issues 提交使用场景、预期查询结果或网站问题。请使用模拟数据，避免上传真实定位和访问凭据。','Share use cases, expected results or website issues on GitHub. Please use synthetic data and omit private locations and credentials.')]],
  about:[t('关于项目','About'),t('时间、地点与观测依据','Time, place and evidence'),t('Eon 表达时间跨度，Loci 是地点的复数。EonLociDB 的目标是让智能体能够回到数据，解释事件发生在哪里、何时发生、由哪些观测支持。','Eon suggests a span of time. Loci is the plural of locus. EonLociDB aims to help agents explain where and when something happened and which observations support it.'),
@@ -34,9 +40,10 @@ const [category,title,desc,...items]=pages[slug] as [string,string,string,...str
 <div class="wrap block guide">
 <div class="label">EONLOCI / {category}</div><h1>{title}</h1><p>{desc}</p>
 <Guide slug={slug} en={en}/>
+<Explore slug={slug} en={en}/>
 {items.map(([name,body],i)=><article class="step"><div class="label">0{i+1}</div><div><h2>{name}</h2><p>{body}</p></div></article>)}
 <div class="actions">
-{slug==='scenarios'&&<a class="primary" href={root}>{t('查看观测示例','See observations')} →</a>}
+{slug==='scenarios'&&<a class="primary" href={root+'query/'}>{t('运行模拟查询','Try the query')} →</a>}
 {slug==='release'&&<><a href={db+'/releases'}>{t('数据库发行页','GitHub Releases')} ↗</a><a href={import.meta.env.BASE_URL+'api/release.json'}>release.json ↗</a></>}
 {slug!=='quickstart'&&<a href={root+'quickstart/'}>{t('快速开始','Quick start')} →</a>}
 {slug!=='docs'&&<a href={root+'docs/'}>{t('阅读文档','Read docs')} →</a>}

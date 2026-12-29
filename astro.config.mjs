@@ -1,3 +1,4 @@
+import {indexSite} from './scripts/index-site.mjs'
 import {defineConfig} from 'astro/config';
 import vue from '@astrojs/vue';
 export default defineConfig({
@@ -5,5 +6,5 @@ export default defineConfig({
   base: '/EonLociDB-website/',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [vue()]
+  integrations: [vue(),{name:'site-search',hooks:{'astro:build:done':({dir})=>indexSite(dir)}}]
 });

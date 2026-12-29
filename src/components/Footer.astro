@@ -6,6 +6,9 @@ const root=import.meta.env.BASE_URL+(en?'en/':'')
 const geo='https://guotao0628.github.io/GeoAgent-Studio/'+(en?'en/':'')
 ---
 <footer class="wrap">
+  <div class="related directory">
+    {([['query','交互查询','Query lab'],['developers','开发者中心','Developers'],['ecosystem','产品生态','Ecosystem'],['changelog','更新日志','Changelog'],['faq','常见问题','FAQ'],['search','搜索','Search'],['about','关于','About']]).map(([url,z,e])=><a href={root+url+'/'}>{en?e:z}</a>)}
+  </div>
   <div class="related">
     <span>{en?'Related project':'关联项目'}</span>
     <a href={geo}>GeoAgent Studio {en?'(now GeoAgentBuddy)':'（现名 GeoAgentBuddy）'} ↗</a>
@@ -28,7 +31,7 @@ const geo='https://guotao0628.github.io/GeoAgent-Studio/'+(en?'en/':'')
 footer{font-size:15px}
 .bar,.related{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;padding:18px 0}
 .related{border-block:1px solid var(--line)}
-.resources{border-top:0}.related a,span a{color:var(--mint)}
+.directory{border-bottom:0}.resources{border-top:0}.related a,span a{color:var(--mint)}
 a:hover{text-decoration:underline}
 @media(max-width:550px){footer{font-size:13px}.related{gap:6px}}
 </style>

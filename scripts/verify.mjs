@@ -5,19 +5,34 @@ const prefix='/EonLociDB-website/'
 const base='https://guotao0628.github.io'+prefix
 const release=JSON.parse(readFileSync('src/release.json','utf8'))
 assert.deepEqual(JSON.parse(readFileSync('dist/api/release.json','utf8')),release)
+for(const lang of ['zh','en']){
+ const image=readFileSync('dist/share-'+lang+'.png')
+ assert.equal(image.readUInt32BE(16),1200)
+ assert.equal(image.readUInt32BE(20),630)
+}
 const map=readFileSync('dist/sitemap.xml','utf8')
 assert(readFileSync('dist/robots.txt','utf8').includes('Sitemap: '+base+'sitemap.xml'))
-const paths=['','about/','scenarios/','release/','quickstart/','docs/','architecture/','license/','roadmap/']
+const paths=['','about/','scenarios/','release/','quickstart/','docs/','architecture/','license/','roadmap/','family/','query/','model/','agents/','ecosystem/','compare/','developers/','changelog/','faq/','search/']
 assert.equal(map.split('<loc>').length-1,paths.length*2)
 for(const lang of ['','en/'])for(const part of paths){
  const html=readFileSync('dist/'+lang+part+'index.html','utf8')
- const tokens=['EonLociDB','href="'+db+'"','href="'+db+'-website"','mailto:guotao3s@163.com',prefix+'mark.svg',
+ const index=JSON.parse(readFileSync('dist/'+(lang?'en':'zh')+'-search.json','utf8'))
+ assert.equal(index.length,paths.length-1)
+ if(part!=='search/')assert(index.some(row=>row.url===prefix+lang+part&&row.body.length>50),part)
+ const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+ assert.equal(graph.url,base+lang+part)
+ const tokens=['property="og:image"','twitter:card',base+(lang?'share-en.png':'share-zh.png'),'EonLociDB','href="'+db+'"','href="'+db+'-website"','mailto:guotao3s@163.com',prefix+'mark.svg',
   'v'+release.websiteVersion,'v'+release.databaseVersion,'<html lang="'+(lang?'en':'zh-CN')+'"',
   'rel="canonical" href="'+base+lang+part+'"','hreflang="zh-CN" href="'+base+part+'"',
   'hreflang="en" href="'+base+'en/'+part+'"','hreflang="x-default" href="'+base+part+'"',
   'id="locale" href="'+prefix+(lang?'':'en/')+part+'"']
  assert(map.includes('<loc>'+base+lang+part+'</loc>'))
  if(!part)tokens.push(lang?'PRE-RELEASE':'产品尚未发布','46 mm','B + C','EonLoci Studio','EonLoci MCP','id="plan"','16:00')
+ if(part==='agents/')tokens.push('observations_query','receipt_get')
+ if(part==='docs/')tokens.push('/v1/query','/v1/datasets','/v1/receipts/')
+ if(part==='query/')tokens.push('type="range"','B + C','<table')
+ if(part==='family/')tokens.push('EonLoci Maps','EonLoci Studio','EonLoci MCP','EonLoci CLI')
+ if(part==='search/')tokens.push('type="search"',(lang?'en':'zh')+'-search.json')
  if(part==='license/')for(const repo of [db,db+'-website'])for(const name of ['LICENSE','NOTICE'])tokens.push(repo+'/blob/main/'+name)
  if(part==='quickstart/')tokens.push(release.databaseCommit,'cargo build','cargo test','cargo run','B 16:00 46 mm','C 16:00 32 mm')
  if(part==='architecture/')tokens.push('class="layers"', 'ARCHITECTURE.md')
@@ -26,7 +41,8 @@ for(const lang of ['','en/'])for(const part of paths){
  for(const [,link] of html.matchAll(/(?:href|src|component-url|renderer-url)="([^"]+)"/g)){
   if(link.startsWith('#'))assert(html.includes('id="'+link.slice(1)+'"'),link)
   if(!link.startsWith('/'))continue
-  const [path,hash]=link.split('#')
+  const [raw,hash]=link.split('#')
+  const path=raw.split('?')[0]
   assert(path.startsWith(prefix),link)
   const file='dist/'+path.slice(prefix.length)+(path.endsWith('/')?'index.html':'')
   assert(existsSync(file),link)
@@ -37,7 +53,7 @@ for(const lang of ['','en/'])for(const part of paths){
  assert.equal(links.length,1,lang+part)
  assert.equal(links[0][1],geo)
  assert.match(links[0][2],/^GeoAgent Studio .*GeoAgentBuddy/)
- assert(!/GeoAgent/.test(html.replace(links[0][0],'')))
+ if(part!=='ecosystem/')assert(!/GeoAgent/.test(html.replace(links[0][0],'')))
  assert(!/D:\\Workbook|localhost:/.test(html))
 }
-console.log('18 pages, SEO, versions, status, links, anchors and assets passed.')
+console.log('38 pages, SEO, versions, status, links, anchors and assets passed.')
