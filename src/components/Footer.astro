@@ -1,0 +1,24 @@
+---
+const {en}=Astro.props
+const geo='https://guotao0628.github.io/GeoAgent-Studio/'+(en?'en/':'')
+---
+<footer class="wrap">
+  <div class="related">
+    <span>{en?'Related project':'关联项目'}</span>
+    <a href={geo}>GeoAgent Studio {en?'(now GeoAgentBuddy)':'（现名 GeoAgentBuddy）'} ↗</a>
+  </div>
+  <div class="bar">
+    <span>© 2026 EonLociDB contributors</span>
+    <span>{en?'Database and website maintainer: 郭涛 (Guo Tao)':'数据库与官网维护者：郭涛'} · <a href="mailto:guotao3s@163.com">guotao3s@163.com</a></span>
+    <a href="https://github.com/guotao0628/EonLociDB-website/blob/main/BRAND.md">{en?'Brand guide':'品牌指南'} ↗</a>
+    <a href="#top">{en?'Back to top':'回到顶部'} ↑</a>
+  </div>
+</footer>
+<style>
+footer{font-size:15px}
+.bar,.related{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;padding:18px 0}
+.related{border-block:1px solid var(--line)}
+.related a,span a{color:var(--mint)}
+a:hover{text-decoration:underline}
+@media(max-width:550px){footer{font-size:13px}.related{gap:6px}}
+</style>

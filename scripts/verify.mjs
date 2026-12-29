@@ -14,6 +14,12 @@ for(const lang of ['','en/'])for(const part of ['','about/','scenarios/','releas
   assert(existsSync(file),link)
   if(hash)assert(readFileSync(file,'utf8').includes('id="'+hash+'"'),link)
  }
- assert(!/GeoAgent|D:\\Workbook|localhost:/.test(html))
+ const geo='https://guotao0628.github.io/GeoAgent-Studio/'+lang
+ const links=[...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]*GeoAgent[^<]*)<\/a>/g)]
+ assert.equal(links.length,1,lang+part)
+ assert.equal(links[0][1],geo)
+ assert.match(links[0][2],/^GeoAgent Studio .*GeoAgentBuddy/)
+ assert(!/GeoAgent/.test(html.replace(links[0][0],'')))
+ assert(!/D:\\Workbook|localhost:/.test(html))
 }
 console.log('Eight bilingual pages, status, links, anchors and assets passed.')

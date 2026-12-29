@@ -1,4 +1,5 @@
 ---
+import Footer from './Footer.astro'
 import Nav from './Nav.astro'
 import Scene from './Scene.vue'
 import Terrain from './Terrain.astro'
@@ -50,11 +51,5 @@ const phases=[
 <p>{t('数据库和官网的自研代码均采用 Apache-2.0。第三方组件保留各自的许可，品牌标识另行管理。','Original database and website code is licensed under Apache-2.0. Third-party components retain their licenses. Separate brand guidelines apply.')}</p>
 <div class="actions"><a class="primary" href={db}>{t('数据库源码','Database source')} ↗</a><a href={db+'/blob/main/LICENSE'}>Apache-2.0 ↗</a><a href={repo}>{t('官网源码','Website source')} ↗</a><a href={db+'/issues'}>{t('提交使用场景','Share a use case')} ↗</a></div></div></div></section>
 </main>
-<footer class="wrap bar">
-  <span>© 2026 EonLociDB contributors</span>
-  <span>{t('数据库与官网维护者：郭涛','Database and website maintainer: 郭涛 (Guo Tao)')} · <a href="mailto:guotao3s@163.com">guotao3s@163.com</a></span>
-  <a href={repo+'/blob/main/BRAND.md'}>{t('品牌指南','Brand guide')} ↗</a>
-  <a href="#top">{t('回到顶部','Back to top')} ↑</a>
-</footer>
-<style>footer.bar{flex-wrap:wrap;gap:12px 22px}footer span a{display:inline-block;color:var(--mint)}</style>
+<Footer en={en}/>
 </body></html>
