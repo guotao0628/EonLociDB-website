@@ -8,24 +8,24 @@ assert.match(release.databaseVersion,/^\d+\.\d+\.\d+-alpha\.\d+$/)
 assert.match(release.databaseCommit,/^[a-f0-9]{40}$/)
 assert.equal(release.stage,'alpha')
 assert.equal(release.packages.length,1)
-assert.match(release.packages[0].sha256,/^[a-f0-9]{64}$/)
-assert(release.packages[0].url.includes('/v'+release.databaseVersion+'/'))
+const pkg=release.packages[0]
+assert.match(pkg.sha256,/^[a-f0-9]{64}$/)
+assert.equal(pkg.name,'EonLociDB-v'+release.databaseVersion+'-windows-x86_64.zip')
+assert.equal(pkg.url,'https://github.com/guotao0628/EonLociDB/releases/download/v'+release.databaseVersion+'/'+pkg.name)
 if(process.argv.includes('--remote')){
- const options={signal:AbortSignal.timeout(30000)}
- let manifest
- try{
-  const raw='https://raw.githubusercontent.com/guotao0628/EonLociDB/'+release.databaseCommit+'/Cargo.toml'
-  const response=await fetch(raw,{signal:AbortSignal.timeout(10000)})
-  assert(response.ok,'Cannot retrieve raw Cargo.toml')
-  manifest=await response.text()
- }catch{
-  console.warn('Raw endpoint unavailable, checking the same commit via GitHub Contents API')
-  const response=await fetch('https://api.github.com/repos/guotao0628/EonLociDB/contents/Cargo.toml?ref='+release.databaseCommit,options)
-  assert(response.ok,'Cannot retrieve pinned Cargo.toml')
-  const file=await response.json()
-  assert.equal(file.encoding,'base64')
-  manifest=Buffer.from(file.content,'base64').toString('utf8')
+ const repository='https://api.github.com/repos/guotao0628/EonLociDB'
+ const get=async path=>{
+  const response=await fetch(repository+path,{redirect:'error',signal:AbortSignal.timeout(30000),headers:process.env.GITHUB_TOKEN?{Authorization:'Bearer '+process.env.GITHUB_TOKEN}:{}})
+  assert(response.ok,'GitHub verification failed '+response.status+' '+path)
+  return response.json()
  }
+ const [published,ref,file]=await Promise.all([get('/releases/tags/v'+release.databaseVersion),get('/git/ref/tags/v'+release.databaseVersion),get('/contents/Cargo.toml?ref='+release.databaseCommit)])
+ assert.equal(ref.object.sha,release.databaseCommit)
+ const asset=published.assets.find(a=>a.name===pkg.name)
+ assert(published.prerelease && !published.draft && asset?.browser_download_url===pkg.url && asset.state==='uploaded')
+ assert.equal(asset.digest,'sha256:'+pkg.sha256)
+ assert.equal(asset.size,pkg.size)
+ const manifest=Buffer.from(file.content,'base64').toString('utf8')
  const workspace=manifest.split('[workspace.package]')[1]?.split(/^\[/m)[0]
  assert.equal(workspace?.match(/^version\s*=\s*"([^"]+)"/m)?.[1],release.databaseVersion,'Database versions differ')
 }

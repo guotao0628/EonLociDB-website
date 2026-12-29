@@ -2,7 +2,7 @@ type Topic=[string,string,string,...[string,string][]]
 export const topics=(en:boolean)=>{
  const t=(z:string,e:string)=>en?e:z
  return {
-  family:[t('产品家族','Products'),t('五个组件，一份观测','Five components, one observation'),t('从命令行核对一条降雨记录，再了解这条记录将如何进入地图、桌面和智能体。可运行 CLI 示例，也可在官网体验同一筛选函数的 WASM 版本。','Start with the CLI and follow the design from an observation to a map, a desktop review and an agent response. Run the CLI or try the same filter in the website’s WASM lab.')],
+  family:[t('产品家族','Products'),t('从数据接入到地图核验','From ingestion to map review'),t('从命令行核对一条降雨记录，再了解这条记录将如何进入地图、桌面和智能体。单机 CLI 可建库、导入和出图。','The local CLI can create a database, import observations and render a map. Desktop and agent tools are planned.')],
   query:[t('交互查询','Query lab'),t('哪些站点超过阈值？','Which stations exceed the threshold?'),t('调整范围、时刻和雨量，查看每一步保留的站点。示例在浏览器中筛选合成数据，不连接数据库。','Choose an area, time and rainfall threshold. Follow the stations through each step. This simulator filters synthetic data in your browser without a database connection.')],
   model:[t('数据模型','Data model'),t('如何描述一条观测','Anatomy of an observation'),t('以 B 站 16:00 的 46 mm 为例。以下为设计契约，字段与示例 ID 用于解释数据关系。','Consider 46 mm at station B at 16:00. The following design uses illustrative identifiers to explain how records relate.')],
   agents:[t('智能体','Agents'),t('让回答可以回到观测','Trace an answer to its observations'),t('MCP 工具仍在设计中。以“哪些站点超标”为例，模型提出条件，数据库负责授权和执行。','MCP tools are planned. For a question about exceedances, the model proposes filters while the database controls access and execution.')],
@@ -32,8 +32,8 @@ export const entries=(en:boolean)=>{
  [t('只读连接','Read-only connection'),t('先验证 Streamable HTTP 初始化和工具发现，再向 EonLociDB 传递流域和时段。首轮不开放写库或地图发布。','Validate Streamable HTTP initialization and tool discovery, then pass the basin and time range to EonLociDB. Initial tests exclude writes and map publishing.')],
  [t('交叉验收','Cross-check'),t('以同一身份和版本对照 CLI、地图和实验报告中的站号、单位与记录来源。测试撤权、取消与空结果。','Compare station IDs, units and sources across CLI, map and report for one identity and version. Test revocation, cancellation and empty results.')]],
  faq:[
- [t('现在可以安装正式数据库吗？','Is there a production installer?'),t('目前提供 Rust 源码和 Windows x64 便携预览包，尚无正式安装包、托管服务或容器镜像。','Rust source and a Windows x64 portable preview are available. There is no production installer, hosted service or container image yet.')],
- [t('如何离线运行？','How can I run offline?'),t('使用旧版实验时，先安装支持 2024 版次的 Rust 和 Git，按快速开始检出指定提交。之后可离线编译、测试和运行 example。','For the earlier exercise, install Git and Rust with edition 2024 support. Check out the pinned quick-start commit. Build, test and run example offline.')],
+ [t('现在可以安装正式数据库吗？','Is there a production installer?'),t('提供 Windows x64 便携预览版和 Rust 源码。暂无生产安装包或托管服务。','A Windows x64 portable preview and Rust source are available. No production installer or hosted service is offered.')],
+ [t('如何离线运行？','How can I run offline?'),t('先安装支持 2024 版次的 Rust 和 Git，按快速开始检出指定提交。下载锁定依赖后可离线编译、测试和运行 example。','Install Git and Rust with edition 2024 support. Check out the pinned quick-start commit. Run cargo fetch --locked first, then build and test offline.')],
  [t('是否兼容 PostGIS 或 PostgreSQL 客户端？','Can I use PostGIS or PostgreSQL clients?'),t('示例无需外部数据库。目前未提供 PostgreSQL 协议、PostGIS 函数或现有数据库文件兼容性。','The example needs no external database. PostgreSQL wire compatibility, PostGIS functions and existing database files are unsupported.')],
  [t('开放源代码采用什么许可？','Which license applies?'),t('两个仓库的自研代码采用 Apache-2.0。分别查阅 LICENSE、NOTICE 和品牌指南，依赖保留各自许可。','Original code in both repositories uses Apache-2.0. Review LICENSE, NOTICE and the brand guide. Dependencies retain their own licenses.')],
  [t('查询会发送我的位置吗？','Does the demo send my location?'),t('演示在本地处理虚构站点，无需定位权限或模型密钥。分享链接会携带你选择的模拟条件。','The demo uses fictional stations locally without geolocation or model keys. Shared URLs include selected simulation parameters.')],

@@ -8,9 +8,9 @@
 
 [数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [开发路线图 / Roadmap](ROADMAP.md) · [Apache-2.0](LICENSE)
 
-> **当前状态** · 这里发布官网和交互示例的源代码。数据库已提供 Windows x64 便携预览包。下方命令只启动网站。
+> **当前状态** · 这里发布官网和交互示例的源代码。数据库 v0.1.0-alpha.1 已提供未签名 Windows x64 便携预览包。下方命令只启动网站。
 >
-> **Status** · This repository contains the website and interactive example. A Windows x64 database alpha is available. The commands below run the website only.
+> **Status** · This repository contains the website and interactive example. The first Windows x64 CLI preview is available. The commands below run the website only.
 
 ## 从一次查询开始
 

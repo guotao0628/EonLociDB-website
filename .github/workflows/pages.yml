@@ -27,6 +27,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: node scripts/version.mjs --remote
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: pnpm check
       - run: pnpm build
       - uses: actions/upload-pages-artifact@v3

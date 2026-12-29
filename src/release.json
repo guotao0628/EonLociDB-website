@@ -10,7 +10,8 @@
       "url": "https://github.com/guotao0628/EonLociDB/releases/download/v0.1.0-alpha.1/EonLociDB-v0.1.0-alpha.1-windows-x86_64.zip",
       "size": 1377517,
       "sha256": "2712fb8ac7b6fb30e27e8573813bdc204072bab7844b32ab71931abde39cf374",
-      "checksums": "https://github.com/guotao0628/EonLociDB/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt"
+      "checksums": "https://github.com/guotao0628/EonLociDB/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt",
+      "name": "EonLociDB-v0.1.0-alpha.1-windows-x86_64.zip"
     }
   ],
   "labVersion": "0.1.0-dev.1",

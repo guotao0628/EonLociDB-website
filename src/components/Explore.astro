@@ -13,11 +13,14 @@ const catalog=topics(en)
 const info=entries(en)
 const rows=info[slug as keyof typeof info]
 const products=[
- ['DB',0,t('管理观测版本与事务，按流域和时段定位原始记录。已提供单机持久化预览。','Manage versions and transactions and locate observations by basin and time. Local persistence is in alpha.'),'architecture'],
- ['CLI',0,t('运行 example，核对 B、C 两个站点。Alpha 支持建库、导入与查询。','Run example to verify B and C. Alpha supports local stores, imports and queries.'),'quickstart'],
+ ['DB',0,t('管理观测版本与事务，按流域和时段定位原始记录。支持本地持久化。','Manage versions and transactions and locate observations by basin and time. Data persists locally.'),'architecture'],
+ ['CLI',0,t('运行 example，核对 B、C 两个站点。可用 init 和 import 建库并导入数据。','Run example to verify B and C. Use init and import to load a local database.'),'quickstart'],
+ ['Connect',0,t('校验站点与观测 CSV、流域 GeoJSON 和 GeoTIFF，按批次导入。','Validate and import CSV, GeoJSON and GeoTIFF batches.'),notes+'docs/P0_PREVIEW.md'],
+ ['Catalog',0,t('按数据版本、范围和时次查看资产。','Inspect assets by version, extent and time.'),notes+'docs/P0_PREVIEW.md'],
+ ...['Compute','Events','Cube','Exchange','Routing','Scene'].map((label,i)=>[label,2,t(['空间计算','时空事件订阅','多时相遥感','快照数据交换','路网分析','三维场景'][i],['Spatial computation','Event subscriptions','Multi-temporal imagery','Snapshot exchange','Routing analysis','3D scenes'][i]),notes+'docs/MIDDLEWARE_OPTIONS.md'] as const),
  ['Studio',2,t('沿时间轴检查地图和证据表，重现地块边界变化。','Review maps and evidence along a timeline and replay parcel boundary changes.'),'roadmap'],
  ['MCP',2,t('为智能体提供受限的只读查询和回执读取。','Expose scoped, read-only queries and receipt retrieval to agents.'),'agents'],
- ['Maps',1,t('独立地图服务计划叠加流域矢量和降雨栅格，按像元核对数据来源。','An optional map service would overlay basin vectors and rainfall rasters and trace individual pixels.'),notes+'docs/MAP_SERVICE.md']
+ ['Maps',0,t('本地叠加矢量和栅格，输出 PNG、GeoJSON，点查像元。网络服务仍在规划。','Overlay local vectors and rasters, export PNG and GeoJSON, and sample pixels. Network serving is planned.'),notes+'docs/MAP_SERVICE.md']
 ] as const
 const compare=[
  ['PostgreSQL','https://www.postgresql.org/about/',t('客户端与数据库服务端','Client and server'),t('关系事务、多用户写入，空间需求可评估 PostGIS。','Relational transactions and multi-user writes. Consider PostGIS for spatial workloads.')],
@@ -27,6 +30,7 @@ const compare=[
 ]
 const history=[
  ['v0.4.0',t('发布 Rust WASM 实验、地图、基准、下载中心、接口参考、博客、社区和订阅。','Published the Rust WASM lab, map, benchmarks, downloads, API reference, engineering posts, community and feeds.'),website+'/commits/main/'],
+ ['v0.3.1',t('首版 CLI 下载、校验值和恢复自检。','CLI download, checksum and recovery self-test.'),website+'/commit/fd85bfd'],
  ['v0.3.0',t('新增查询实验、全文搜索、产品家族、数据模型和智能体专题。优化地形加载、移动端与键盘操作。','Added the query lab, full-text search, family, data model and agent guides. Improved terrain loading, mobile layout and keyboard use.'),website+'/commit/57d7714'],
  ['v0.2.0',t('新增双语快速开始、架构、路线图、许可和版本校验。','Added bilingual setup, architecture, roadmap, licensing and version checks.'),website+'/commit/47c1b9d'],
  ['v0.1.0',t('上线中英文官网与模拟观测地形图。','Launched the bilingual site and simulated terrain observations.'),website+'/commit/f8bab98']

@@ -5,12 +5,12 @@ interface Props{en:boolean;slug:string}
 const {en,slug}=Astro.props
 const t=(z:string,e:string)=>en?e:z
 const root=import.meta.env.BASE_URL+(en?'en/':'')
-const ref=release.labCommit
+const ref=release.databaseCommit
 const notes=db+'/blob/'+ref+'/'
 const start=[
  [t('准备环境','Check prerequisites'),t('安装 Git 和支持 2024 版次的稳定 Rust 工具链。确认以下命令均能显示版本。','Install Git and stable Rust with edition 2024 support. Check that all three commands print versions.'),'git --version\nrustc --version\ncargo --version'],
- [t('获取已验证的源码','Get the verified source'),t('在新目录中克隆公开仓库，切换到本页验证的提交。后续步骤可离线执行。','Clone into a fresh directory and check out the tested commit. The remaining steps work offline.'),'git clone '+db+'.git\ncd EonLociDB\ngit checkout --detach '+ref],
- [t('编译并运行测试','Build and test'),t('在仓库根目录编译，确认 4 项测试通过，覆盖边界、缺失值、时间和阈值。','Build at the repository root. Expect four passing tests covering boundaries, missing data, time and thresholds.'),'cargo build --locked --offline\ncargo test --workspace --locked --offline'],
+ [t('获取已验证的源码','Get the verified source'),t('在新目录中克隆公开仓库，切换到本页验证的提交。首次下载锁定依赖后可离线执行。','Clone into a fresh directory and check out the tested commit. Fetch the locked dependencies once before working offline.'),'git clone '+db+'.git\ncd EonLociDB\ngit checkout --detach '+ref],
+ [t('编译并运行测试','Build and test'),t('在仓库根目录运行工作区和集成测试。','Build at the repository root and run unit and integration tests.'),'cargo fetch --locked\ncargo build --locked --offline\ncargo test --workspace --locked --offline'],
  [t('运行示例','Run the example'),t('示例只查询内置数据，不创建持久化数据库。','This example reads built-in data and creates no persistent database.'),'cargo run --locked --offline -p eonloci-cli -- example'],
  [t('对照预期输出','Check the output'),t('A 站为 29 mm，未超过阈值。等于 30 mm、缺测、区外和其他时刻的记录也会被排除。','A records 29 mm. Equal-to-threshold, missing, out-of-area and other-hour observations are excluded too.'),'B 16:00 46 mm\nC 16:00 32 mm']
 ]
@@ -29,7 +29,8 @@ const layers=[
  [t('存储层','Storage'),t('数据文件与索引','Files and indexes'),t('管理数据页、索引和恢复日志，保留观测 ID 与来源版本。','Manage pages, indexes and recovery logs. Preserve observation IDs and source versions.')]
 ]
 ---
-{slug==='quickstart'&&<><h2>{t('旧版离线参考实验','Pinned offline exercise')} · v{release.labVersion}</h2>
+{slug==='quickstart'&&<>
+<div class="actions"><a class="primary" href={root+'release/'}>{t('Windows 便携包与自检','Windows download and self-test')} →</a><a href={notes+'docs/P0_PREVIEW.md'}>{t('建库与恢复教程','Create and restore a database')} ↗</a></div>
 {start.map(([title,text,code],i)=><section class="step"><span class="label">0{i+1}</span><div><h2>{title}</h2><p>{text}</p><pre tabindex="0"><code>{code}</code></pre></div></section>)}
 <div class="actions"><a class="primary" href={root}>{t('对照首页示例','Compare with the demo')} →</a><a href="https://rustup.rs/">Rustup ↗</a></div></>}
 {slug==='docs'&&<div class="docgrid">{docs.map(([url,title,text])=><a href={url.startsWith('https:')?url:root+url}><h2>{title} {url.startsWith('https:')?'↗':'→'}</h2><p>{text}</p></a>)}</div>}
@@ -40,8 +41,8 @@ const layers=[
 <p>{t('流域边界 + 16:00 + 小时雨量 > 30 mm → 检查访问范围 → 筛选观测 → 返回 B、C 两站。单机预览支持查询与回执复算，网络服务与智能体权限集成仍在规划。','Watershed + 16:00 + hourly rain above 30 mm → check scope → filter observations → return B and C. The local alpha supports queries and receipt replay. Network access and agent authorization are planned.')}</p>
 <div class="actions"><a href={notes+'ARCHITECTURE.md'}>{t('架构设计','Architecture notes')} ↗</a><a href={notes+'docs/TECHNICAL_ROADMAP.md'}>{t('内核技术路线','Engine design')} ↗</a></div></>}
 {(slug==='roadmap'||slug==='release')&&<>
-<div class="milestones">{[t('离线 CLI 与模拟观测','Offline CLI and fixtures'),t('内核性能优化','Engine optimization'),t('MCP 与桌面核验','MCP and desktop review')].map((title,i)=><div><em>{status(en)[i]}</em><b>{title}</b></div>)}</div>
-<p>{t('网页实验基线','Browser lab baseline')} · <a href={db+'/tree/'+ref}>v{release.labVersion} / {ref.slice(0,7)} ↗</a></p></>}
+<div class="milestones">{[t('离线 CLI 与模拟观测','Offline CLI and fixtures'),t('单机 Rust 内核的性能优化','Local engine optimization'),t('MCP 与桌面核验','MCP and desktop review')].map((title,i)=><div><em>{status(en)[i]}</em><b>{title}</b></div>)}</div>
+<p>{t('验证基线','Verified source')} · <a href={db+'/tree/'+ref}>v{release.databaseVersion} / {ref.slice(0,7)} ↗</a></p></>}
 {slug==='roadmap'&&<>
 {phases(en).map(([name,body,gate],i)=><section id={'p'+i} class="step"><span class="label">P{i}</span><div><h2>{name} <em>{status(en)[i?2:0]}</em></h2><p>{body}</p><p><strong>{t('验收目标','Acceptance target')} · </strong>{gate}</p></div></section>)}
 <div class="actions"><a href={db+'/blob/main/ROADMAP.md'}>{t('最新规划','Latest plan')} ↗</a><a href={db+'/blob/main/docs/BACKLOG.md'}>{t('开发清单','Backlog')} ↗</a><a href={notes+'docs/DELIVERY.md'}>{t('验收方案','Delivery plan')} ↗</a></div></>}

@@ -23,7 +23,9 @@ const max=Math.max(...bench.samples)
 <p>{t('未签名便携预览包，仅在可信单机上使用可重建数据。核对摘要后解压，用 PowerShell 7 运行 portable-check.ps1。无需安装 Rust。Linux 仅验证了源码构建。','Unsigned portable preview for reproducible data on a trusted machine. Verify the digest, extract and run portable-check.ps1 in PowerShell 7. No Rust installation is needed. Linux is source-tested only.')}</p>
 <div class="actions"><a class="primary" href={win.url}>{t('下载便携包','Portable ZIP')} ↓</a><a href={win.checksums}>SHA256SUMS.txt ↗</a><a href={db+'/releases/tag/v'+release.databaseVersion}>{t('预发布说明','Release notes')} ↗</a><a href={db+'/tree/'+release.databaseCommit}>{t('Alpha 源码','Alpha source')} ↗</a></div>
 <p>{win.size.toLocaleString('en-US')} B · SHA-256 · <code>{win.sha256}</code></p>
-<pre tabindex="0">Get-FileHash {win.url.split('/').pop()} -Algorithm SHA256</pre>
+<pre tabindex="0">Get-FileHash {win.name} -Algorithm SHA256</pre>
+<p>{t('核验后在解压目录自检，脚本将建库、导入模拟数据、出图并恢复备份。','After verification, run the self-test in the extracted folder to create a database, import fixtures, render a map and restore a backup.')}</p>
+<pre tabindex="0"><code>.\portable-check.ps1</code></pre>
 </section>}
 {['lab','maps'].includes(slug)&&<>
 <FieldLab en={en} map={slug==='maps'} client:load/>
