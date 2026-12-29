@@ -7,6 +7,10 @@ const geo='https://guotao0628.github.io/GeoAgent-Studio/'+(en?'en/':'')
 ---
 <footer class="wrap">
   <div class="related directory">
+    {([['lab','WASM 实验','Playground'],['maps','地图实验','Map lab'],['benchmarks','性能基准','Benchmarks'],['api','接口参考','API'],['downloads','下载','Downloads'],['integrations','生态集成','Integrations'],['blog','技术博客','Blog'],['community','社区','Community'],['subscribe','订阅更新','Subscribe']]).map(([url,z,e])=><a href={root+url+'/'}>{en?e:z}</a>)}
+    <a href={root+'rss.xml'}>RSS ↗</a>
+  </div>
+  <div class="related directory">
     {([['query','交互查询','Query lab'],['developers','开发者中心','Developers'],['ecosystem','产品生态','Ecosystem'],['changelog','更新日志','Changelog'],['faq','常见问题','FAQ'],['search','搜索','Search'],['about','关于','About']]).map(([url,z,e])=><a href={root+url+'/'}>{en?e:z}</a>)}
   </div>
   <div class="related">
@@ -33,5 +37,5 @@ footer{font-size:15px}
 .related{border-block:1px solid var(--line)}
 .directory{border-bottom:0}.resources{border-top:0}.related a,span a{color:var(--mint)}
 a:hover{text-decoration:underline}
-@media(max-width:550px){footer{font-size:13px}.related{gap:6px}}
+@media(max-width:550px){footer{font-size:13px}.related{gap:6px 16px}.directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;overflow-wrap:anywhere}}
 </style>

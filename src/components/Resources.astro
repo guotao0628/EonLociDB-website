@@ -1,0 +1,73 @@
+---
+import {db,website} from '../site'
+import {resources,posts} from '../resources'
+import release from '../release.json'
+import {api,assets,bench} from '../data/lab.json'
+import FieldLab from './FieldLab.vue'
+interface Props{slug:string;en:boolean}
+const {slug,en}=Astro.props
+const t=(z:string,e:string)=>en?e:z
+const base=import.meta.env.BASE_URL
+const root=base+(en?'en/':'')
+const files=base+'files/'
+const links=resources(en)
+const items=Object.entries(links)
+const source=db+'/blob/'+api.commit+'/'
+const labels=[t('源码快照','Source snapshot'),'Rust WASM',t('模拟观测','Station fixture'),t('复测脚本','Runner'),t('原始结果','Raw results'),t('接口元数据','API metadata'),t('容器构建配方','Build recipe'),t('Python 核验','Python check'),'Apache-2.0','NOTICE']
+const max=Math.max(...bench.samples)
+---
+{['lab','maps'].includes(slug)&&<>
+<FieldLab en={en} map={slug==='maps'} client:load/>
+<section class="note"><h2>{slug==='maps'?t('图层与读数','Reading the layers'):t('试一试边界条件','Try a boundary case')}</h2>
+<p>{slug==='maps'?t('栅格按同一时刻有值站点的距离平方倒数加权，包含选区外观测，四舍五入到整数。12:00 只有 B 站，整个面为常数。F 站缺测处的估算值不能当作实测值。','Raster cells use inverse squared distance to all reporting stations at that hour, including those outside the box, rounded to integers. At noon only B reports, so the surface is constant. An estimate at missing station F is not an observation.'):t('16:00 时将东界调到 9，C 站离开选区。向东扩至 11，D 站进入。阈值为 30 时排除 E，缺测的 F 始终不参与。该模块仅提供只读筛选，不写入磁盘。','At 16:00 move east to 9 to exclude C, then to 11 to include D. A threshold of 30 excludes E. F never qualifies because its reading is missing. This read-only filter writes nothing to disk.')}</p>
+<div class="actions"><a href={root+(slug==='maps'?'lab/':'maps/')}>{slug==='maps'?t('查询实验','Playground'):t('打开地图','Open map')} →</a><a href={files+'rain.csv'} download>CSV ↓</a><a href={source+'crates/eonloci-domain/src/lib.rs'}>Query::select ↗</a></div>
+</section></>}
+{slug==='benchmarks'&&<>
+<div class="metric"><strong>{bench.medianMs} ms</strong> · {t('每轮 10 万次调用的中位数','Median per 100,000 calls')}</div>
+<figure><figcaption>{t('11 轮耗时（毫秒）','11 timed batches (ms)')}</figcaption>
+<ol class="samples">{bench.samples.map((ms,i)=><li><span>{i+1}</span><meter min="0" max={max} value={ms} aria-label={t('第','Batch ')+(i+1)+t('轮','')}></meter><b>{ms}</b></li>)}</ol></figure>
+<h2>{t('复测条件','Reproduce')}</h2><p>{bench.os} · {bench.cpu} · Node.js {bench.runtime} · {api.compiler}</p>
+<p>{t('单线程预热 10,000 次。每次传入全流域、16:00、严格大于 30 mm，累计校验 B、C 对应位掩码。下载以下两个文件放在同一目录后运行。','Warm up with 10,000 single-threaded calls. Use the basin at 16:00 above 30 mm and check the sum of B + C bitmasks. Download the first two files to the same directory.')}</p>
+<div class="actions">{['bench.mjs','engine.wasm','results.json'].map(f=><a href={files+f} download>{f} ↓</a>)}</div><pre tabindex="0">node bench.mjs</pre></>}
+{slug==='api'&&<>
+<p><a href={db+'/tree/'+api.commit}>{api.commit.slice(0,7)} ↗</a> · <a href={files+'reference.json'}>JSON ↗</a></p>
+<h2>Rust · eonloci_domain</h2>
+{api.signatures.map(s=><pre tabindex="0"><code>{s}</code></pre>)}
+<p>{t('坐标区间含端点，小时为 0 至 23，缺测记录被跳过。返回借用的记录及雨量。','Ranges include endpoints. Hours run from 0 to 23. Missing readings are skipped. Results pair borrowed readings with rainfall values.')}</p>
+<h2>CLI</h2><pre tabindex="0"><code>{api.usage+'\nB 16:00 46 mm\nC 16:00 32 mm'}</code></pre>
+<h2>MCP · {t('设计草案','Draft')}</h2>
+{api.plannedMcp.map(tool=><article class="note"><strong>{tool.name}</strong><p>{tool.http} · {tool.scope}</p></article>)}
+<p>{t('读取回执还需保留源数据读取权限。','Receipt retrieval also requires current source access.')} <a href={source+'docs/DATA_AND_API.md'}>{t('完整契约','Full contract')} ↗</a></p></>}
+{slug==='downloads'&&<>
+<p>{t('实验基线','Lab baseline')} · v{release.databaseVersion} · <a href={db+'/tree/'+api.commit}>{api.commit.slice(0,7)} ↗</a></p>
+<div class="actions"><a class="primary" href={files+'source.zip'} download>{t('下载源码','Source ZIP')} ↓</a><a href={files+'SHA256SUMS'} download>SHA256SUMS ↓</a><a href={db+'/releases'}>{t('官方发行记录','Official releases')} ↗</a></div>
+{assets.map((a,i)=><details class="question"><summary>{labels[i]} · {a.name} · {a.size} B</summary><p>SHA-256 · <code>{a.sha256}</code></p><a href={files+a.name} download>{t('下载','Download')} ↓</a></details>)}
+<h2>{t('核验与构建','Verify and build')}</h2>
+<pre tabindex="0">Get-FileHash source.zip -Algorithm SHA256</pre><pre tabindex="0">sha256sum source.zip</pre>
+<p>{t('选择适合系统的命令，将结果与上方摘要逐字符比较。把 Dockerfile 放入源码解压目录再构建。配方未经本机 Docker 验证。','Choose the command for your OS and compare the digest above. Place Dockerfile in the extracted source folder. The recipe has not been tested locally with Docker.')}</p>
+<p>{t('如需安装 CLI 示例，在解压目录执行以下命令。它仅写入本地 cli-demo 目录。','Install the CLI example from the extracted folder. The executable goes into the local cli-demo directory.')}</p>
+<pre tabindex="0">cargo install --path apps/eonloci-cli --locked --offline --root ./cli-demo</pre>
+<pre tabindex="0">{'docker build -t eonloci-example .\ndocker run --rm eonloci-example'}</pre>
+<a href={root+'changelog/'}>{t('历史版本','Version history')} →</a></>}
+{slug==='blog'&&posts(en).map(([id,title,a,b,to])=><article id={id} class="note"><h2><a href={'#'+id}>{title}</a></h2><p>{a}</p><p>{b}</p><a href={root+to+'/'}>{t('继续探索','Explore')} →</a></article>)}
+{slug==='community'&&<>
+<div class="actions"><a class="primary" href={website+'/discussions'}>Discussions ↗</a><a href={website+'/issues/new?template=case.yml'}>{t('提交案例','Submit a case')} ↗</a><a href={root+'developers/'}>{t('贡献流程','Contribute')} →</a></div>
+<section class="note"><h2>{t('案例征集 · 流域与地块','Call for cases · Basins and parcels')}</h2><p>{t('附研究问题、局部坐标、时间区间、单位、输入记录和预期站号。注明样例许可及允许展示的署名。提交是公开的，收录前需评审。','Include a question, local coordinates, time interval, units, rows and expected IDs. Specify a license and preferred attribution. Submissions are public and reviewed before inclusion.')}</p></section>
+<h2>{t('贡献者与维护者','Contributors and maintainer')}</h2><p>郭涛 · <a href="mailto:guotao3s@163.com">guotao3s@163.com</a></p>
+<div class="actions"><a href={db+'/graphs/contributors'}>{t('数据库贡献者','Database contributors')} ↗</a><a href={website+'/graphs/contributors'}>{t('官网贡献者','Website contributors')} ↗</a></div></>}
+{slug==='integrations'&&<>
+<div class="actions"><a href={files+'rain.csv'} download>rain.csv ↓</a><a href={files+'check.py'} download>check.py ↓</a></div>
+<section class="note"><h2>Python 3</h2><p>{t('将两个文件放在同一目录，用标准库复查 B 和 C。','Save both files together. Verify B and C using only the standard library.')}</p><pre tabindex="0">{'python check.py\nB C'}</pre></section>
+<section class="note"><h2>GIS · QGIS</h2><p>{t('以分隔文本图层打开 CSV，用 x 和 y 作为点坐标。选择局部笛卡尔坐标，不指定真实地理位置。用表达式选择要素，预期选中 B、C。','Import the delimited CSV using x and y as point fields. Use a local Cartesian grid without a geographic location. Select by expression and expect B and C.')}</p><pre tabindex="0">{'"hour" = 16 AND "mm" > 30 AND "x" >= 0 AND "x" <= 10 AND "y" >= 0 AND "y" <= 10'}</pre></section>
+<h2>{t('智能体框架 · 规划','Agent frameworks · planned')}</h2><p>{t('未来由框架的 MCP 客户端发现工具，先验证字段与单位，再执行受限查询。禁止直接拼接 SQL，超时或撤权后终止。当前可用 CSV 作为本地工具输入。','A future MCP client would discover tools, verify fields and units and submit bounded queries. Avoid interpolated SQL and stop on timeout or revocation. Use the CSV as a local tool input today.')}</p><a href={root+'api/'}>MCP →</a></>}
+{slug==='subscribe'&&<section class="note"><h2>{t('访问统计','Page counts')}</h2>
+{import.meta.env.PUBLIC_STATS_ENDPOINT?<label><input type="checkbox" id="count-opt-in"/> {t('允许从下次浏览开始发送页面路径用于汇总。可随时取消。不会发送查询参数。','Allow counting page paths on future visits. Uncheck to withdraw. Query parameters are excluded.')}</label>:<p>{t('官网未启用访问统计。搜索与实验均在本地计算。','Page counting is disabled. Search and experiments run locally.')}</p>}</section>}
+{slug==='subscribe'&&<div class="actions"><a class="primary" href={root+'rss.xml'}>RSS 2.0 ↗</a><a href={base+'api/release.json'}>release.json ↗</a><a href={root+'blog/'}>{t('技术博客','Blog')} →</a></div>}
+{['docs','release'].includes(slug)&&<div class="docgrid more">{items.map(([key,[name,title]])=><a href={root+key+'/'}><h2>{name} →</h2><p>{title}</p></a>)}</div>}
+<style>
+.note{padding:26px 0;border-top:1px solid var(--line);margin:22px 0}
+.note p{margin:10px 0 16px}
+.metric{font-size:18px}.metric strong{color:var(--mint);font-size:36px}
+.samples{padding:0}.samples li{display:grid;align-items:center;grid-template-columns:32px 1fr 66px;gap:12px;font:15px/2 monospace}
+meter{width:100%;height:20px}meter::-webkit-meter-optimum-value{background:var(--mint)}
+</style>

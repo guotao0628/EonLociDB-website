@@ -30,6 +30,12 @@ const family=[
 </div>
 <Scene client:load en={en}><Terrain/></Scene>
 </section>
+<section class="wrap showcase">
+ <div><div class="label">RUST / WEBASSEMBLY</div>
+ <h2>{t('在浏览器里运行 Rust 查询','Run a Rust query in your browser')}</h2>
+ <p>{t('七条记录，一条流域边界。试着移动东界，看看 C 站何时退出结果。','Seven rows and one basin. Move the eastern edge to see when station C drops out.')}</p></div>
+ <div class="actions"><a class="primary" href={root+'lab/'}>{t('进入实验','Open lab')} →</a><a href={root+'maps/'}>{t('地图实验','Map lab')} →</a><a href={root+'benchmarks/'}>{t('性能基准','Benchmarks')} →</a></div>
+</section>
 <section class="block" id="family"><div class="wrap"><div class="label">01 / EONLOCI</div>
 <h2>{t('产品家族','Product family')}</h2><p>{t('五个组件围绕同一份观测协作。当前可运行 CLI 离线示例。','Five components are designed to share the same observations. Try the offline CLI example today.')}</p>
 <div class="family">{family.map(([name,title,text],i)=><article>

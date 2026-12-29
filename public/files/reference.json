@@ -1,0 +1,32 @@
+{
+  "commit": "4aa48f5b3fa6a500f71cb5737074f6fbb396a6c2",
+  "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "signatures": [
+    "pub struct Reading {\n    pub station: char,\n    pub cell: [i32; 2],\n    pub hour: u8,\n    pub rain_mm: Option<u16>,\n}",
+    "pub struct Query {\n    pub x: std::ops::RangeInclusive<i32>,\n    pub y: std::ops::RangeInclusive<i32>,\n    pub hour: u8,\n    pub above_mm: u16,\n}",
+    "pub fn select<'a>(&self, data: &'a [Reading]) -> Vec<(&'a Reading, u16)>"
+  ],
+  "usage": "eonloci-cli example",
+  "plannedMcp": [
+    {
+      "name": "datasets_list",
+      "http": "GET /v1/datasets",
+      "scope": "dataset.read"
+    },
+    {
+      "name": "dataset_describe",
+      "http": "GET /v1/datasets/{id}",
+      "scope": "dataset.read"
+    },
+    {
+      "name": "observations_query",
+      "http": "POST /v1/query",
+      "scope": "dataset.read"
+    },
+    {
+      "name": "receipt_get",
+      "http": "GET /v1/receipts/{id}",
+      "scope": "receipt.read"
+    }
+  ]
+}

@@ -2,7 +2,7 @@ type Topic=[string,string,string,...[string,string][]]
 export const topics=(en:boolean)=>{
  const t=(z:string,e:string)=>en?e:z
  return {
-  family:[t('产品家族','Products'),t('五个组件，一份观测','Five components, one observation'),t('从命令行核对一条降雨记录，再了解这条记录将如何进入地图、桌面和智能体。当前仅 CLI 示例可运行。','Start with the CLI and follow the design from an observation to a map, a desktop review and an agent response. Only the CLI example runs today.')],
+  family:[t('产品家族','Products'),t('五个组件，一份观测','Five components, one observation'),t('从命令行核对一条降雨记录，再了解这条记录将如何进入地图、桌面和智能体。可运行 CLI 示例，也可在官网体验同一筛选函数的 WASM 版本。','Start with the CLI and follow the design from an observation to a map, a desktop review and an agent response. Run the CLI or try the same filter in the website’s WASM lab.')],
   query:[t('交互查询','Query lab'),t('哪些站点超过阈值？','Which stations exceed the threshold?'),t('调整范围、时刻和雨量，查看每一步保留的站点。示例在浏览器中筛选合成数据，不连接数据库。','Choose an area, time and rainfall threshold. Follow the stations through each step. This simulator filters synthetic data in your browser without a database connection.')],
   model:[t('数据模型','Data model'),t('如何描述一条观测','Anatomy of an observation'),t('以 B 站 16:00 的 46 mm 为例。以下为设计契约，字段与示例 ID 用于解释数据关系。','Consider 46 mm at station B at 16:00. The following design uses illustrative identifiers to explain how records relate.')],
   agents:[t('智能体','Agents'),t('让回答可以回到观测','Trace an answer to its observations'),t('MCP 工具仍在设计中。以“哪些站点超标”为例，模型提出条件，数据库负责授权和执行。','MCP tools are planned. For a question about exceedances, the model proposes filters while the database controls access and execution.')],

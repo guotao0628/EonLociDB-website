@@ -2,7 +2,7 @@
 const {en,slug=''}=Astro.props
 const base=import.meta.env.BASE_URL
 const root=base+(en?'en/':'')
-const links=[['quickstart/','快速开始','Quick start'],['docs/','文档','Docs'],['query/','交互查询','Query lab'],['family/','产品家族','Family'],['scenarios/','应用场景','Use cases'],['roadmap/','开发路线图','Roadmap'],['release/','发行状态','Releases'],['search/','搜索','Search']]
+const links=[['quickstart/','快速开始','Quick start'],['docs/','文档','Docs'],['lab/','在线实验','Playground'],['family/','产品家族','Family'],['scenarios/','应用场景','Use cases'],['roadmap/','开发路线图','Roadmap'],['downloads/','下载','Downloads'],['search/','搜索','Search']]
 ---
 <header><div class="wrap bar">
 <a href={root} class="logo"><img src={base+'mark.svg'} alt="" width="36" height="36"/>EonLoci<span>DB</span></a>

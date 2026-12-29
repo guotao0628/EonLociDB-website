@@ -84,3 +84,30 @@ Keep the website version in package.json and src/release.json in sync. Pin the v
 模拟器与首页共用 src/observations.ts，在本地按范围、时刻和严格大于阈值筛选。查询页 URL 可重放条件。构建结束后 scripts/index-site.mjs 从 sitemap 和各页正文生成中英文索引，搜索词在浏览器内匹配。地形资源由 src/pages/terrain.svg.ts 生成。
 
 The simulator shares the homepage observations and stores filter choices in the URL. It uses no database connection. The build generates language-specific search indexes from page bodies, excluding search pages. Verify the output with pnpm build and pnpm preview.
+
+## v0.4.0 · Rust WASM
+
+[实验 / Lab](https://guotao0628.github.io/EonLociDB-website/lab/) · [地图 / Maps](https://guotao0628.github.io/EonLociDB-website/maps/) · [文件 / Downloads](https://guotao0628.github.io/EonLociDB-website/downloads/) · [社区 / Community](https://github.com/guotao0628/EonLociDB-website/discussions)
+
+普通构建使用已校验的实验文件。更新数据库基线时先在本地检出数据库仓库，确保包含 src/release.json 指定的提交。安装 rustup target add wasm32-unknown-unknown 后运行以下命令。生成脚本只读取固定提交的 Git 对象，提取 CLI 样例、类型签名和 MCP 草案，记录本机复测结果。仅在可信源码上执行。发布前检查生成差异和许可。
+
+Regular builds verify the checked-in assets. To refresh them, use a trusted local checkout containing the pinned commit, install the Rust WASM target, then run the following. The generator also replaces timing samples with local measurements. Review before publishing.
+
+```sh
+node scripts/lab.mjs ../database
+node scripts/check-lab.mjs
+pnpm check
+pnpm build
+```
+
+### 域名和统计 / Hosting
+
+默认使用现有 Pages 路径。切换前先在 GitHub 验证域名所有权，配置 Pages 自定义域名、DNS 和 HTTPS。在仓库 Actions 变量中将 SITE_URL 设置为带尾斜杠的 HTTPS 根地址。重新部署并核对 canonical、站内搜索、RSS、robots、站点地图和两种语言的资源。将 sitemap.xml 提交给已验证的搜索平台。回退时清除变量、恢复 Pages 设置并重新构建。不要提前写入 CNAME。
+
+The existing Pages URL remains the default. Test a root build with SITE_URL=https://example.org/ before switching DNS. Domain verification, indexing requests and DNS changes are separate deployment steps.
+
+默认不启用访问统计。PUBLIC_STATS_ENDPOINT 仅用于自行管理、允许跨域 POST 的 HTTPS 计数服务。配置后在订阅页由访客主动选择，浏览器启用 DNT 或 GPC 时不发送。请求正文仅含路径，不含查询条件和片段。接收端需关闭原始访问日志、限定来源、聚合计数并说明保存期限。
+
+Page counting is off by default. Configure PUBLIC_STATS_ENDPOINT only for a reviewed HTTPS counter. Visitors can opt in or revoke on Subscribe. Only the pathname is posted. Respect DNT/GPC, disable raw logging, restrict allowed origins and document retention.
+
+Optional counter for a separately managed host: build the site, set COUNTS_FILE to a private writable JSON path outside dist, then run node scripts/count.mjs. The service binds to localhost port 8174. Reverse-proxy POST /count with HTTPS, no access logs and rate limiting. It accepts only known paths from the configured origin and keeps daily totals, pruning older entries on the next counted visit after 30 days. This service is not deployed by Pages.

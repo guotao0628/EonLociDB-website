@@ -1,10 +1,17 @@
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
 const db='https://github.com/guotao0628/EonLociDB'
-const prefix='/EonLociDB-website/'
-const base='https://guotao0628.github.io'+prefix
+const base=process.env.SITE_URL||'https://guotao0628.github.io/EonLociDB-website/'
+const prefix=new URL(base).pathname
 const release=JSON.parse(readFileSync('src/release.json','utf8'))
-assert.deepEqual(JSON.parse(readFileSync('dist/api/release.json','utf8')),release)
+const {labFiles,feeds,...metadata}=JSON.parse(readFileSync('dist/api/release.json','utf8'))
+assert.deepEqual(metadata,release)
+assert.equal(labFiles.length,10)
+for(const f of labFiles)assert(existsSync('dist/'+f.url.slice(prefix.length)))
+for(const feed of feeds){
+ const rss=readFileSync('dist/'+feed.slice(prefix.length),'utf8')
+ assert(rss.includes(base)&&rss.includes('v'+release.websiteVersion)&&rss.split('<item>').length===6)
+}
 for(const lang of ['zh','en']){
  const image=readFileSync('dist/share-'+lang+'.png')
  assert.equal(image.readUInt32BE(16),1200)
@@ -12,7 +19,7 @@ for(const lang of ['zh','en']){
 }
 const map=readFileSync('dist/sitemap.xml','utf8')
 assert(readFileSync('dist/robots.txt','utf8').includes('Sitemap: '+base+'sitemap.xml'))
-const paths=['','about/','scenarios/','release/','quickstart/','docs/','architecture/','license/','roadmap/','family/','query/','model/','agents/','ecosystem/','compare/','developers/','changelog/','faq/','search/']
+const paths=['','about/','scenarios/','release/','quickstart/','docs/','architecture/','license/','roadmap/','family/','query/','model/','agents/','ecosystem/','compare/','developers/','changelog/','faq/','search/','lab/','maps/','benchmarks/','api/','downloads/','blog/','community/','integrations/','subscribe/']
 assert.equal(map.split('<loc>').length-1,paths.length*2)
 for(const lang of ['','en/'])for(const part of paths){
  const html=readFileSync('dist/'+lang+part+'index.html','utf8')
@@ -28,6 +35,10 @@ for(const lang of ['','en/'])for(const part of paths){
   'id="locale" href="'+prefix+(lang?'':'en/')+part+'"']
  assert(map.includes('<loc>'+base+lang+part+'</loc>'))
  if(!part)tokens.push(lang?'PRE-RELEASE':'产品尚未发布','46 mm','B + C','EonLoci Studio','EonLoci MCP','id="plan"','16:00')
+ if(part==='lab/'||part==='maps/')tokens.push('Rust / WASM','rain.csv')
+ if(part==='api/')tokens.push('receipt_get','eonloci-cli example')
+ if(part==='downloads/')tokens.push('source.zip','SHA256SUMS')
+ if(part==='community/')tokens.push('/discussions','case.yml')
  if(part==='agents/')tokens.push('observations_query','receipt_get')
  if(part==='docs/')tokens.push('/v1/query','/v1/datasets','/v1/receipts/')
  if(part==='query/')tokens.push('type="range"','B + C','<table')
@@ -56,4 +67,4 @@ for(const lang of ['','en/'])for(const part of paths){
  if(part!=='ecosystem/')assert(!/GeoAgent/.test(html.replace(links[0][0],'')))
  assert(!/D:\\Workbook|localhost:/.test(html))
 }
-console.log('38 pages, SEO, versions, status, links, anchors and assets passed.')
+console.log('56 pages, SEO, versions, status, links, anchors and assets passed.')

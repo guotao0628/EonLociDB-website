@@ -3,3 +3,6 @@ Copyright 2026 EonLociDB contributors
 
 This distribution contains the website and a synthetic observation example.
 Names and logos identify the project. See BRAND.md for brand guidance.
+
+The lab includes EonLociDB reference code compiled to WebAssembly and a source archive.
+Copyright 2026 EonLociDB contributors. See files/LICENSE and files/NOTICE.

@@ -15,6 +15,7 @@ const url=(locale:string)=>new URL(base+locale+slug,Astro.site)
 <title>{title}</title>
 <meta name="description" content={desc}/>
 <link rel="icon" href={base+'mark.svg'}/>
+<link rel="alternate" type="application/rss+xml" title="EonLociDB RSS" href={url(en?'en/':'').origin+base+(en?'en/':'')+'rss.xml'}/>
 <link rel="canonical" href={url(en?'en/':'')}/>
 <link rel="alternate" hreflang="zh-CN" href={url('')}/>
 <link rel="alternate" hreflang="en" href={url('en/')}/>
@@ -32,5 +33,16 @@ const url=(locale:string)=>new URL(base+locale+slug,Astro.site)
 <Nav en={en} slug={slug}/>
 <main id="content"><slot/></main>
 <Footer en={en}/>
+<script>
+ const endpoint=import.meta.env.PUBLIC_STATS_ENDPOINT
+ const consent=document.querySelector<HTMLInputElement>('#count-opt-in')
+ if(consent){
+  consent.checked=localStorage.getItem('eonloci-count')==='yes'
+  consent.addEventListener('change',()=>localStorage.setItem('eonloci-count',consent.checked?'yes':'no'))
+ }
+ if(endpoint && !(navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl && navigator.doNotTrack!=='1' && localStorage.getItem('eonloci-count')==='yes'){
+  fetch(endpoint,{method:'POST',body:location.pathname,credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
+ }
+</script>
 </body>
 </html>

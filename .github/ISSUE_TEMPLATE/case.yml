@@ -1,0 +1,26 @@
+name: "案例征集 / Submit a case"
+description: "用合成数据复现一个时空查询 / Share a synthetic query"
+title: "[Case] "
+body:
+  - type: markdown
+    attributes:
+      value: "此表单公开。请移除真实位置、个人信息与访问密钥。 Public submission. Remove real locations, personal data and credentials."
+  - type: textarea
+    id: question
+    attributes:
+      label: "研究问题与查询条件 / Question and filters"
+      description: "请注明坐标、时间窗口和单位 / Include coordinates, time window and units."
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: "合成数据与预期结果 / Synthetic data and expected results"
+    validations:
+      required: true
+  - type: input
+    id: permission
+    attributes:
+      label: "样例许可和署名 / License and attribution"
+    validations:
+      required: true

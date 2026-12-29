@@ -1,0 +1,158 @@
+{
+  "api": {
+    "commit": "4aa48f5b3fa6a500f71cb5737074f6fbb396a6c2",
+    "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "signatures": [
+      "pub struct Reading {\n    pub station: char,\n    pub cell: [i32; 2],\n    pub hour: u8,\n    pub rain_mm: Option<u16>,\n}",
+      "pub struct Query {\n    pub x: std::ops::RangeInclusive<i32>,\n    pub y: std::ops::RangeInclusive<i32>,\n    pub hour: u8,\n    pub above_mm: u16,\n}",
+      "pub fn select<'a>(&self, data: &'a [Reading]) -> Vec<(&'a Reading, u16)>"
+    ],
+    "usage": "eonloci-cli example",
+    "plannedMcp": [
+      {
+        "name": "datasets_list",
+        "http": "GET /v1/datasets",
+        "scope": "dataset.read"
+      },
+      {
+        "name": "dataset_describe",
+        "http": "GET /v1/datasets/{id}",
+        "scope": "dataset.read"
+      },
+      {
+        "name": "observations_query",
+        "http": "POST /v1/query",
+        "scope": "dataset.read"
+      },
+      {
+        "name": "receipt_get",
+        "http": "GET /v1/receipts/{id}",
+        "scope": "receipt.read"
+      }
+    ]
+  },
+  "bench": {
+    "runtime": "v24.24.0",
+    "os": "win32 10.0.22000 x64",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-1145G7 @ 2.60GHz",
+    "iterations": 100000,
+    "warmup": 10000,
+    "samples": [
+      5.882,
+      3.708,
+      3.72,
+      14.526,
+      4.768,
+      4.39,
+      3.959,
+      4.027,
+      3.936,
+      5.603,
+      5.376
+    ],
+    "medianMs": 4.39
+  },
+  "assets": [
+    {
+      "name": "source.zip",
+      "size": 57864,
+      "sha256": "2cb78fd9c170a16b238e9a592f077ad307fddcedab94221198d29989d17d8cd2"
+    },
+    {
+      "name": "engine.wasm",
+      "size": 16971,
+      "sha256": "b5db67b1e5bb6c180e4a91b78c8ca290e6b5348fabda0ae3ce1278ec9a04431a"
+    },
+    {
+      "name": "rain.csv",
+      "size": 104,
+      "sha256": "2c9ab2337bb5128249bad9badb29b7d3a1b64d3d63dc519a511c4a2de8708bf7"
+    },
+    {
+      "name": "bench.mjs",
+      "size": 809,
+      "sha256": "837fb3e2102dc9fdf119a4847e728e227acf75f320ba0d459def17fec9aa2646"
+    },
+    {
+      "name": "results.json",
+      "size": 377,
+      "sha256": "6f1d1f13f13fe8dc6c979ee2ae94aa8c5e71463ac924c4634af5f1d38996fca4"
+    },
+    {
+      "name": "reference.json",
+      "size": 1005,
+      "sha256": "64e1f2f1863ea2be520ae3b5ac5eb815ab8a6aab2e9a2b81d6adb7605240ed30"
+    },
+    {
+      "name": "Dockerfile",
+      "size": 466,
+      "sha256": "000030313cb64ee117d764eaead29babe4ff918fd1f17f8392159e5e60f3d540"
+    },
+    {
+      "name": "check.py",
+      "size": 467,
+      "sha256": "afe367947f049b00dc8d666f383a23451dbda5f73743a21ac7a243ac0a15c47f"
+    },
+    {
+      "name": "LICENSE",
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "name": "NOTICE",
+      "size": 117,
+      "sha256": "16aa0963fe9ba4f224513d3dbf7c170da4f474fdf3ebef7cb01fa17e8f54584a"
+    }
+  ],
+  "rows": [
+    [
+      "A",
+      "1",
+      "5",
+      "16",
+      "29"
+    ],
+    [
+      "B",
+      "5",
+      "5",
+      "16",
+      "46"
+    ],
+    [
+      "C",
+      "10",
+      "4",
+      "16",
+      "32"
+    ],
+    [
+      "D",
+      "11",
+      "5",
+      "16",
+      "50"
+    ],
+    [
+      "E",
+      "3",
+      "8",
+      "16",
+      "30"
+    ],
+    [
+      "F",
+      "4",
+      "3",
+      "16",
+      null
+    ],
+    [
+      "B",
+      "5",
+      "5",
+      "12",
+      "37"
+    ]
+  ]
+}

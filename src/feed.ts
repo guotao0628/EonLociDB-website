@@ -1,0 +1,16 @@
+import type {APIRoute} from 'astro'
+import {posts} from './resources'
+import release from './release.json'
+const escape=(value:string)=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+export function feed(en:boolean):APIRoute{
+ return ({site})=>{
+  const root=new URL(import.meta.env.BASE_URL+(en?'en/':''),site).href
+  const items=[
+   ['changelog/#v040','EonLociDB website v0.4.0',en?'Rust WASM playground, map, downloads, API reference and benchmarks.':'Rust WASM 实验、地图、下载、接口参考与性能基准。'],
+   ...posts(en).map(([id,title,a,b])=>['blog/#'+id,title,a+' '+b]),
+   ['release/','EonLociDB v'+release.databaseVersion,(en?'Verified source ':'验证基线 ')+release.databaseCommit]
+  ]
+  const xml=items.map(([path,title,body])=>'<item><title>'+escape(title)+'</title><link>'+root+path+'</link><guid isPermaLink="false">eonloci-'+(en?'en':'zh')+'-'+path+(path==='release/'?release.databaseCommit:'')+'</guid><description>'+escape(body)+'</description></item>').join('\n')
+  return new Response('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>EonLociDB · '+(en?'Updates':'更新')+'</title><link>'+root+'</link><language>'+(en?'en':'zh-CN')+'</language><description>EonLociDB · Rust / WASM</description>'+xml+'</channel></rss>',{headers:{'Content-Type':'application/rss+xml'}})
+ }
+}
