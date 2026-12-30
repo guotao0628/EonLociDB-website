@@ -14,6 +14,32 @@ Use reproducible data in a trusted single-user environment. The Windows x64 ZIP 
 
 [技术手册](https://guotao0628.github.io/EonLociDB-website/docs/) · [Walkthrough](https://guotao0628.github.io/EonLociDB-website/en/tutorial/) · [CLI](https://guotao0628.github.io/EonLociDB-website/cli/) · [Benchmarks](https://guotao0628.github.io/EonLociDB-website/en/benchmarks/)
 
+## 网站导览 · Site directory
+
+[版本文档](https://guotao0628.github.io/EonLociDB-website/versions/) · [Workbench](https://guotao0628.github.io/EonLociDB-website/en/workbench/) · [样例数据](https://guotao0628.github.io/EonLociDB-website/samples/) · [Performance lab](https://guotao0628.github.io/EonLociDB-website/en/performance/) · [SDK](https://guotao0628.github.io/EonLociDB-website/sdk/) · [Agent case](https://guotao0628.github.io/EonLociDB-website/en/cases/) · [教学](https://guotao0628.github.io/EonLociDB-website/teaching/) · [SBOM](https://guotao0628.github.io/EonLociDB-website/sbom.cdx.json)
+
+[贡献指南 / Contributing](CONTRIBUTING.md) · [行为准则 / Conduct](CODE_OF_CONDUCT.md) · [安全报告 / Security](SECURITY.md)
+
+本版包含 60 组中英文页面。工作台仅模拟候选筛选，实验室保留独立 WASM 基线。The 60 bilingual page pairs distinguish browser simulations, pinned WASM and measured CLI results.
+
+## 发布验证 · Release verification
+
+使用 Node 24 和锁定的 pnpm。Windows 默认调用 Edge，Linux 使用 Chrome 和中文字体。其他环境通过 BROWSER_CHANNEL 指定本地 Chromium 浏览器通道。构建为每页生成 1200 × 630 像素分享图。Use Edge on Windows or Chrome with CJK fonts on Linux. Set BROWSER_CHANNEL when needed. The build creates a share card per route.
+
+~~~sh
+pnpm check
+pnpm build
+pnpm test:browser
+~~~
+
+浏览器检查覆盖四种宽度、可访问名称、键盘跳转、双语入口、查询、版本筛选与资源大小。体积预算为每页 HTML 350 kB 和首次载入资源 2.5 MB。Browser smoke tests cover mobile widths, labels, keyboard navigation, locale paths, workbench and search. Size budgets are build checks, not field performance measurements.
+
+## 域名切换演练 · Domain rehearsal
+
+继续使用 GitHub Pages。切换前在本地设置 SITE_URL=https://example.org/，运行构建及浏览器检查，复核 canonical、语言链接、分享图、搜索索引和 RSS。实际切换时先核对域名所有权、DNS、Pages 自定义域名与 HTTPS，再修改 Actions 变量。回退时清空变量，恢复项目路径并重新部署。
+
+The default remains GitHub Pages. Rehearse a root build with SITE_URL set to https://example.org/ and run both build and browser tests. Confirm DNS, ownership, HTTPS and Pages settings before changing the deployment variable. Clear the override and restore the Pages configuration to roll back. Leave PUBLIC_STATS_ENDPOINT unset unless a reviewed counter is available.
+
 ## 官网开发 · Website development
 
 Node.js 24 · pnpm 11.25.0 · Astro 7 · Vue 3 · TypeScript

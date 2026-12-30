@@ -1,8 +1,9 @@
+import {catalog} from './portal'
 import {resources} from './resources'
 import {topics} from './topics'
 export const db='https://github.com/guotao0628/EonLociDB'
 export const website=db+'-website'
-export const sections=[...Object.keys(resources(false)) as (keyof ReturnType<typeof resources>)[],...Object.keys(topics(false)),'quickstart','docs','architecture','roadmap','license','scenarios','release','about'] as const
+export const sections=[...Object.keys(resources(false)) as (keyof ReturnType<typeof resources>)[],...Object.keys(topics(false)),...Object.keys(catalog(false)),'quickstart','docs','architecture','roadmap','license','scenarios','release','about'] as const
 export const phases=(en:boolean)=>{
  const t=(z:string,e:string)=>en?e:z
  return [

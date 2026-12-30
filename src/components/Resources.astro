@@ -71,7 +71,7 @@ const max=Math.max(...bench.samples)
 <pre tabindex="0">cargo install --path apps/eonloci-cli --locked --offline --root ./cli-demo</pre>
 <pre tabindex="0">{'docker build -t eonloci-example .\ndocker run --rm eonloci-example'}</pre>
 <a href={root+'changelog/'}>{t('历史版本','Version history')} →</a></>}
-{slug==='blog'&&posts(en).map(([id,title,a,b,to])=><article id={id} class="note"><h2><a href={'#'+id}>{title}</a></h2><p>{a}</p><p>{b}</p><a href={root+to+'/'}>{t('继续探索','Explore')} →</a></article>)}
+{slug==='blog'&&posts(en).map(([id,title,a,b,to])=><article id={id} class="note"><h2><a href={root+'post-'+id+'/'}>{title}</a></h2><p>{a}</p><p>{b}</p><a href={root+to+'/'}>{t('继续探索','Explore')} →</a></article>)}
 {slug==='community'&&<>
 <div class="actions"><a class="primary" href={website+'/discussions'}>Discussions ↗</a><a href={website+'/issues/new?template=case.yml'}>{t('提交案例','Submit a case')} ↗</a><a href={root+'developers/'}>{t('贡献流程','Contribute')} →</a></div>
 <section class="note"><h2>{t('案例征集 · 流域与地块','Call for cases · Basins and parcels')}</h2><p>{t('附研究问题、局部坐标、时间区间、单位、输入记录和预期站号。注明样例许可及允许展示的署名。提交是公开的，收录前需评审。','Include a question, local coordinates, time interval, units, rows and expected IDs. Specify a license and preferred attribution. Submissions are public and reviewed before inclusion.')}</p></section>

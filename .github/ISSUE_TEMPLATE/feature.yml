@@ -1,0 +1,24 @@
+name: 功能建议 / Feature request
+description: 说明问题和验收方法 / Describe the need and acceptance criteria
+body:
+  - type: markdown
+    attributes:
+      value: "安全问题请按 SECURITY.md 私下报告。Report security issues privately. Do not include credentials or real locations."
+  - type: input
+    id: version
+    attributes:
+      label: "版本与环境 / Version and platform"
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: "应用场景与现有限制 / Scenario and current limitation"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "预期结果与验收方法 / Expected result and verification"
+    validations:
+      required: true

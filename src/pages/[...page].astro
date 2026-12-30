@@ -5,6 +5,8 @@ import {resources} from '../resources'
 import Resources from '../components/Resources.astro'
 import Explore from '../components/Explore.astro'
 import ReleaseScope from '../components/ReleaseScope.astro'
+import Portal from '../components/Portal.astro'
+import {catalog} from '../portal'
 import Manual from '../components/Manual.astro'
 import Guide from '../components/Guide.astro'
 import {sections,db} from '../site'
@@ -16,7 +18,7 @@ const {slug,en}=Astro.props
 const t=(z:string,e:string)=>en?e:z
 const root=import.meta.env.BASE_URL+(en?'en/':'')
 const pages:Record<string,(string|string[])[]>={
- ...topics(en),
+ ...catalog(en), ...topics(en),
  ...resources(en),
  quickstart:[t('快速开始','Quick start'),t('复现一次流域降雨查询','Reproduce a watershed query'),t('下载 Windows 便携包或从源码构建，筛选 16:00 小时雨量超过 30 mm 的模拟站点。无需数据库服务、模型密钥或真实位置。','Use the Windows ZIP or build from source to find stations above 30 mm at 16:00. No database server, API key or real location is needed.')],
  docs:[t('文档','Docs'),t('开发者文档','Developer documentation'),t('从运行样例开始，逐步了解 Rust 内核、接口设计与验收要求。仓库中的设计文档以中文为主。','Run the example, explore the Rust engine design and inspect the acceptance criteria. Repository design notes are mainly in Chinese.')],
@@ -31,7 +33,7 @@ const pages:Record<string,(string|string[])[]>={
  [t('城市设施巡检','Urban inspections'),t('筛选距学校 500 米内、最近 30 天有积水描述的巡检记录。先核对地点和时间，再检索相似描述，返回原始工单供复查。','Find inspection notes about standing water within 500 m of a school in the last 30 days. Check place and time, rank matching descriptions and return the original tickets.')],
  [t('智能体的时空记忆','Agent memory'),t('查询智能体上次在同一地块发现的异常。地块边界可能变化，结果应同时标明观测日期和当时的边界版本。','Recall the last anomaly on the same parcel. Boundaries can change, so the result should identify the observation date and the boundary version used at that time.')]],
  release:[t('发行状态','Releases'),t('下载 EonLociDB 单机版','Download the EonLociDB CLI'),t('Windows x64 便携包未签名。仅在可信环境中用可重新生成的数据试用。','Unsigned Windows x64 portable build. Use reproducible test data in a trusted local environment.'),
- [t('官网','Website')+' v'+release.websiteVersion,t('新增中英文命令手册、实操教程、地图输出、查询计划和性能实测。','Added bilingual command guides, a walkthrough, rendered maps, query plans and measurements.')],
+ [t('官网','Website')+' v'+release.websiteVersion,t('新增版本文档、工作台、教学样例、中间件页面和供应链清单。','Added versioned guides, a query workbench, teaching fixtures, middleware pages and a component inventory.')],
  [t('单机 CLI','Local CLI')+' v'+release.databaseVersion,t('单机 CLI 支持导入、版本化查询、地图预览、备份与恢复。暂不支持生产环境或多用户部署。','The CLI supports imports, versioned queries, map previews, backups and recovery. It is for single-user testing only.')],
  [t('现在可以参与什么？','How can I participate?'),t('欢迎在 GitHub Issues 提交使用场景、预期查询结果或网站问题。请使用模拟数据，避免上传真实定位和访问凭据。','Share use cases, expected results or website issues on GitHub. Please use synthetic data and omit private locations and credentials.')]],
  about:[t('关于项目','About'),t('时间、地点与观测依据','Time, place and evidence'),t('Eon 表达时间跨度，Loci 是地点的复数。EonLociDB 的目标是让智能体能够回到数据，解释事件发生在哪里、何时发生、由哪些观测支持。','Eon suggests a span of time. Loci is the plural of locus. EonLociDB aims to help agents explain where and when something happened and which observations support it.'),
@@ -46,6 +48,7 @@ const [category,title,desc,...items]=pages[slug] as [string,string,string,...str
 <div class="label">EONLOCI / {category}</div><h1>{title}</h1><p>{desc}</p>
 {slug==="quickstart"&&<Resources slug={slug} en={en}/>}
 <ReleaseScope slug={slug} en={en}/>
+<Portal slug={slug} en={en}/>
 <Manual slug={slug} en={en}/>
 <Guide slug={slug} en={en}/>
 {slug!=="quickstart"&&<Resources slug={slug} en={en}/>}

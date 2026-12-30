@@ -57,3 +57,16 @@ for(const lang of ['','en/']){
 }
 
 assert.deepEqual(JSON.parse(read('dist/api/measurements.json')),JSON.parse(read('src/data/measurements.json')))
+
+const bom=JSON.parse(read('public/sbom.cdx.json'))
+const inventory=JSON.parse(read('src/data/components.json'))
+assert.equal(bom.metadata.component.version,release.databaseVersion)
+assert(bom.metadata.component.externalReferences[0].url.endsWith(release.databaseCommit))
+assert.equal(bom.components.length,inventory.length)
+for(const [i,c] of inventory.entries()){
+ assert(c.license&&c.version&&c.name)
+ assert.equal(bom.components[i].licenses[0].expression,c.license.replaceAll('/',' OR '))
+ assert.equal(bom.components[i].purl,'pkg:cargo/'+c.name+'@'+c.version)
+}
+for(const dir of ['.',...process.argv.slice(2)])for(const file of ['SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','.github/ISSUE_TEMPLATE/bug.yml','.github/ISSUE_TEMPLATE/feature.yml'])assert(existsSync(join(dir,file)))
+console.log(inventory.length,'components verified against the Windows inventory')

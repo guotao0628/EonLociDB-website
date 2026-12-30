@@ -19,7 +19,7 @@ for(const lang of ['zh','en']){
 }
 const map=readFileSync('dist/sitemap.xml','utf8')
 assert(readFileSync('dist/robots.txt','utf8').includes('Sitemap: '+base+'sitemap.xml'))
-const paths=['','about/','scenarios/','release/','quickstart/','docs/','architecture/','license/','roadmap/','family/','query/','model/','agents/','ecosystem/','compare/','developers/','changelog/','faq/','search/','lab/','maps/','benchmarks/','api/','downloads/','blog/','community/','integrations/','subscribe/','kernel/','storage/','indexes/','plans/','sql/','cli/','import/','tutorial/','diagnostics/']
+const paths=['','about/','scenarios/','release/','quickstart/','docs/','architecture/','license/','roadmap/','family/','query/','model/','agents/','ecosystem/','compare/','developers/','changelog/','faq/','search/','lab/','maps/','benchmarks/','api/','downloads/','blog/','community/','integrations/','subscribe/','kernel/','storage/','indexes/','plans/','sql/','cli/','import/','tutorial/','diagnostics/',...['versions','docs-010','docs-011','docs-012','workbench','samples','performance','sdk','cases','teaching','supply','module-connect','module-catalog','module-maps','module-compute','module-events','module-cube','module-exchange','module-routing','module-scene','post-filter','post-index','post-evidence'].map(x=>x+'/')]
 assert.equal(map.split('<loc>').length-1,paths.length*2)
 for(const lang of ['','en/'])for(const part of paths){
  const html=readFileSync('dist/'+lang+part+'index.html','utf8')
@@ -28,7 +28,13 @@ for(const lang of ['','en/'])for(const part of paths){
  if(part!=='search/')assert(index.some(row=>row.url===prefix+lang+part&&row.body.length>50),part)
  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
  assert.equal(graph.url,base+lang+part)
- const tokens=['property="og:image"','twitter:card',base+(lang?'share-en.png':'share-zh.png'),'EonLociDB','href="'+db+'"','href="'+db+'-website"','mailto:guotao3s@163.com',prefix+'mark.svg',
+ const card=readFileSync('dist/'+new URL(graph.image).pathname.slice(prefix.length))
+ assert.equal(card.readUInt32BE(16),1200)
+ assert.equal(card.readUInt32BE(20),630)
+ assert.equal(graph.inLanguage,lang?'en':'zh-CN')
+ assert(html.includes('name="keywords"'))
+ if(part.startsWith('post-')) assert.equal(graph['@type'],'TechArticle')
+ const tokens=['property="og:image"','twitter:card',base+'cards/'+(lang?'en-':'zh-')+(part.slice(0,-1)||'home')+'.png','EonLociDB','href="'+db+'"','href="'+db+'-website"','mailto:guotao3s@163.com',prefix+'mark.svg',
   'v'+release.websiteVersion,'v'+release.databaseVersion,'<html lang="'+(lang?'en':'zh-CN')+'"',
   'rel="canonical" href="'+base+lang+part+'"','hreflang="zh-CN" href="'+base+part+'"',
   'hreflang="en" href="'+base+'en/'+part+'"','hreflang="x-default" href="'+base+part+'"',

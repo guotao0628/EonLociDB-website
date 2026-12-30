@@ -1,0 +1,61 @@
+---
+import Studio from './Studio.vue'
+import {catalog,modules,samples,records} from '../portal'
+import {posts} from '../resources'
+import {db,website} from '../site'
+import release from '../release.json'
+import manifest from '../data/components.json'
+const {slug,en}=Astro.props as {slug:string,en:boolean}
+const t=(z:string,e:string)=>en?e:z
+const base=import.meta.env.BASE_URL,root=base+(en?'en/':'')
+const pages=catalog(en)
+const mod=modules.find(([name])=>slug==='module-'+name.toLowerCase())
+const ready=mod&&modules.indexOf(mod)<3
+const version=slug==='docs-010'?'0.1.0':slug==='docs-011'?'0.1.1':'0.1.2'
+const tag=db+'/blob/v'+version+'/'
+const post=posts(en).find(([id])=>slug==='post-'+id)
+const csv=(i:number)=>'data:text/csv;charset=utf-8,'+encodeURIComponent('id,x,y,hour,'+samples[i][3]+'\n'+records(i).map(r=>[r.id,r.x,r.y,r.h,r.value].join(',')).join('\n')+'\n')
+const links:Record<string,string[]>={
+ docs:['versions','workbench','samples','teaching','sdk','cases','supply'],developers:['sdk','cases','versions','supply'],lab:['workbench','samples'],query:['workbench'],maps:['samples'],benchmarks:['performance'],performance:['benchmarks','plans'],integrations:['sdk','cases'],agents:['cases'],downloads:['supply','versions'],release:['versions','supply'],community:['teaching','supply'],sdk:['tutorial','cli','cases'],cases:['tutorial','sdk'],teaching:['samples','workbench','plans','tutorial'],workbench:['samples','plans','lab'],architecture:['kernel','storage','indexes'],samples:['workbench','import'],versions:['tutorial','diagnostics']
+}
+const labels:Record<string,string>={tutorial:t('完整教程','Walkthrough'),cli:t('命令手册','CLI'),plans:t('计划实测','CLI plans'),lab:t('在线实验','Lab'),benchmarks:t('基准数据','Benchmarks'),import:t('导入教程','Import guide'),kernel:t('内核','Kernel'),storage:t('存储','Storage'),indexes:t('索引','Indexes'),diagnostics:t('排错','Diagnostics')}
+const experiments=[
+ [t('边界测试','Boundary test'),t('在水文工作台把 east 从 10 改为 9，保持 16 时和 gt 30。提交两份条件和站号差异。','Change east from 10 to 9 in the water fixture at 16 with gt 30. Submit both requests and compare station IDs.'),t('B、C 变为仅 B。C 位于东界。E 等于阈值，F 缺测。','B and C become B only. C lies on the eastern edge. E equals the threshold and F is missing.')],
+ [t('候选与结果','Candidates and matches'),t('用默认条件对照四种计划，记录候选行数。再对照 CLI 实测页，指出模拟与实测差异。','Compare all four default plans. Record candidate counts and contrast the simulation with the measured CLI plans.'),t('四种结果均为 B 和 C。浏览器按坐标直接过滤，CLI 可保留额外候选。','Every result contains B and C. The browser filters coordinates directly. The CLI can retain extra candidates.')],
+ [t('恢复后核验','Restore and verify'),t('完成操作教程，记录版本和回执。把备份恢复到新目录，提交 doctor 和 verify 输出摘要。','Run the walkthrough and record the version and receipt. Restore separately and submit a summary of doctor and verify.'),t('恢复后的回执应通过，复查 B 站 46 mm、C 站 32 mm。','Receipt verification should pass. Check B at 46 mm and C at 32 mm.')]
+]
+const topics=[t('内核','Kernel'),t('空间索引','Indexes'),t('智能体','Agents')]
+---
+<div class="portal">
+{(slug==='versions'||slug.startsWith('docs-')||slug==='docs')&&<div class="actions">{['0.1.0','0.1.1','0.1.2'].map(v=><a aria-current={slug==='docs-'+v.replaceAll('.','')?'page':undefined} href={root+'docs-'+v.replaceAll('.','')+'/'}>CLI v{v} {v===release.databaseVersion?t('当前','Current'):t('历史','Archive')}</a>)}</div>}
+{slug.startsWith('docs-')&&<>
+{version==='0.1.2'&&<article><h2>{t('目录更新和顺序读取','Directory updates and sequential reads')}</h2><p>{t('当目录布局稳定且增量更小时，发布和切换可只编码目录区。核对 encoded_pages、dirty_pages 和 wal_bytes。EONLOCI_BUFFER_PAGES 支持 1–4096，默认 32。顺序预读最多 8 页。','Publication and switching can encode only the directory when its layout is stable and the delta is smaller. Check encoded_pages, dirty_pages and wal_bytes. EONLOCI_BUFFER_PAGES accepts 1–4096 with a default of 32. Read-ahead is capped at eight pages.')}</p></article>}
+<h2>{version==='0.1.0'?t('首次稳定发布','First stable release'):t('变化页与缓存','Changed pages and cache')}</h2>
+<p>{version==='0.1.0'?t('单机查询按需读页，回执单独保存。升级前停止写入，使用此版本备份并保留原始输入。切勿用旧程序写入升级后的目录。','Queries load pages on demand and receipts are stored separately. Stop writes and back up with this version before upgrading. Keep original inputs and avoid writing to upgraded directories with older tools.'):t('提交在较小时使用增量日志。32 帧缓冲池按最近使用顺序淘汰。超过 256 条观测时按块筛选。用新版恢复到新目录，再运行 doctor 和 verify。','Commits use incremental logs when smaller. A 32-frame cache evicts least recently used pages. Versions above 256 observations use block pruning. Restore separately and check doctor and verify.')}</p>
+<p>{t('在新目录获取此版本的 CLI，运行示例应返回 B 和 C。','In a fresh directory, build this CLI and expect B and C from the example.')}</p>
+<pre>{'git clone --branch v'+version+' --depth 1 '+db+'.git EonLociDB-'+version+'\ncd EonLociDB-'+version+'\ncargo run --locked -p eonloci-cli -- example'}</pre>
+<div class="actions"><a href={tag+'docs/P0_PREVIEW.md'}>{t('对应版本手册','Tagged runbook (Chinese)')} ↗</a><a href={db+'/releases/tag/v'+version}>v{version} ↗</a></div></>}
+{['workbench','performance','architecture'].includes(slug)&&<Studio client:load en={en} slug={slug}/>}
+{slug==='performance'&&<div class="actions">{['0.1.1','0.1.2'].map(v=><a href={base+'api/cli-'+v+'.json'}>v{v} · {t('原始数据与提交','Raw data and commits')} ↗</a>)}</div>}
+{slug==='samples'&&<><p>{t('CSV 用于教学，缺测留空。导入正式版前需要转换为对应的数据清单与坐标。','Teaching CSVs leave missing values blank. Transform coordinates and prepare the required manifest before importing into the CLI.')}</p>
+{samples.map(([id,z,e,field,unit,limit],i)=><article><h2>{t(z,e)}</h2><p>{field} &gt; {limit} · {unit} · 16:00</p><div class="actions"><a href={root+'workbench/?sample='+id}>{t('在工作台打开','Open in workbench')} →</a><a download={id+'.csv'} href={csv(i)}>CSV ↓</a></div></article>)}</>}
+{slug==='family'&&<div class="actions">{modules.map(([name])=><a href={root+'module-'+name.toLowerCase()+'/'}>{name} →</a>)}</div>}
+{mod&&<article><strong>{ready?t('已发布 · 单机 CLI','Released · Local CLI'):t('规划中 · 无可用命令','Planned · No command available')}</strong><h2>{ready?t('在完成教程导入后运行','Run after the tutorial import'):t('拟议数据流','Proposed data flow')}</h2><pre>{(ready?'eonloci-cli ':'')+mod[5]}</pre><p>{t(mod[7],mod[8])}</p>
+<div class="actions"><a href={root+mod[6]+'/'}>{t('相关资料','Related material')} →</a><a href={root+'family/'}>{t('全部中间件','All middleware')} →</a></div></article>}
+{slug==='teaching'&&experiments.map(([name,task,result],i)=><article><h2>0{i+1} · {name}</h2><p>{task}</p><details><summary>{t('查看验收条件','Show checks')}</summary><p>{result}</p></details></article>)}
+{slug==='sdk'&&<><p>{t('将 eonloci-cli 放入 PATH，在签出正式标签的仓库根目录运行。检查退出状态后再读取标准输出。','Put eonloci-cli on PATH. Run at the release checkout root and check exit status before reading stdout.')}</p>
+<h2>Python 3</h2><pre>{'import subprocess\nprint(subprocess.run(["eonloci-cli", "example"], check=True, capture_output=True, text=True).stdout)'}</pre>
+<h2>Rust</h2><pre>{'use std::process::Command;\nfn main() -> std::io::Result<()> {\n    let status = Command::new("eonloci-cli").arg("example").status()?;\n    assert!(status.success());\n    Ok(())\n}'}</pre><p>{t('两种调用都应输出 B 站 46 mm 和 C 站 32 mm。','Both calls print B at 46 mm and C at 32 mm.')}</p></>}
+{slug==='cases'&&<>
+<h2>{t('流域降雨核查','Watershed rainfall review')}</h2><p>{t('按教程完成发布，在项目根目录设置 EONLOCI_DB 指向目标库，将 CLI 加入 PATH。将下载的工具保存到根目录。它只接受预设问题 water，调用固定查询并核验回执，任一步失败即停止。','Publish the tutorial fixture, set EONLOCI_DB to the database and add the CLI to PATH. Save the tool in the project root. It accepts only the preset water task, runs a fixed query and verifies the receipt, stopping on failures.')}</p>
+<a href={base+'rain_case.py'} download>rain_case.py ↓</a><pre>python rain_case.py water</pre><p>{t('期望收到 B、C 的记录和回执 ID。将核验后的字段交给智能体撰写摘要。示例不调用模型，不向外发送数据。','Expect B, C and the receipt ID. Provide the verified fields to an agent for summarization. This example makes no model calls or network requests.')}</p></>}
+{slug==='blog'&&<div class="actions">{posts(en).map(([id],i)=><a href={'#'+id}>{topics[i]} ↓</a>)}</div>}
+{post&&<article><strong>{topics[posts(en).findIndex(([id])=>id===post[0])]} · #{post[0]}</strong><div class="actions"><a href="#method">{t('方法','Method')}</a><a href="#practice">{t('实践','Practice')}</a></div><h2 id="method">{t('方法','Method')}</h2><p>{post[3]}</p><h2 id="practice">{t('实践','Practice')}</h2><p>{experiments[posts(en).findIndex(([id])=>id===post[0])][1]}</p><a href={root+post[4]+'/'}>{t('查看实验','Explore')} →</a> · <a href={root+'blog/'}>{t('全部文章','All articles')}</a></article>}
+{slug==='community'&&[website,db].map(repo=><article><h2>{repo===db?t('数据库','Database'):t('官网','Website')}</h2><div class="actions">{['CONTRIBUTING','CODE_OF_CONDUCT','SECURITY'].map((id,i)=><a href={repo+'/blob/main/'+id+'.md'}>{t(['贡献指南','行为准则','安全政策'][i],['Contributing','Conduct','Security'][i])} ↗</a>)}<a href={repo+'/issues/new/choose'}>{t('问题模板','Issue templates')} ↗</a></div></article>)}
+{slug==='supply'&&<><h2>Windows x64 · v{release.databaseVersion}</h2><p>{t('便携包未签名。核对正式发行来源和 SHA-256，摘要只能帮助检查文件一致性。下面的清单依据该提交的锁定依赖在 Windows 生成，包含构建依赖。','The portable ZIP is unsigned. Verify origin and SHA-256. A digest checks file consistency only. This Windows inventory comes from the pinned dependency graph and includes build dependencies.')}</p><pre>{release.packages[0].sha256}</pre><div class="actions"><a href={db+'/tree/'+release.databaseCommit}>{release.databaseCommit.slice(0,7)} ↗</a><a href={base+'sbom.cdx.json'}>CycloneDX SBOM ↓</a><a href={db+'/blob/'+release.databaseCommit+'/scripts/notices.ps1'}>{t('生成方法','Inventory script')} ↗</a></div>
+<details><summary>{t('组件和许可','Components and licenses')} · {manifest.length}</summary>{manifest.map(c=><p>{c.name} {c.version} · {c.license}</p>)}</details></>}
+{links[slug]&&<div class="actions">{links[slug].map(k=><a href={root+k+'/'}>{pages[k]?.[0]||labels[k]} →</a>)}</div>}
+</div>
+<style>
+.portal{overflow-wrap:anywhere}.portal article{margin:20px 0;padding:18px 0;border-top:1px solid var(--line)}.portal h2{margin:16px 0}.portal details{margin:20px 0}.portal summary{cursor:pointer;color:var(--mint)}.portal [aria-current]{background:#174339}.portal pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>

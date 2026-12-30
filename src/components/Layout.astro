@@ -5,7 +5,7 @@ import '../style.css'
 interface Props {en:boolean;title:string;desc:string;slug?:string}
 const {en,title,desc,slug=''}=Astro.props
 const base=import.meta.env.BASE_URL
-const image=new URL(base+(en?'share-en.png':'share-zh.png'),Astro.site).href
+const image=new URL(base+'cards/'+(en?'en-':'zh-')+(slug.slice(0,-1)||'home')+'.png',Astro.site).href
 const url=(locale:string)=>new URL(base+locale+slug,Astro.site)
 ---
 <!doctype html>
@@ -13,6 +13,7 @@ const url=(locale:string)=>new URL(base+locale+slug,Astro.site)
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{title}</title>
+<meta name="keywords" content={en?"EonLociDB,spatiotemporal database,geospatial,AI agents,"+title:"EonLociDB,时空数据库,地理空间,智能体,"+title}/>
 <meta name="description" content={desc}/>
 <link rel="icon" href={base+'mark.svg'}/>
 <link rel="alternate" type="application/rss+xml" title="EonLociDB RSS" href={url(en?'en/':'').origin+base+(en?'en/':'')+'rss.xml'}/>
@@ -23,10 +24,10 @@ const url=(locale:string)=>new URL(base+locale+slug,Astro.site)
 <meta property="og:title" content={title}/><meta property="og:description" content={desc}/>
 <meta property="og:type" content="website"/><meta property="og:site_name" content="EonLociDB"/>
 <meta property="og:locale" content={en?'en_US':'zh_CN'}/><meta property="og:url" content={url(en?'en/':'')}/>
-<meta property="og:image" content={image}/><meta property="og:image:alt" content="EonLociDB"/>
+<meta property="og:image" content={image}/><meta property="og:image:alt" content={title}/>
 <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/>
 <meta name="twitter:description" content={desc}/><meta name="twitter:image" content={image}/>
-<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name:title,description:desc,url:url(en?'en/':''),inLanguage:en?'en':'zh-CN',image,isPartOf:{'@type':'WebSite',name:'EonLociDB',url:new URL(base,Astro.site)}})}/>
+<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':slug.startsWith('post-')?'TechArticle':slug==='blog/'?'Blog':slug==='teaching/'?'LearningResource':'WebPage',name:title,description:desc,url:url(en?'en/':''),inLanguage:en?'en':'zh-CN',image,isPartOf:{'@type':'WebSite',name:'EonLociDB',url:new URL(base,Astro.site)}})}/>
 </head>
 <body id="top">
 <a class="skip" href="#content">{en?'Skip to content':'跳至正文'}</a>
@@ -36,13 +37,15 @@ const url=(locale:string)=>new URL(base+locale+slug,Astro.site)
 <script>
  const endpoint=import.meta.env.PUBLIC_STATS_ENDPOINT
  const consent=document.querySelector<HTMLInputElement>('#count-opt-in')
+ try{
  if(consent){
   consent.checked=localStorage.getItem('eonloci-count')==='yes'
-  consent.addEventListener('change',()=>localStorage.setItem('eonloci-count',consent.checked?'yes':'no'))
+  consent.addEventListener('change',()=>{try{localStorage.setItem('eonloci-count',consent.checked?'yes':'no')}catch{consent.checked=false}})
  }
  if(endpoint && !(navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl && navigator.doNotTrack!=='1' && localStorage.getItem('eonloci-count')==='yes'){
   fetch(endpoint,{method:'POST',body:location.pathname,credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
  }
+ }catch{if(consent)consent.disabled=true}
 </script>
 </body>
 </html>
