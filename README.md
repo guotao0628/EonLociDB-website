@@ -1,48 +1,40 @@
-<img src="./public/mark.svg" width="64" alt="EonLociDB">
+# EonLociDB Website · 中英文官网
 
-# EonLociDB
+EonLociDB 是面向智能体与地理应用的时空数据库。单机 CLI 支持导入观测、按时空范围查询、核验结果来源和恢复备份。
 
-**面向智能体的时空数据库 · A spatiotemporal database for AI agents**
+EonLociDB is a spatiotemporal database for AI agents and geospatial applications. The local CLI imports observations, filters by place and time, verifies results and restores backups.
 
-[中文官网](https://guotao0628.github.io/EonLociDB-website/) · [English](https://guotao0628.github.io/EonLociDB-website/en/) · [应用场景](https://guotao0628.github.io/EonLociDB-website/scenarios/) · [品牌指南](BRAND.md) · [反馈](https://github.com/guotao0628/EonLociDB-website/issues)
+**官网 / Website v0.4.3 · 数据库 / Database v0.1.1 · 正式版 / Stable local CLI**
 
-[数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [开发路线图 / Roadmap](ROADMAP.md) · [Apache-2.0](LICENSE)
+[中文官网](https://guotao0628.github.io/EonLociDB-website/) · [English](https://guotao0628.github.io/EonLociDB-website/en/) · [Windows x64](https://guotao0628.github.io/EonLociDB-website/downloads/) · [Release notes](https://github.com/guotao0628/EonLociDB/releases/tag/v0.1.1) · [Apache-2.0](LICENSE) · [数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [品牌 / Brand](BRAND.md)
 
-> **当前状态** · 这里发布官网和交互示例的源代码。数据库 v0.1.1 提供未签名 Windows x64 单机便携包。下方命令只启动网站。
->
-> **Status** · This repository contains the website and interactive example. The unsigned Windows x64 CLI is available for local use. The commands below run the website only.
+限可信单用户环境和可重建数据。Windows x64 便携包未签名，Linux 仅验证了源码构建。请勿用于生产、多用户托管或唯一数据副本。
 
-## 从一次查询开始
+Use reproducible data in a trusted single-user environment. The Windows x64 ZIP is unsigned. Linux is source-tested only. Keep original data separately. Production and multi-user hosting are unsupported.
 
-一个流域内，哪些站点在 16:00 的小时降雨量超过 30 mm？打开官网，切换站点和时间。三条模拟记录中，B 站和 C 站分别为 46 和 32 mm，符合条件。A 站为 29 mm。地图和读数均为演示数据，浏览器不连接数据库。
+## 三种演示路径 · Choose a workflow
 
-用[数据库 README](https://github.com/guotao0628/EonLociDB#readme) 中的 Rust 命令复查结果。参阅[发行状态](https://guotao0628.github.io/EonLociDB-website/release/)。
+| 入口 / Entry | 验证内容 / Scope |
+| --- | --- |
+| [单机 CLI / Local CLI](https://guotao0628.github.io/EonLociDB-website/quickstart/) | v0.1.1，便携包自检或从源码构建 / Portable self-test or source build |
+| [浏览器实验 / WASM](https://guotao0628.github.io/EonLociDB-website/en/lab/) | v0.1.0-dev.1，7 条固定记录，内存筛选 / Seven fixed rows in memory |
+| [模拟查询 / Simulator](https://guotao0628.github.io/EonLociDB-website/query/) | 3 站 × 4 时刻，本地交互 / Three stations at four times in JavaScript |
 
-The browser demo uses synthetic data. At 16:00 stations B and C exceed 30 mm. Reproduce the result offline in the [Rust repository](https://github.com/guotao0628/EonLociDB) or check [release status](https://guotao0628.github.io/EonLociDB-website/en/release/).
-
-## 产品家族 · Planned family
-
-| 名称 | 规划用途 | Purpose |
-| --- | --- | --- |
-| EonLociDB | 时空查询与可追溯结果 | Spatiotemporal queries with provenance |
-| EonLoci Studio | 地图、时间轴和数据核验 | Desktop exploration and verification |
-| EonLoci CLI | 导入、检查和批处理 | Imports, checks and batch jobs |
-| EonLoci Maps | 矢量与栅格地图服务 | Vector and raster map services |
-| EonLoci MCP | 限定访问范围的智能体工具 | Scoped tools for agents |
-
-EonLociDB 的目标是开发面向智能体与地理应用的时空数据库。详见[技术与开发计划](ROADMAP.md)。
+默认 16:00、全流域、雨量严格大于 30 mm，三条路径均返回 B 站 46 mm、C 站 32 mm。只有单机自检验证持久化。At 16:00, B and C exceed 30 mm in the basin. Only the local self-test verifies persistence.
 
 ## 数据库路线图 · Database roadmap
 
-| 阶段 / Phase | 验收目标 | What to verify |
+| 阶段 / Phase | 状态 / Status | 范围 / Scope |
 | --- | --- | --- |
-| P0 · 单机内核 | CLI 建库、导入观测，重启后重现时空查询 | Persist observations and reproduce the query after restart |
-| P1 · 智能体检索 | 并发快照、权限控制、向量排序，核对 CLI 与 MCP 结果 | Verify isolation, scoped vector search and CLI/MCP parity |
-| P2 · 历史追溯 | 按当时边界回查历史记录，在 Studio 核对证据 | Replay historical boundaries and review evidence in Studio |
+| P0 | 已交付 / Released | 单机存储、版本化查询、受限 SQL、地图输出和恢复 / Local storage, versioned queries, limited SQL, maps and recovery |
+| P1 | 规划中 / Planned | 并发事务、向量检索与 MCP / Concurrent transactions, vector retrieval and MCP |
+| P2 | 规划中 / Planned | 历史追溯与桌面核验 / Historical replay and desktop review |
 
-以上为计划目标，尚未确定发布日期。These are planned milestones without fixed release dates.
+Connect、Catalog、Maps 已提供本地导入、目录与地图功能。Compute、Events、Cube、Exchange、Routing、Scene 仍在规划中。MCP、Studio 与网络服务尚未发布。
 
-[完整路线图 / Full roadmap](https://github.com/guotao0628/EonLociDB/blob/main/ROADMAP.md) · [任务清单 / Backlog](https://github.com/guotao0628/EonLociDB/blob/main/docs/BACKLOG.md)
+Connect, Catalog and Maps run locally. Compute, Events, Cube, Exchange, Routing and Scene are planned. MCP, Studio and network services have not shipped.
+
+[官网路线图](ROADMAP.md) · [Database roadmap](https://github.com/guotao0628/EonLociDB/blob/main/ROADMAP.md) · [Issues](https://github.com/guotao0628/EonLociDB-website/issues)
 
 ## 官网开发 · Website development
 
@@ -58,6 +50,8 @@ pnpm dev
 开发地址为 [localhost:4321/EonLociDB-website/](http://localhost:4321/EonLociDB-website/)。提交前执行 `pnpm check` 和 `pnpm build`。用 `pnpm preview` 检查静态产物。主分支通过 GitHub Actions 检查并部署到 Pages。
 
 Run `pnpm check` and `pnpm build` before submitting changes. Keep Chinese and English copy in sync. Share a reproducible use case in Issues with synthetic data, expected results and units. Omit private locations and credentials.
+
+构建后可同时检查数据库文档。After building, run `node scripts/check-content.mjs ../EonLociDB` with the path to the database checkout.
 
 ## 开源协议 · License
 
@@ -77,7 +71,7 @@ Original website and database code is licensed under Apache-2.0. Third-party com
 
 Keep the website version in package.json and src/release.json in sync. Pin the verified database commit separately and repeat the quick start when changing it. CI checks the public Cargo manifest before deployment. [Release metadata](https://guotao0628.github.io/EonLociDB-website/api/release.json) tracks both versions.
 
-## v0.3.0 · 查询与搜索 / Query and search
+## 查询与搜索 / Query and search
 
 [交互查询](https://guotao0628.github.io/EonLociDB-website/query/) · [产品家族](https://guotao0628.github.io/EonLociDB-website/family/) · [开发者中心](https://guotao0628.github.io/EonLociDB-website/developers/) · [Search](https://guotao0628.github.io/EonLociDB-website/en/search/)
 
@@ -85,7 +79,7 @@ Keep the website version in package.json and src/release.json in sync. Pin the v
 
 The simulator shares the homepage observations and stores filter choices in the URL. It uses no database connection. The build generates language-specific search indexes from page bodies, excluding search pages. Verify the output with pnpm build and pnpm preview.
 
-## v0.4.0 · Rust WASM
+## 浏览器实验 · WASM
 
 [实验 / Lab](https://guotao0628.github.io/EonLociDB-website/lab/) · [地图 / Maps](https://guotao0628.github.io/EonLociDB-website/maps/) · [文件 / Downloads](https://guotao0628.github.io/EonLociDB-website/downloads/) · [社区 / Community](https://github.com/guotao0628/EonLociDB-website/discussions)
 
@@ -112,4 +106,4 @@ Page counting is off by default. Configure PUBLIC_STATS_ENDPOINT only for a revi
 
 Optional counter for a separately managed host: build the site, set COUNTS_FILE to a private writable JSON path outside dist, then run node scripts/count.mjs. The service binds to localhost port 8174. Reverse-proxy POST /count with HTTPS, no access logs and rate limiting. It accepts only known paths from the configured origin and keeps daily totals, pruning older entries on the next counted visit after 30 days. This service is not deployed by Pages.
 
-数据库与网站实验独立固定版本。databaseCommit 指向已发布的数据库版本，labCommit 指向七条记录的查询示例。The CLI and browser sample use separate pinned commits.
+databaseCommit 固定数据库正式版，labCommit 固定独立实验版本。The release and lab use separate commits.

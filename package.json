@@ -12,7 +12,7 @@
     "lab:generate": "node scripts/lab.mjs",
     "dev": "astro dev",
     "check": "astro check",
-    "build": "node scripts/version.mjs && node scripts/check-lab.mjs && astro build && node scripts/verify.mjs",
+    "build": "node scripts/version.mjs && node scripts/check-lab.mjs && astro build && node scripts/verify.mjs && node scripts/check-content.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

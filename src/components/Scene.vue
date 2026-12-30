@@ -34,7 +34,7 @@ const value=computed(()=>p.value.mm[tick.value])
  <div class="times" role="group" :aria-label="en?'Observation time':'观测时间'"><button v-for="(time,i) in times" :key="time" :aria-pressed="tick===i" @click="choose(selected,i)">{{time}}</button></div>
  </div>
  <small aria-live="polite">{{times[tick]}} · {{en?'Above 30 mm':'超过 30 mm'}} · <strong>{{matches}}</strong></small>
- <small>{{en?'Simulated observations · Select a station and time':'模拟观测数据 · 点击站点和时间切换观测值'}}</small>
+ <small>{{en?'Simulation · 3 stations × 4 times · Select either':'模拟观测 · 3 站 × 4 时刻 · 点击切换'}}</small>
  <a class="try" :href="root+'query/?time='+encodeURIComponent(times[tick])">{{en?'Adjust the rainfall threshold':'调整雨量阈值'}} →</a>
 </div>
 </template>

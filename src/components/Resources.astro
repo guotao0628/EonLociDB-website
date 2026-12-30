@@ -22,7 +22,7 @@ const max=Math.max(...bench.samples)
 {['downloads','release','quickstart'].includes(slug)&&<section class="note">
 <h2>Windows x64 · v{release.databaseVersion}</h2>
 <p>{t('未签名便携包，仅在可信单机上使用可重建数据。核对摘要后解压，用 PowerShell 7 运行 portable-check.ps1。无需安装 Rust。Linux 仅验证了源码构建。','Unsigned portable CLI for reproducible data on a trusted machine. Verify the digest, extract and run portable-check.ps1 in PowerShell 7. No Rust installation is needed. Linux is source-tested only.')}</p>
-<div class="actions"><a class="primary" href={win.url}>{t('下载便携包','Portable ZIP')} ↓</a><a href={win.checksums}>SHA256SUMS.txt ↗</a><a href={db+'/releases/tag/v'+release.databaseVersion}>{t('发行说明','Release notes')} ↗</a><a href={db+'/tree/'+release.databaseCommit}>{t('版本源码','Source code')} ↗</a></div>
+<div class="actions"><a class="primary" href={win.url}>{t('下载便携包','Portable ZIP')} ↓</a><a href={win.checksums}>SHA256SUMS.txt ↗</a><a href={db+'/releases/tag/v'+release.databaseVersion}>{t('发行说明','Release notes')} ↗</a><a href={db+'/archive/refs/tags/v'+release.databaseVersion+'.zip'}>{t('正式版源码 ZIP','Release source ZIP')} ↓</a><a href={db+'/tree/'+release.databaseCommit}>{t('版本源码','Source code')} ↗</a></div>
 <p>{win.size.toLocaleString('en-US')} B · SHA-256 · <code>{win.sha256}</code></p>
 <pre tabindex="0">Get-FileHash {win.name} -Algorithm SHA256</pre>
 <p>{t('核验后在解压目录自检，脚本将建库、导入模拟数据、出图并恢复备份。','After verification, run the self-test in the extracted folder to create a database, import fixtures, render a map and restore a backup.')}</p>
@@ -49,7 +49,7 @@ const max=Math.max(...bench.samples)
 <p>{t('单线程预热 10,000 次。每次传入全流域、16:00、严格大于 30 mm，累计校验 B、C 对应位掩码。下载以下两个文件放在同一目录后运行。','Warm up with 10,000 single-threaded calls. Use the basin at 16:00 above 30 mm and check the sum of B + C bitmasks. Download the first two files to the same directory.')}</p>
 <div class="actions">{['bench.mjs','engine.wasm','results.json'].map(f=><a href={files+f} download>{f} ↓</a>)}</div><pre tabindex="0">node bench.mjs</pre></>}
 {slug==='api'&&<>
-<p>{t('实验接口基线','Lab API baseline')} · <a href={db+'/tree/'+api.commit}>{api.commit.slice(0,7)} ↗</a> · <a href={files+'reference.json'}>JSON ↗</a></p>
+<p>{t('实验接口基线','Lab API baseline')} · v{release.labVersion} · <a href={db+'/tree/'+api.commit}>{api.commit.slice(0,7)} ↗</a> · <a href={files+'reference.json'}>JSON ↗</a></p>
 <h2>Rust · eonloci_domain</h2>
 {api.signatures.map(s=><pre tabindex="0"><code>{s}</code></pre>)}
 <p>{t('坐标区间含端点，小时为 0 至 23，缺测记录被跳过。返回借用的记录及雨量。','Ranges include endpoints. Hours run from 0 to 23. Missing readings are skipped. Results pair borrowed readings with rainfall values.')}</p>
@@ -59,11 +59,11 @@ const max=Math.max(...bench.samples)
 <p>{t('读取回执还需保留源数据读取权限。','Receipt retrieval also requires current source access.')} <a href={source+'docs/DATA_AND_API.md'}>{t('完整契约','Full contract')} ↗</a></p></>}
 {slug==='downloads'&&<>
 <p>{t('实验基线','Lab baseline')} · v{release.labVersion} · <a href={db+'/tree/'+api.commit}>{api.commit.slice(0,7)} ↗</a></p>
-<div class="actions"><a class="primary" href={files+'source.zip'} download>{t('下载源码','Source ZIP')} ↓</a><a href={files+'SHA256SUMS'} download>SHA256SUMS ↓</a><a href={db+'/releases'}>{t('官方发行记录','Official releases')} ↗</a></div>
+<div class="actions"><a href={files+'source.zip'} download>{t('实验源码 ZIP','Lab source ZIP')} ↓</a><a href={files+'SHA256SUMS'} download>SHA256SUMS ↓</a><a href={db+'/releases'}>{t('官方发行记录','Official releases')} ↗</a></div>
 {assets.map((a,i)=><details class="question"><summary>{labels[i]} · {a.name} · {a.size} B</summary><p>SHA-256 · <code>{a.sha256}</code></p><a href={files+a.name} download>{t('下载','Download')} ↓</a></details>)}
 <h2>{t('核验与构建','Verify and build')}</h2>
 <pre tabindex="0">Get-FileHash source.zip -Algorithm SHA256</pre><pre tabindex="0">sha256sum source.zip</pre>
-<p>{t('选择适合系统的命令，将结果与上方摘要逐字符比较。把 Dockerfile 放入源码解压目录再构建。配方未经本机 Docker 验证。','Choose the command for your OS and compare the digest above. Place Dockerfile in the extracted source folder. The recipe has not been tested locally with Docker.')}</p>
+<p>{t('选择适合系统的命令，将结果与上方摘要逐字符比较。把实验 Dockerfile 放入实验源码解压目录再构建。配方未经本机 Docker 验证。','Choose the command for your OS and compare the digest above. Place the lab Dockerfile in the extracted lab source folder. The recipe has not been tested locally with Docker.')}</p>
 <p>{t('如需安装 CLI 示例，在解压目录执行以下命令。它仅写入本地 cli-demo 目录。','Install the CLI example from the extracted folder. The executable goes into the local cli-demo directory.')}</p>
 <pre tabindex="0">cargo install --path apps/eonloci-cli --locked --offline --root ./cli-demo</pre>
 <pre tabindex="0">{'docker build -t eonloci-example .\ndocker run --rm eonloci-example'}</pre>

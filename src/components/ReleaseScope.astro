@@ -1,0 +1,67 @@
+---
+import release from '../release.json'
+import {db} from '../site'
+interface Props {slug:string;en:boolean}
+const {slug,en}=Astro.props
+const t=(z:string,e:string)=>en?e:z
+const root=import.meta.env.BASE_URL+(en?'en/':'')
+const groups=[
+ [t('存储与恢复','Storage and recovery'),t('8 KiB 数据页、单写事务与 WAL 恢复，支持备份和恢复到新目录。','8 KiB pages, a single writer and WAL recovery. Back up and restore into a new directory.')],
+ [t('时空查询','Spatiotemporal queries'),t('按数据版本、区域与时段筛选。可用时间、空间或组合计划，并以全扫描核对结果。','Filter by version, area and time. Check time, spatial and combined query plans against a full scan.')],
+ [t('SQL 与回执','SQL and receipts'),t('支持规定字段和条件的参数化 SELECT 子集。普通 JSON 查询生成回执，可用 verify 重算摘要。','A limited parameterized SELECT supports defined fields and predicates. Standard JSON queries create receipts for digest replay with verify.')],
+ [t('本地地理工具','Local GIS tools'),t('Connect 导入数据，Catalog 浏览资产，Maps 输出 PNG 和 GeoJSON，并支持像元点查。','Import with Connect, inspect assets with Catalog and use Maps for PNG, GeoJSON and pixel sampling.')]
+]
+const limits=[
+ [t('可信单用户','Trusted single user'),t('只在可信单机使用可重建数据。保留原始输入。暂不支持生产托管、并发写入或网络数据库服务。','Use reproducible data on a trusted machine. Retain the originals. Production hosting, concurrent writers and network database services are unsupported.')],
+ [t('容量与写入','Capacity and writes'),t('单个输入文件上限 64 MiB，事务页集上限 256 MiB。单条观测须放入一页。管理与写入需要额外内存。','Each input file is limited to 64 MiB and the transaction page set to 256 MiB. A single observation must fit on one page. Reserve extra memory for writes and administration.')],
+ [t('角色与访问','Roles and access'),t('--role 默认为 admin，可选择 publisher 或 reader。调用者能自行指定角色，不能据此认证身份或隔离用户。请用操作系统权限限制目录访问。','--role defaults to admin. The caller may select publisher or reader. These roles provide no authentication or user isolation. Restrict directory access through the OS.')],
+ [t('翻页与导出','Pagination and export'),t('游标有效 15 分钟。CSV 仅导出当前页。只读查询不写回执，不能跨进程翻页。策略变更会使先前的回执失效。','Cursors expire after 15 minutes. CSV exports only the current page. Read-only queries create no receipts and cannot page across processes. Policy changes invalidate earlier receipts.')]
+]
+const recovery=[
+ t('停写并保留原始数据，用旧程序执行 backup，核对备份清单。','Stop writes, keep original inputs, run backup with the old CLI and check the manifest.'),
+ t('用新版 restore 到新目录，运行 doctor、catalog，并用 verify 复核已有回执。确认无误后再切换 --db。','Use the new CLI to restore into a fresh directory. Run doctor and catalog, then verify a known receipt before switching --db.'),
+ t('增量日志须由 v0.1.1 或兼容版本恢复。','Replay incremental logs with v0.1.1 or a compatible release.'),
+ t('发生校验错误时立即停写，保留故障目录与日志。不要用旧版写入升级后的库。','On integrity errors, stop writes and preserve the affected directory and logs. Never write to the upgraded database with an older CLI.'),
+ t('回退前单独保存升级后的新数据。用旧程序把升级前备份恢复至另一空目录，再核对代表性查询。','Save any new data separately. To roll back, restore the pre-upgrade backup with the old CLI in another empty directory and compare representative queries.')
+]
+---
+{['release','architecture','about'].includes(slug)&&<section class="scope" id="capabilities">
+<div class="label">EonLociDB · v{release.databaseVersion} / CLI</div>
+<h2>{t('单机正式版能做什么','What the local release supports')}</h2>
+<div class="features">{groups.map(([name,text])=><article><h3>{name}</h3><p>{text}</p></article>)}</div>
+<p>{t('规划中 · 多用户并发、向量检索、MCP 和桌面工作台。','Planned · Multi-user concurrency, vector retrieval, MCP and the desktop workbench.')}</p>
+{slug!=='release'&&<a href={root+'release/#limits'}>{t('查看使用限制','Review limits')} →</a>}
+</section>}
+{slug==='release'&&<>
+<section class="scope" id="limits"><h2>{t('使用边界','Operating limits')}</h2>
+{limits.map(([name,text])=><article><h3>{name}</h3><p>{text}</p></article>)}</section>
+<section class="scope" id="recovery"><h2>{t('备份、升级与回退','Backup, upgrade and rollback')}</h2>
+<ol>{recovery.map(line=><li>{line}</li>)}</ol>
+<a href={db+'/blob/'+release.databaseCommit+'/docs/P0_PREVIEW.md'}>{t('完整操作手册','Full runbook (Chinese)')} ↗</a>
+</section></>}
+{['api','docs','faq','roadmap','quickstart','downloads'].includes(slug)&&<div class="boundary">
+<strong>{t('适用范围','Scope')} · v{release.databaseVersion}</strong>
+<p>{t('可信单用户环境，仅使用可重建数据。--role 默认为 admin，不能用作身份认证。','Trusted single-user use with reproducible data. --role defaults to admin and provides no authentication.')}</p>
+<div class="links"><a href={root+'release/#limits'}>{t('容量与导出限制','Capacity and exports')} →</a><a href={root+'release/#recovery'}>{t('备份与回退','Backup and rollback')} →</a></div></div>}
+{['lab','maps','query','integrations','benchmarks'].includes(slug)&&<div class="context">
+{slug==='query'?t('浏览器模拟 · 3 站 × 4 时刻，仅在本地筛选。','Browser simulation · Three stations at four times, filtered locally.'):t('实验数据 · 7 条固定记录','Lab fixture · Seven fixed rows')+' · v'+release.labVersion}
+<a href={root+'docs/#editions'}>{t('与正式版的区别','Compare with the CLI')} →</a>
+</div>}
+{slug==='docs'&&<section class="scope" id="editions"><h2>{t('选择验证方式','Choose what to verify')}</h2>
+{[
+ ['quickstart/','CLI · v'+release.databaseVersion,t('便携包自检验证持久化、导入、出图和恢复。example 只核对内置查询。','The portable self-test covers persistence, import, rendering and recovery. The example command only checks the built-in query.')],
+ ['lab/','WASM · v'+release.labVersion,t('较早的七条记录实验，只验证内存筛选。它的耗时不代表正式版数据库性能。','An earlier seven-row fixture tests an in-memory filter only. Its timing does not represent database performance.')],
+ ['query/',t('首页与模拟查询','Homepage and simulator'),t('JavaScript 读取 3 站 × 4 时刻，不连接数据库。16:00 时，三条路径都可核对 B 站 46 mm、C 站 32 mm。','JavaScript reads three stations at four times without a database. At 16:00 all three paths can confirm B at 46 mm and C at 32 mm.')]
+].map(([path,name,text])=><article><h3><a href={root+path}>{name} →</a></h3><p>{text}</p></article>)}</section>}
+<style>
+.scope{padding:30px 0;border-top:1px solid var(--line);scroll-margin-top:20px}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+article h3{font-size:18px;margin-top:20px}
+article p{margin-top:6px;font-size:16px}
+.boundary{padding:18px 22px;border-left:3px solid var(--mint);background:#0c2331;margin:24px 0}
+.boundary p{margin:6px 0}
+.context,.links{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.context{color:var(--muted);margin:12px 0 24px}
+li{margin:12px 0;color:var(--muted)}
+@media(max-width:650px){.features{grid-template-columns:1fr}}
+</style>

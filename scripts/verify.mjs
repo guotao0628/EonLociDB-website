@@ -63,7 +63,7 @@ for(const lang of ['','en/'])for(const part of paths){
  if(part==='license/')for(const repo of [db,db+'-website'])for(const name of ['LICENSE','NOTICE'])tokens.push(repo+'/blob/main/'+name)
  if(part==='quickstart/')tokens.push(release.databaseCommit,'cargo build','cargo test','cargo run','B 16:00 46 mm','C 16:00 32 mm')
  if(part==='architecture/')tokens.push('class="layers"', 'ARCHITECTURE.md')
- if(part==='roadmap/')tokens.push('P0','P1','P2','BACKLOG.md',...(lang?['Available','In development','Planned']:['已实现','开发中','规划中']))
+ if(part==='roadmap/')tokens.push('P0','P1','P2','BACKLOG.md',...(lang?['Available','Incremental logging and block pruning','Planned']:['已实现','增量日志与数据块筛选','规划中']))
  for(const token of tokens)assert(html.includes(token),lang+part+' missing '+token)
  for(const [,link] of html.matchAll(/(?:href|src|component-url|renderer-url)="([^"]+)"/g)){
   if(link.startsWith('#'))assert(html.includes('id="'+link.slice(1)+'"'),link)

@@ -1,36 +1,23 @@
-# 技术与开发计划 · Technical roadmap
+# 官网与数据库路线图 · Website and database roadmap
 
-## 01　官网先行
+EonLociDB 是面向智能体与地理应用的时空数据库。单机 CLI 支持导入观测、按时空范围查询、核验结果来源和恢复备份。
 
-官网仓库独立部署。Astro 静态输出，Vue 负责站点和时间选择，TypeScript 严格检查，pnpm 锁定依赖。示例不使用数据库、模型密钥或外部地图服务。
+EonLociDB is a spatiotemporal database for AI agents and geospatial applications. The local CLI imports observations, filters by place and time, verifies results and restores backups.
 
-## 02　可复现实验
-
-已用 Rust 2024 Cargo workspace 组织产品。领域模型、接口契约、配置、存储、地理数据、查询运行时和应用服务划分为独立 crate。CLI、常驻服务、MCP 与 GPUI 桌面客户端复用应用层。首个里程碑优先实现 Rust 存储引擎和 CLI 建库、写入、重启查询。
-
-- EonLociDB 的目标是开发面向智能体与地理应用的时空数据库。
-- 第一个示例以流域和观测站为对象，固定坐标系、时区、时间区间和单位。校验空间边界、阈值相等、缺失值及来源 ID。
-- 语义检索先建立精确参考结果，再比较近似检索的召回率与延迟。未发布任何性能结论。
-
-## 03　数据库路线图 · Database roadmap
-
-[数据库源码](https://github.com/guotao0628/EonLociDB) · [完整路线图](https://github.com/guotao0628/EonLociDB/blob/main/ROADMAP.md) · [开发清单](https://github.com/guotao0628/EonLociDB/blob/main/docs/BACKLOG.md)
-
-| 阶段 / Phase | 验收目标 | What to verify |
+| 阶段 / Phase | 状态 / Status | 范围 / Scope |
 | --- | --- | --- |
-| P0 · 单机内核 | CLI 建库、导入观测，重启后重现时空查询 | Persist observations and reproduce the query after restart |
-| P1 · 智能体检索 | 并发快照、权限控制、向量排序，核对 CLI 与 MCP 结果 | Verify isolation, scoped vector search and CLI/MCP parity |
-| P2 · 历史追溯 | 按当时边界回查历史记录，在 Studio 核对证据 | Replay historical boundaries and review evidence in Studio |
+| P0 | 已交付 / Released | 单机存储、版本化查询、受限 SQL、地图输出和恢复 / Local storage, versioned queries, limited SQL, maps and recovery |
+| P1 | 规划中 / Planned | 并发事务、向量检索与 MCP / Concurrent transactions, vector retrieval and MCP |
+| P2 | 规划中 / Planned | 历史追溯与桌面核验 / Historical replay and desktop review |
 
-以上为计划目标，尚未确定发布日期。These are planned milestones without fixed release dates.
+Connect、Catalog、Maps 已提供本地导入、目录与地图功能。Compute、Events、Cube、Exchange、Routing、Scene 仍在规划中。MCP、Studio 与网络服务尚未发布。
 
-## 04　版本发布 · Releases
+Connect, Catalog and Maps run locally. Compute, Events, Cube, Exchange, Routing and Scene are planned. MCP, Studio and network services have not shipped.
 
-发行前准备可复现样例、测试、安装与升级说明、许可证清单、已知限制及版本校验值。官网只链接已验证的发布物。若将来链接、修改或捆绑外部组件，应就具体交付方式重新审查许可。
+[正式版说明 / Release](https://github.com/guotao0628/EonLociDB/releases/tag/v0.1.1) · [开发清单 / Backlog](https://github.com/guotao0628/EonLociDB/blob/main/docs/BACKLOG.md)
 
-The public Rust workspace runs an offline example. Plans include a native engine, shared application services and CLI, daemon, MCP and GPUI clients. The first persistence test will repeat the watershed query after restart. No performance or release date is promised.
+## 官网维护 · Website maintenance
 
-## 许可依据
+中英文页面共用发布数据。每次更新核对版本、阶段、下载文件与摘要。数据库演进和浏览器实验分开验证。Both languages share release data. Verify stages, downloads and digests on each release. Test the local CLI and browser lab separately.
 
-- [Apache License 2.0](LICENSE) · 官网自有代码及[数据库自研代码](https://github.com/guotao0628/EonLociDB/blob/main/LICENSE)。
-- 第三方依赖按其许可保留版权和署名。
+官网与数据库自研代码使用 [Apache-2.0](LICENSE)。外部依赖保留原许可和声明。Original code uses Apache-2.0. Dependencies retain their licenses and notices.

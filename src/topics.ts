@@ -37,7 +37,7 @@ export const entries=(en:boolean)=>{
  [t('是否兼容 PostGIS 或 PostgreSQL 客户端？','Can I use PostGIS or PostgreSQL clients?'),t('示例无需外部数据库。目前未提供 PostgreSQL 协议、PostGIS 函数或现有数据库文件兼容性。','The example needs no external database. PostgreSQL wire compatibility, PostGIS functions and existing database files are unsupported.')],
  [t('开放源代码采用什么许可？','Which license applies?'),t('两个仓库的自研代码采用 Apache-2.0。分别查阅 LICENSE、NOTICE 和品牌指南，依赖保留各自许可。','Original code in both repositories uses Apache-2.0. Review LICENSE, NOTICE and the brand guide. Dependencies retain their own licenses.')],
  [t('查询会发送我的位置吗？','Does the demo send my location?'),t('演示在本地处理虚构站点，无需定位权限或模型密钥。分享链接会携带你选择的模拟条件。','The demo uses fictional stations locally without geolocation or model keys. Shared URLs include selected simulation parameters.')],
- [t('为什么和命令行结果不同？','Why do results differ from the CLI?'),t('请恢复全流域、16:00、严格大于 30 mm。浏览器允许改条件，公开 CLI 示例只运行固定查询。','Reset to the entire basin, 16:00 and strictly above 30 mm. The browser allows adjustments. The public CLI runs a fixed query.')],
+ [t('为什么和命令行结果不同？','Why do results differ from the CLI?'),t('请恢复全流域、16:00、严格大于 30 mm。浏览器允许改条件，CLI 的 example 使用固定条件，query 可指定范围。','Reset to the entire basin, 16:00 and strictly above 30 mm. The browser allows adjustments. The CLI example uses fixed filters. Use query to set your own bounds.')],
  [t('什么时候开放 MCP 和 Studio？','When will MCP and Studio ship?'),t('MCP 列入 P1，桌面核验列入 P2。完成权限与重放验收后再确定发布时间。','MCP is planned for P1 and desktop review for P2. Dates depend on access control and replay tests.')]]
  }
 }
