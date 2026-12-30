@@ -16,7 +16,7 @@ main{background:radial-gradient(ellipse 47% 540px at 73% 300px,#10383e,transpare
 i{background:#ffad65;border-radius:50%;width:7px;height:7px;box-shadow:0 0 12px #ffa449}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(60px,7.25vw,102px);line-height:1.1;letter-spacing:-.063em;margin:26px 0 15px}
 h2{font-size:clamp(29px,3vw,42px);line-height:1.32;letter-spacing:-.03em}
-.hero h2{font-size:clamp(24px,2.45vw,35px)}
+.hero h2{text-wrap:balance;font-size:clamp(24px,2.45vw,35px)}
 p{color:var(--muted);margin-top:14px;line-height:1.9}
 .words p{max-width:435px;font-size:18px;margin-top:24px}
 .actions{gap:26px;margin-top:35px;flex-wrap:wrap;font-size:15px}
