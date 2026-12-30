@@ -14,6 +14,11 @@ Use reproducible data in a trusted single-user environment. The Windows x64 ZIP 
 
 [技术手册](https://guotao0628.github.io/EonLociDB-website/docs/) · [Walkthrough](https://guotao0628.github.io/EonLociDB-website/en/tutorial/) · [CLI](https://guotao0628.github.io/EonLociDB-website/cli/) · [Benchmarks](https://guotao0628.github.io/EonLociDB-website/en/benchmarks/)
 
+**软件优先 · 官网冻结在 v0.4.5**
+当前集中开发 EonLociDB 数据库。下一正式版公开并通过核验后，再集中更新中英文官网及两份 README。详见[软件优先与官网维护规约](docs/RELEASE_POLICY.md)。
+
+**Database development takes priority.** Website v0.4.5 is frozen until the next stable database release is published and verified. See the [release policy](docs/RELEASE_POLICY.md).
+
 ## 网站导览 · Site directory
 
 [版本文档](https://guotao0628.github.io/EonLociDB-website/versions/) · [Workbench](https://guotao0628.github.io/EonLociDB-website/en/workbench/) · [样例数据](https://guotao0628.github.io/EonLociDB-website/samples/) · [Performance lab](https://guotao0628.github.io/EonLociDB-website/en/performance/) · [SDK](https://guotao0628.github.io/EonLociDB-website/sdk/) · [Agent case](https://guotao0628.github.io/EonLociDB-website/en/cases/) · [教学](https://guotao0628.github.io/EonLociDB-website/teaching/) · [SBOM](https://guotao0628.github.io/EonLociDB-website/sbom.cdx.json)
@@ -55,7 +60,7 @@ pnpm dev
 
 Run `pnpm check` and `pnpm build` before submitting changes. Keep Chinese and English copy in sync. Share a reproducible use case in Issues with synthetic data, expected results and units. Omit private locations and credentials.
 
-构建后可同时检查数据库文档。After building, run `node scripts/check-content.mjs ../EonLociDB` with the path to the database checkout.
+构建后可同时检查数据库文档。After building, run `node scripts/check-content.mjs ../database` against the database main checkout.
 
 ## 文档与测量维护 · Maintaining guides and measurements
 
@@ -63,13 +68,18 @@ Run `pnpm check` and `pnpm build` before submitting changes. Keep Chinese and En
 - `src/release.json` 分别固定数据库与 WASM 实验提交。更新数据库基线时同步 CLI 帮助、安装包链接、字节数和摘要。Pin the release and lab independently. Refresh CLI help, package size and checksums on a release change.
 - 在 Windows x64 上使用正式标签对应的干净源码构建，再从官网根目录运行测量脚本。Use a clean tagged checkout on Windows x64 with Python 3.10+ and stable Rust. The script uses fresh temporary databases and replaces the matching version's public evidence files.
 
+按[规约第四节](docs/RELEASE_POLICY.md)创建独立的正式标签工作目录。Use the separate tagged worktree from section 4 of the policy for measurements and the main checkout for community file checks. Adapt both paths to your workspace.
+
 ~~~powershell
-git -C ../EonLociDB checkout --detach v0.1.2
-cargo build --release --locked -p eonloci-cli --manifest-path ../EonLociDB/Cargo.toml
-python scripts/measure.py ../EonLociDB
+$Main = "../database"
+$Release = "../work/release-v0.1.2"
+cargo build --release --locked -p eonloci-cli --manifest-path "$Release/Cargo.toml"
+if ($LASTEXITCODE) { throw "Release build failed" }
+python scripts/measure.py $Release
+if ($LASTEXITCODE) { throw "Measurement failed" }
 pnpm check
 pnpm build
-node scripts/check-content.mjs ../EonLociDB
+node scripts/check-content.mjs $Main
 ~~~
 
 发布前核对 `public/evidence/` 中的 PNG、GeoJSON 和 `src/data/measurements.json` 原始测量。核查命令覆盖、四计划摘要、50 组跨环境筛选、七轮读写与恢复。Review generated files before committing. Compare all plans and verify the WASM station IDs against the CLI. After Pages deployment, check both languages, search indexes and downloads.
