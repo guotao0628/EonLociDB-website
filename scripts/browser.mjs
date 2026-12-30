@@ -14,7 +14,7 @@ async function cards(){
  mkdirSync('dist/cards',{recursive:true})
  const page=await browser.newPage({viewport:{width:1200,height:630}})
  await page.setContent(`<!doctype html><meta charset=utf-8><style>
- body{margin:0;background:radial-gradient(circle at 88% 40%,#135455,#0a2131 41%,#061420 77%);color:#edfdf9;font:600 30px Arial,"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+ body{margin:0;background:#091e30;color:#edfdf9;font:600 30px Arial,"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
  main{position:relative;padding:76px 72px;height:478px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
  b{font-size:46px;letter-spacing:-2px}span,footer{color:#55edc5}
  h1{font-size:66px;line-height:1.25;max-width:745px;margin:0;text-wrap:balance}
@@ -43,7 +43,7 @@ async function cards(){
     }
   },{title,en,v:r.endsWith('docs-010/')?'v0.1.0':r.endsWith('docs-011/')?'v0.1.1':'v'+release.databaseVersion})
   await page.screenshot({path:file})
-  assert(statSync(file).size<350000)
+  assert(statSync(file).size<350000,file+' exceeds 350 kB')
  }
  await page.close()
  console.log(routes.length,'page-specific PNGs generated')
