@@ -42,7 +42,7 @@ const layers=[
 <div class="actions"><a href={db+'/blob/main/ARCHITECTURE.md'}>{t('架构设计','Architecture notes')} ↗</a><a href={db+'/blob/main/docs/TECHNICAL_ROADMAP.md'}>{t('内核技术路线','Engine design')} ↗</a></div></>}
 {(slug==='roadmap'||slug==='release')&&<>
 <div class="milestones">{[t('离线 CLI 与模拟观测','Offline CLI and fixtures'),t('增量日志与数据块筛选','Incremental logging and block pruning'),t('MCP 与桌面核验','MCP and desktop review')].map((title,i)=><div><em>{status(en)[i===2?2:0]}</em><b>{title}</b></div>)}</div>
-<p>{t('v0.1.1 提交时优先记录变化页。缓冲池保留最近使用的页，超过 256 条观测的版本按时空块筛选，重复维护相同索引时跳过写盘。用 --plan scan 对照查询摘要，用 doctor 检查完整活动页集。','v0.1.1 logs changed pages when smaller, keeps recently used pages in cache, prunes blocks above 256 observations and skips unchanged index writes. Compare digests with --plan scan and check all active pages with doctor.')}</p>
+<p>{t('v0.1.2 在目录页数稳定时只编码目录区。大批次在导入时生成时空摘要，检查点分批写入。通过 EONLOCI_BUFFER_PAGES 配置 1 至 4096 个缓冲页，默认 32。用 --plan scan 对照查询摘要，用 doctor 检查完整活动页集。','v0.1.2 encodes eligible directory changes incrementally, builds block summaries during import and streams checkpoints. Set EONLOCI_BUFFER_PAGES to 1–4096 pages. The default is 32. Compare digests with --plan scan and check all active pages with doctor.')}</p>
 <p>{t('验证基线','Verified source')} · <a href={db+'/tree/'+ref}>v{release.databaseVersion} / {ref.slice(0,7)} ↗</a></p></>}
 {slug==='roadmap'&&<>
 {phases(en).map(([name,body,gate],i)=><section id={'p'+i} class="step"><span class="label">P{i}</span><div><h2>{name} <em>{status(en)[i?2:0]}</em></h2><p>{body}</p><p><strong>{t('验收目标','Acceptance target')} · </strong>{gate}</p></div></section>)}

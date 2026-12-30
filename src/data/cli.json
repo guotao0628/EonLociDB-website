@@ -1,4 +1,4 @@
 {
-  "commit": "8a7c47911c0c235b02b88e405fc72d1c1a167e51",
+  "commit": "c49dc5a6200334fb76a9f1d9a2da71d1f40a5671",
   "help": "eonloci-cli [--db DIR] [--role admin|publisher|reader] COMMAND\nexample | init | migrate | doctor | backup DEST | restore DEST\nimport DIR [--dry-run] | publish VERSION | switch VERSION | catalog [QUERY] | describe VERSION\nquery QUERY [--plan scan|space|time|both] [--csv] | next RECEIPT | verify RECEIPT\nsql SELECT PARAMS_JSON | map QUERY FILE.png | geojson QUERY FILE.geojson\nsample VERSION LONGITUDE LATITUDE | reindex VERSION | revoke DATASET | grant DATASET | drop-version VERSION"
 }

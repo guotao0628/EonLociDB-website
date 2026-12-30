@@ -20,7 +20,7 @@ const limits=[
 const recovery=[
  t('停写并保留原始数据，用旧程序执行 backup，核对备份清单。','Stop writes, keep original inputs, run backup with the old CLI and check the manifest.'),
  t('用新版 restore 到新目录，运行 doctor、catalog，并用 verify 复核已有回执。确认无误后再切换 --db。','Use the new CLI to restore into a fresh directory. Run doctor and catalog, then verify a known receipt before switching --db.'),
- t('增量日志须由 v0.1.1 或兼容版本恢复。','Replay incremental logs with v0.1.1 or a compatible release.'),
+ t('增量日志须由 v0.1.2 或兼容版本恢复。','Replay incremental logs with v0.1.2 or a compatible release.'),
  t('发生校验错误时立即停写，保留故障目录与日志。不要用旧版写入升级后的库。','On integrity errors, stop writes and preserve the affected directory and logs. Never write to the upgraded database with an older CLI.'),
  t('回退前单独保存升级后的新数据。用旧程序把升级前备份恢复至另一空目录，再核对代表性查询。','Save any new data separately. To roll back, restore the pre-upgrade backup with the old CLI in another empty directory and compare representative queries.')
 ]

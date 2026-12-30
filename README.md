@@ -4,9 +4,9 @@ EonLociDB 是面向智能体与地理应用的时空数据库。单机 CLI 支�
 
 EonLociDB is a spatiotemporal database for AI agents and geospatial applications. The local CLI imports observations, filters by place and time, verifies results and restores backups.
 
-**官网 / Website v0.4.4 · 数据库 / Database v0.1.1 · 正式版 / Stable local CLI**
+**官网 / Website v0.4.5 · 数据库 / Database v0.1.2 · 正式版 / Stable local CLI**
 
-[中文官网](https://guotao0628.github.io/EonLociDB-website/) · [English](https://guotao0628.github.io/EonLociDB-website/en/) · [Windows x64](https://guotao0628.github.io/EonLociDB-website/downloads/) · [Release notes](https://github.com/guotao0628/EonLociDB/releases/tag/v0.1.1) · [Apache-2.0](LICENSE) · [数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [品牌 / Brand](BRAND.md)
+[中文官网](https://guotao0628.github.io/EonLociDB-website/) · [English](https://guotao0628.github.io/EonLociDB-website/en/) · [Windows x64](https://guotao0628.github.io/EonLociDB-website/downloads/) · [Release notes](https://github.com/guotao0628/EonLociDB/releases/tag/v0.1.2) · [Apache-2.0](LICENSE) · [数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [品牌 / Brand](BRAND.md)
 
 限可信单用户环境和可重建数据。Windows x64 便携包未签名，Linux 仅验证了源码构建。请勿用于生产、多用户托管或唯一数据副本。
 
@@ -38,7 +38,7 @@ Run `pnpm check` and `pnpm build` before submitting changes. Keep Chinese and En
 - 在 Windows x64 上使用正式标签对应的干净源码构建，再从官网根目录运行测量脚本。Use a clean tagged checkout on Windows x64 with Python 3.10+ and stable Rust. The script uses fresh temporary databases and replaces the matching version's public evidence files.
 
 ~~~powershell
-git -C ../EonLociDB checkout --detach v0.1.1
+git -C ../EonLociDB checkout --detach v0.1.2
 cargo build --release --locked -p eonloci-cli --manifest-path ../EonLociDB/Cargo.toml
 python scripts/measure.py ../EonLociDB
 pnpm check
@@ -52,7 +52,7 @@ node scripts/check-content.mjs ../EonLociDB
 
 | 入口 / Entry | 验证内容 / Scope |
 | --- | --- |
-| [单机 CLI / Local CLI](https://guotao0628.github.io/EonLociDB-website/quickstart/) | v0.1.1，便携包自检或从源码构建 / Portable self-test or source build |
+| [单机 CLI / Local CLI](https://guotao0628.github.io/EonLociDB-website/quickstart/) | v0.1.2，便携包自检或从源码构建 / Portable self-test or source build |
 | [浏览器实验 / WASM](https://guotao0628.github.io/EonLociDB-website/en/lab/) | v0.1.0-dev.1，7 条固定记录，内存筛选 / Seven fixed rows in memory |
 | [模拟查询 / Simulator](https://guotao0628.github.io/EonLociDB-website/query/) | 3 站 × 4 时刻，本地交互 / Three stations at four times in JavaScript |
 

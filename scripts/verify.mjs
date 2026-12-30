@@ -37,19 +37,22 @@ for(const lang of ['','en/'])for(const part of paths){
  if(!part)tokens.push(release.stage.toUpperCase(),lang?'OPEN SOURCE':release.stage==='stable'?'开源正式版':'开源预览版','46 mm','B + C','EonLoci Studio','EonLoci MCP','id="plan"','16:00')
  if(part==='lab/'||part==='maps/')tokens.push('Rust / WASM','rain.csv')
  if(part==='benchmarks/'){
-  const raw=JSON.parse(readFileSync('dist/api/cli-0.1.1.json','utf8'))
-  assert.deepEqual(raw,JSON.parse(readFileSync('src/data/cli-0.1.1.json','utf8')))
-  if(release.databaseVersion==='0.1.1')assert.equal(raw.commit,release.databaseCommit)
+  const raw=JSON.parse(readFileSync('dist/api/cli-0.1.2.json','utf8'))
+  assert.deepEqual(raw,JSON.parse(readFileSync('src/data/cli-0.1.2.json','utf8')))
+  if(release.databaseVersion==='0.1.2')assert.equal(raw.commit,release.databaseCommit)
   assert.equal(raw.records.length,4)
+  assert.equal(raw.capacity.length,2)
+  assert.equal(raw.capacity[1].dirty_pages,1)
   for(const [i,item] of raw.records.entries()){
     for(const sample of [raw.baseline[i],raw.repeat[i]]){
       assert.equal(sample.rows,item.rows)
       assert.equal(sample.clustered,item.clustered)
       assert.equal(sample.stats.matched,item.stats.matched)
+      assert.equal(sample.digest,item.digest)
     }
-    if(item.rows===1000000){assert.equal(item.publish_wal_bytes,368652);assert.equal(item.publish_data_bytes,117039104)}
+    if(item.rows===1000000){assert.equal(item.encoded_pages,1);assert.equal(item.dirty_pages,1);assert.equal(item.publish_wal_bytes,16396)}
   }
-  tokens.push('api/cli-0.1.1.json',...raw.records.map(r=>r.stats.operators[0].pages+' / '+r.stats.database_pages))
+  tokens.push('api/cli-0.1.2.json',...raw.records.map(r=>r.stats.operators[0].pages+' / '+r.stats.database_pages))
  }
  if(part==='api/')tokens.push('receipt_get','eonloci-cli example')
  if(part==='downloads/')tokens.push('source.zip','SHA256SUMS',release.packages[0].url,release.packages[0].sha256)
