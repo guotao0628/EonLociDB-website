@@ -17,7 +17,7 @@ const products=[
  ['CLI',0,t('运行 example，核对 B、C 两个站点。可用 init 和 import 建库并导入数据。','Run example to verify B and C. Use init and import to load a local database.'),'quickstart'],
  ['Connect',0,t('校验站点与观测 CSV、流域 GeoJSON 和 GeoTIFF，按批次导入。','Validate and import CSV, GeoJSON and GeoTIFF batches.'),notes+'docs/P0_PREVIEW.md'],
  ['Catalog',0,t('按数据版本、范围和时次查看资产。','Inspect assets by version, extent and time.'),notes+'docs/P0_PREVIEW.md'],
- ...['Compute','Events','Cube','Exchange','Routing','Scene'].map((label,i)=>[label,2,t(['空间计算','时空事件订阅','多时相遥感','快照数据交换','路网分析','三维场景'][i],['Spatial computation','Event subscriptions','Multi-temporal imagery','Snapshot exchange','Routing analysis','3D scenes'][i]),notes+'docs/MIDDLEWARE_OPTIONS.md'] as const),
+ ...['Compute','Events','Cube','Exchange','Routing','Scene'].map((label,i)=>[label,2,t(['空间计算 · 汇总流域内站点的降雨量','时空事件订阅 · 雨量越过阈值时通知订阅者','多时相遥感 · 按日期比较同一区域的影像','快照数据交换 · 在两个工作区间传递固定版本','路网分析 · 评估救援站点到受灾区域的路径','三维场景 · 联动地形、时间与监测站点'][i],['Aggregate station rainfall by watershed.','Notify subscribers when rain crosses a threshold.','Compare imagery of the same region across dates.','Transfer a fixed snapshot between workspaces.','Plan routes from emergency stations to affected areas.','Review terrain, time and stations in a 3D scene.'][i]),notes+'docs/MIDDLEWARE_OPTIONS.md'] as const),
  ['Studio',2,t('沿时间轴检查地图和证据表，重现地块边界变化。','Review maps and evidence along a timeline and replay parcel boundary changes.'),'roadmap'],
  ['MCP',2,t('为智能体提供受限的只读查询和回执读取。','Expose scoped, read-only queries and receipt retrieval to agents.'),'agents'],
  ['Maps',0,t('本地叠加矢量和栅格，输出 PNG、GeoJSON，点查像元。网络服务仍在规划。','Overlay local vectors and rasters, export PNG and GeoJSON, and sample pixels. Network serving is planned.'),notes+'docs/MAP_SERVICE.md']
@@ -26,10 +26,11 @@ const compare=[
  ['PostgreSQL','https://www.postgresql.org/about/',t('客户端与数据库服务端','Client and server'),t('关系事务、多用户写入，空间需求可评估 PostGIS。','Relational transactions and multi-user writes. Consider PostGIS for spatial workloads.')],
  ['PostGIS','https://postgis.net/',t('PostgreSQL 空间扩展','PostgreSQL spatial extension'),t('为已有 PostgreSQL 增加空间类型、索引和空间 SQL 运算。','Add spatial types, indexes and spatial SQL to PostgreSQL.')],
  ['DuckDB','https://duckdb.org/docs/stable/core_extensions/spatial/overview',t('进程内分析数据库','In-process analytical database'),t('面向本地分析，可通过 spatial 扩展处理地理数据。','Local analytics with geospatial processing through the spatial extension.')],
- ['EonLociDB',root+'architecture/',t('Rust 单机版','Local Rust CLI'),t('适合复现实验。目标是受控时空检索和证据追溯，尚不具备生产能力。','Reproducible experiments today. Scoped retrieval and provenance are goals. Not production ready.')]
+ ['EonLociDB',root+'architecture/',t('单机 CLI','Local CLI'),t('支持本地时空查询与回执核验，限可信单用户实验。','Local spatiotemporal queries with verifiable receipts for trusted single-user experiments.')]
 ]
 const history=[
- ['v0.4.3',t('同步单机数据库 v0.1.1，更新下载、迁移说明和读写基准。','Updated downloads, migration guidance and I/O measurements for v0.1.1.'),website+'/commits/main/'],
+ ['v0.4.4',t('新增正式版技术手册、地图输出、查询计划对照和可复核测量。','Added release guides, rendered maps, plan comparisons and reproducible measurements.'),website+'/commits/main/'],
+ ['v0.4.3',t('同步单机数据库 v0.1.1，更新下载、迁移说明和读写基准。','Updated downloads, migration guidance and I/O measurements for v0.1.1.'),website+'/commit/00f564d'],
  ['v0.4.2',t('同步单机 CLI 正式版 v0.1.0，增加升级回退说明和按需读页实测数据。','Published local CLI v0.1.0 downloads, upgrade instructions and page-read measurements.'),website+'/commit/0e658cc'],
  ['v0.4.1',t('同步数据库 alpha.2 的按需读页、独立回执、下载校验。','Updated downloads for alpha.2 page reads and independent receipts.'),website+'/commit/8a6e49d'],
  ['v0.4.0',t('发布 Rust WASM 实验、地图、基准、下载中心、接口参考、博客、社区和订阅。','Published the Rust WASM lab, map, benchmarks, downloads, API reference, engineering posts, community and feeds.'),website+'/commit/1da0df7'],

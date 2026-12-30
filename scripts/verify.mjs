@@ -19,7 +19,7 @@ for(const lang of ['zh','en']){
 }
 const map=readFileSync('dist/sitemap.xml','utf8')
 assert(readFileSync('dist/robots.txt','utf8').includes('Sitemap: '+base+'sitemap.xml'))
-const paths=['','about/','scenarios/','release/','quickstart/','docs/','architecture/','license/','roadmap/','family/','query/','model/','agents/','ecosystem/','compare/','developers/','changelog/','faq/','search/','lab/','maps/','benchmarks/','api/','downloads/','blog/','community/','integrations/','subscribe/']
+const paths=['','about/','scenarios/','release/','quickstart/','docs/','architecture/','license/','roadmap/','family/','query/','model/','agents/','ecosystem/','compare/','developers/','changelog/','faq/','search/','lab/','maps/','benchmarks/','api/','downloads/','blog/','community/','integrations/','subscribe/','kernel/','storage/','indexes/','plans/','sql/','cli/','import/','tutorial/','diagnostics/']
 assert.equal(map.split('<loc>').length-1,paths.length*2)
 for(const lang of ['','en/'])for(const part of paths){
  const html=readFileSync('dist/'+lang+part+'index.html','utf8')
@@ -83,4 +83,4 @@ for(const lang of ['','en/'])for(const part of paths){
  if(part!=='ecosystem/')assert(!/GeoAgent/.test(html.replace(links[0][0],'')))
  assert(!/D:\\Workbook|localhost:/.test(html))
 }
-console.log('56 pages, SEO, versions, status, links, anchors and assets passed.')
+console.log(paths.length*2,'pages, SEO, versions, status, links, anchors and assets passed.')

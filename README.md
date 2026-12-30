@@ -4,13 +4,49 @@ EonLociDB 是面向智能体与地理应用的时空数据库。单机 CLI 支�
 
 EonLociDB is a spatiotemporal database for AI agents and geospatial applications. The local CLI imports observations, filters by place and time, verifies results and restores backups.
 
-**官网 / Website v0.4.3 · 数据库 / Database v0.1.1 · 正式版 / Stable local CLI**
+**官网 / Website v0.4.4 · 数据库 / Database v0.1.1 · 正式版 / Stable local CLI**
 
 [中文官网](https://guotao0628.github.io/EonLociDB-website/) · [English](https://guotao0628.github.io/EonLociDB-website/en/) · [Windows x64](https://guotao0628.github.io/EonLociDB-website/downloads/) · [Release notes](https://github.com/guotao0628/EonLociDB/releases/tag/v0.1.1) · [Apache-2.0](LICENSE) · [数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [品牌 / Brand](BRAND.md)
 
 限可信单用户环境和可重建数据。Windows x64 便携包未签名，Linux 仅验证了源码构建。请勿用于生产、多用户托管或唯一数据副本。
 
 Use reproducible data in a trusted single-user environment. The Windows x64 ZIP is unsigned. Linux is source-tested only. Keep original data separately. Production and multi-user hosting are unsupported.
+
+[技术手册](https://guotao0628.github.io/EonLociDB-website/docs/) · [Walkthrough](https://guotao0628.github.io/EonLociDB-website/en/tutorial/) · [CLI](https://guotao0628.github.io/EonLociDB-website/cli/) · [Benchmarks](https://guotao0628.github.io/EonLociDB-website/en/benchmarks/)
+
+## 官网开发 · Website development
+
+Node.js 24 · pnpm 11.25.0 · Astro 7 · Vue 3 · TypeScript
+
+```sh
+git clone https://github.com/guotao0628/EonLociDB-website.git
+cd EonLociDB-website
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+开发地址为 [localhost:4321/EonLociDB-website/](http://localhost:4321/EonLociDB-website/)。提交前执行 `pnpm check` 和 `pnpm build`。用 `pnpm preview` 检查静态产物。主分支通过 GitHub Actions 检查并部署到 Pages。
+
+Run `pnpm check` and `pnpm build` before submitting changes. Keep Chinese and English copy in sync. Share a reproducible use case in Issues with synthetic data, expected results and units. Omit private locations and credentials.
+
+构建后可同时检查数据库文档。After building, run `node scripts/check-content.mjs ../EonLociDB` with the path to the database checkout.
+
+## 文档与测量维护 · Maintaining guides and measurements
+
+- 在 `src/manual.ts` 维护中英文专题与命令，在 `src/components/Manual.astro` 维护教程和数据展示。Keep both languages in the same guide entry and register new routes in the site verifier.
+- `src/release.json` 分别固定数据库与 WASM 实验提交。更新数据库基线时同步 CLI 帮助、安装包链接、字节数和摘要。Pin the release and lab independently. Refresh CLI help, package size and checksums on a release change.
+- 在 Windows x64 上使用正式标签对应的干净源码构建，再从官网根目录运行测量脚本。Use a clean tagged checkout on Windows x64 with Python 3.10+ and stable Rust. The script uses fresh temporary databases and replaces the matching version's public evidence files.
+
+~~~powershell
+git -C ../EonLociDB checkout --detach v0.1.1
+cargo build --release --locked -p eonloci-cli --manifest-path ../EonLociDB/Cargo.toml
+python scripts/measure.py ../EonLociDB
+pnpm check
+pnpm build
+node scripts/check-content.mjs ../EonLociDB
+~~~
+
+发布前核对 `public/evidence/` 中的 PNG、GeoJSON 和 `src/data/measurements.json` 原始测量。核查命令覆盖、四计划摘要、50 组跨环境筛选、七轮读写与恢复。Review generated files before committing. Compare all plans and verify the WASM station IDs against the CLI. After Pages deployment, check both languages, search indexes and downloads.
 
 ## 三种演示路径 · Choose a workflow
 
@@ -35,23 +71,6 @@ Connect、Catalog、Maps 已提供本地导入、目录与地图功能。Compute
 Connect, Catalog and Maps run locally. Compute, Events, Cube, Exchange, Routing and Scene are planned. MCP, Studio and network services have not shipped.
 
 [官网路线图](ROADMAP.md) · [Database roadmap](https://github.com/guotao0628/EonLociDB/blob/main/ROADMAP.md) · [Issues](https://github.com/guotao0628/EonLociDB-website/issues)
-
-## 官网开发 · Website development
-
-Node.js 24 · pnpm 11.25.0 · Astro 7 · Vue 3 · TypeScript
-
-```sh
-git clone https://github.com/guotao0628/EonLociDB-website.git
-cd EonLociDB-website
-pnpm install --frozen-lockfile
-pnpm dev
-```
-
-开发地址为 [localhost:4321/EonLociDB-website/](http://localhost:4321/EonLociDB-website/)。提交前执行 `pnpm check` 和 `pnpm build`。用 `pnpm preview` 检查静态产物。主分支通过 GitHub Actions 检查并部署到 Pages。
-
-Run `pnpm check` and `pnpm build` before submitting changes. Keep Chinese and English copy in sync. Share a reproducible use case in Issues with synthetic data, expected results and units. Omit private locations and credentials.
-
-构建后可同时检查数据库文档。After building, run `node scripts/check-content.mjs ../EonLociDB` with the path to the database checkout.
 
 ## 开源协议 · License
 

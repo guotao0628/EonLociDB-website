@@ -1,10 +1,12 @@
+import {guides} from './manual'
 type Topic=[string,string,string,...[string,string][]]
 export const topics=(en:boolean)=>{
  const t=(z:string,e:string)=>en?e:z
  return {
+  ...Object.fromEntries(guides.map(([id,z,e,h,k,d,f])=>[id,[t(z,e),t(h,k),t(d,f)] as Topic])),
   family:[t('产品家族','Products'),t('从数据接入到地图核验','From ingestion to map review'),t('从命令行核对一条降雨记录，再了解这条记录将如何进入地图、桌面和智能体。单机 CLI 可建库、导入和出图。','The local CLI can create a database, import observations and render a map. Desktop and agent tools are planned.')],
   query:[t('交互查询','Query lab'),t('哪些站点超过阈值？','Which stations exceed the threshold?'),t('调整范围、时刻和雨量，查看每一步保留的站点。示例在浏览器中筛选合成数据，不连接数据库。','Choose an area, time and rainfall threshold. Follow the stations through each step. This simulator filters synthetic data in your browser without a database connection.')],
-  model:[t('数据模型','Data model'),t('如何描述一条观测','Anatomy of an observation'),t('以 B 站 16:00 的 46 mm 为例。以下为设计契约，字段与示例 ID 用于解释数据关系。','Consider 46 mm at station B at 16:00. The following design uses illustrative identifiers to explain how records relate.')],
+  model:[t('数据模型','Data model'),t('如何描述一条观测','Anatomy of an observation'),t('以 B 站 16:00 的 46 mm 为例。下方查询文件来自正式版，末尾简写用于说明记录关系。','Consider 46 mm at station B at 16:00. The query file comes from the release. Short labels below illustrate relationships.')],
   agents:[t('智能体','Agents'),t('让回答可以回到观测','Trace an answer to its observations'),t('MCP 工具仍在设计中。以“哪些站点超标”为例，模型提出条件，数据库负责授权和执行。','MCP tools are planned. For a question about exceedances, the model proposes filters while the database controls access and execution.')],
   ecosystem:[t('产品生态','Ecosystem'),t('从实验到证据','From experiment to evidence'),t('GeoAgent Studio 与 EonLociDB 独立安装、独立发布。以下为拟议的只读联调流程，尚未完成互操作验证。','GeoAgent Studio and EonLociDB have separate installations and releases. The read-only workflow below is proposed. Interoperability has not been verified.')],
   compare:[t('技术对比','Comparison'),t('按任务选择数据库','Choose by workload'),t('对照运行方式、地理能力与适用任务。EonLociDB 列出的是开发目标和当前限制，未进行跨产品性能测试。','Compare deployment, spatial capabilities and workloads. EonLociDB entries distinguish design goals from current limits. No cross-product benchmarks have been run.')],

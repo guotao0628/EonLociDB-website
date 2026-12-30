@@ -1,0 +1,100 @@
+---
+import measured from '../data/measurements.json'
+import {guides,commands,errors} from '../manual'
+import {db} from '../site'
+import release from '../release.json'
+interface Props {slug:string;en:boolean}
+const {slug,en}=Astro.props
+const t=(z:string,e:string)=>en?e:z
+const root=import.meta.env.BASE_URL+(en?'en/':'')
+const path='evidence/'+release.databaseVersion+'/'
+const files=import.meta.env.BASE_URL+path
+const source=db+'/tree/'+release.databaseCommit+'/fixtures/rain'
+const docs=guides.some(([key])=>key===slug)
+const m=measured as typeof measured & {plans:Record<string,typeof measured.plans.scan>}
+const stages=['import','publish','query','backup','restore']
+const quantile=(key:string,field:string,p:number)=>{
+ const samples=m.rounds.map(r=>(r[key as keyof typeof r] as Record<string,number>)[field]).sort((a:number,b:number)=>a-b)
+ return samples[Math.ceil(samples.length*p)-1]
+}
+const steps=[
+ [t('准备独立工作目录','Prepare a separate workspace'),t('在 PowerShell 7 中从空目录开始。安装 Git 和支持 2024 版次的稳定 Rust。首次构建需要联网。在同一终端依次运行。','Start in an empty directory with Git, PowerShell 7 and stable Rust supporting edition 2024. The first build needs network access. Use the same shell throughout.'),'git clone '+db+'.git\ncd EonLociDB\ngit checkout --detach '+release.databaseCommit+'\ncargo build --release --locked -p eonloci-cli\n$cli = ".\\target\\release\\eonloci-cli.exe"\n$env:EONLOCI_DB = "data/demo"'],
+ [t('建库与预检','Initialize and validate'),t('确认 doctor 正常。预检成功后才写入批次。若任一步骤失败，停下并检查错误。','Check doctor and validate before staging. Stop at the first failure.'),'& $cli init\n& $cli doctor\n& $cli import fixtures/rain --dry-run'],
+ [t('导入并发布','Stage and publish'),t('暂存结果返回 version_id。发布后在目录确认版本。','Use version_id from staging. Confirm the published version in the catalog.'),'$batch = & $cli import fixtures/rain | ConvertFrom-Json\n& $cli publish $batch.version_id\n& $cli catalog\n& $cli describe $batch.version_id'],
+ [t('查询与回执','Query and verify'),t('核对 B 站 46 mm、C 站 32 mm。记录回执 ID 以便恢复后复查。','Expect B at 46 mm and C at 32 mm. Save the receipt ID for verification after restore.'),'$result = & $cli query fixtures/rain/query.json | ConvertFrom-Json\n$result.rows\n& $cli verify $result.receipt_id'],
+ [t('生成地图','Render outputs'),t('使用新的输出路径，核对 PNG、矢量要素及单点像元。','Use fresh output paths and check the PNG, features and pixel.'),'& $cli map fixtures/rain/query.json data/rain.png\n& $cli geojson fixtures/rain/query.json data/rain.geojson\n& $cli sample $batch.version_id 110.025 30.075'],
+ [t('备份与试恢复','Back up and test recovery'),t('停止写入，使用两个新目录。恢复后核对健康状态和原回执，再决定是否切换。','Stop writes and use two fresh destinations. Confirm health and replay the original receipt before switching.'),'& $cli backup data/backup\n& $cli --db data/backup restore data/restored\n& $cli --db data/restored doctor\n& $cli --db data/restored verify $result.receipt_id']
+]
+const blocks:Record<string,string[][]>={
+ kernel:[
+ ['01 · '+t('固定版本','Pin the version'),t('CLI 解析请求并核对角色与策略。导入只创建暂存版本，发布在单写事务中更新当前指针。查询指定 dataset_id 和 version_id，以便在指针变化后复算。','The CLI parses input and checks role and policy. Import stages a version. Publication moves the current pointer in a single-writer transaction. Pin dataset_id and version_id for replay after the pointer changes.')],
+ ['02 · '+t('执行查询','Execute the query'),t('先按快照定位数据页，再从索引或块摘要取得候选。逐条复核空间边界、时段、缺测和阈值后，按时间、站号、观测 ID 排序并分页。','Locate snapshot pages, then collect index or block candidates. Check geometry, time, missing values and the threshold before sorting by time, station and observation ID and paging.')],
+ ['03 · '+t('复核与恢复','Verify and recover'),t('普通 JSON 查询把回执独立写入库目录。verify 核对原版本与策略并重算摘要。备份要包含回执。发生异常中断时保留日志，让兼容版本处理恢复。','Standard JSON queries save receipts separately. Verify checks version and policy and recomputes the digest. Include receipts in backups. Preserve logs after interruption for recovery by a compatible CLI.')]],
+ storage:[
+ ['8 KiB · '+t('页和快照','Pages and snapshots'),t('8 KiB 槽页存储记录，双元数据槽跟踪代次。写事务在内存中编码完整快照。单条观测必须放入一页，事务页集最多 256 MiB。','Records occupy 8 KiB slotted pages. Two metadata slots track generations. Writers encode a full snapshot in memory. An observation must fit one page and the transaction page set is limited to 256 MiB.')],
+ ['32 · '+t('缓存帧','Cache frames'),t('只读缓冲池淘汰最近最少使用的未占用页。cache_hits 和 cache_evictions 仅覆盖本进程。读取页数统计缓存未命中，操作系统仍可能缓存这些页。','The reader evicts the least recently used unpinned page. cache_hits and cache_evictions cover this process. Page reads count misses that the operating system may still serve from memory.')],
+ ['WAL · '+t('日志与检查点','Log and checkpoint'),t('提交先写预写日志。变化页日志较小时使用增量格式，否则保留完整日志。检查点比较目标槽并更新代次和校验码。恢复增量日志需要 v0.1.1 或兼容版本。','Commits write a log first. Changed pages use a delta log when smaller, otherwise a full log. Checkpoints compare the destination slot and update generation and checksum. Delta replay requires v0.1.1 or a compatible version.')]],
+ indexes:[
+ ['R-tree · space',t('空间 R 树先按外包矩形筛选候选。样例东界 110.10° 包含 C，排除 110.11° 的 D。多边形需要精确复核，洞内点排除，边界点保留。','The R-tree filters by bounding rectangles. The eastern edge at 110.10° includes C and excludes D at 110.11°. Exact polygon checks exclude hole interiors and retain boundary points.')],
+ ['B+ tree · time',t('时间 B+ 树按起始时刻筛选。16:00 至 17:00 左闭右开，排除 B 站 12:00 的记录。','The temporal B+ tree filters start times. The half-open window [16:00, 17:00) excludes the noon record at B.')],
+ ['both · '+t('组合与块摘要','Combined access and blocks'),t('组合计划同时利用空间与时间约束，最终仍需复核。每版本不超过 256 条观测时使用树索引。更大版本使用时空块摘要。用 reindex VERSION 维护当前版本。','The combined plan applies both constraints before exact checks. Versions up to 256 observations use trees. Larger versions use spatiotemporal block summaries. Maintain the current version with reindex VERSION.')]],
+ import:[
+ ['manifest.json',t('复制 fixtures/rain 到新目录。首版 parent 为 null，更新时填预期父版本。修改输入后使用新 batch_id 和 version_id。相同批次和摘要可重试。单文件最多 64 MiB。','Copy fixtures/rain to a fresh directory. Set parent to null initially and to the expected parent for updates. Use new batch_id and version_id after edits. Identical batches and digests can be retried. Each file is limited to 64 MiB.')],
+ ['stations.csv + observations.csv',t('按 station_id 关联，经度 lon 在前、纬度 lat 在后。时间须带偏移，period_seconds 为 3600。雨量单位 mm，最多三位小数，缺测留空并标记 missing。可用 mapping.json 映射列名。','Join on station_id with lon before lat. Supply offset timestamps and period_seconds of 3600. Record mm to three decimal places at most. Leave missing rain blank with quality missing. Use mapping.json for column aliases.')],
+ ['regions.geojson',t('提供 EPSG:4326 FeatureCollection。检查 Polygon 或 MultiPolygon 环闭合、有效期和区域 ID。按区域查询时在 area 传入 srid 与 region_id。','Supply an EPSG:4326 FeatureCollection. Check closed Polygon or MultiPolygon rings, validity periods and region IDs. Set area to srid and region_id for regional queries.')],
+ ['grid.tif · '+t('可选','Optional'),t('清单含 asset 时必须提供北向上单帧单波段 GeoTIFF。使用无符号 8 或 16 位、显式 NoData，最多 400 万像元。纯矢量批次移除 asset。','An asset requires a north-up single-frame, single-band GeoTIFF. Use unsigned 8 or 16 bit samples with explicit NoData and at most four million pixels. Omit asset for vector-only input.')]],
+ model:[
+ ['EPSG:4326 · UTC',t('查询框顺序为西、南、东、北。样例 16:00 +08:00 对应 08:00Z，窗口含起点不含终点。观测时刻表示一小时累计的开始。查询最长 366 天，页长 1–1000。','Bounds run west, south, east, north. 16:00 +08:00 equals 08:00Z. The start is inclusive and the end exclusive. Each observation starts an hourly accumulation. Windows span at most 366 days with 1–1000 rows per page.')],
+ ['dataset_id → version_id → observation_id',t('数据集标识跨版本稳定。每次发布固定一份输入，source_id 和 source_row 指向来源。切换当前版本不会重定向旧回执。','The dataset ID persists across versions. Each publication pins inputs. source_id and source_row locate the source. Switching the current version does not redirect old receipts.')]]
+}
+---
+{(docs||['docs','developers','architecture','api','quickstart','faq','model','benchmarks','maps','lab','release'].includes(slug))&&<section class="manual">
+{docs&&<div class="label">EonLociDB · v{release.databaseVersion} / CLI</div>}
+{blocks[slug]?.map(([title,body])=><article><h2>{title}</h2><p>{body}</p></article>)}
+{slug==='tutorial'&&steps.map(([title,text,code],i)=><article><h2>{i+1} · {title}</h2><p>{text}</p><pre tabindex="0"><code>{code}</code></pre></article>)}
+{slug==='import'&&<><a href={source}>{t('查看完整样例目录','Open the full fixture')} ↗</a><pre tabindex="0">&amp; $cli import fixtures/rain --dry-run</pre></>}
+{slug==='model'&&<><pre tabindex="0">{JSON.stringify(m.query,null,2)}</pre><h2>{t('正式版返回的首条记录','First row returned by the release')}</h2><pre tabindex="0">{JSON.stringify(m.rows[0],null,2)}</pre></>}
+{slug==='sql'&&<><p>{t('先完成完整教程的前三步。在 PowerShell 7 中使用单引号保留占位符。支持 * 或已登记列，六个 AND 条件必须齐全、可换序。固定排序，只允许单条查询。','Complete steps 1–3 of the walkthrough. Use single quotes in PowerShell 7 to preserve placeholders. Select * or registered columns. All six AND conditions are required in any order. Sorting is fixed and only one statement is accepted.')}</p>
+<pre tabindex="0">{ "$sql = '"+m.sql+"'\n$params = '"+m.params+"'\n& $cli sql $sql $params" }</pre>
+<ol>{JSON.parse(m.params).map((v:unknown,i:number)=><li><b>${i+1}</b> · {t(['数据集','版本','矩形范围','起始时刻','结束时刻','雨量下界','页长'][i],['Dataset','Version','Bounds','Start','End','Exclusive threshold','Page size'][i])} · <code>{JSON.stringify(v)}</code></li>)}</ol>
+<h2>{t('实测投影行','Measured projection')}</h2><pre tabindex="0">{JSON.stringify(m.sqlRows,null,2)}</pre></>}
+{slug==='cli'&&<><p>{t('命令前使用 --db DIR 或设置 EONLOCI_DB，默认 data/local。--role 默认为 admin，可选 publisher 或 reader，仅用于可信单机。大写参数替换为实际值，方括号表示可选项。','Prefix a command with --db DIR or set EONLOCI_DB. The default is data/local. Local --role defaults to admin, with publisher and reader also available for trusted use. Replace capitals with values. Brackets indicate optional arguments.')}</p>
+{commands.map(([cmd,z,e,cz,ce])=><article id={cmd.split(' ')[0]}><h2><code>{cmd}</code></h2><p>{t(z,e)}</p><p><b>{t('排错','Troubleshooting')}</b> · {t(cz,ce)}</p></article>)}</>}
+{slug==='diagnostics'&&errors.map(([id,z,e])=><article id={id}><h2><code>{id}</code></h2><p>{t(z,e)}</p></article>)}
+{slug==='plans'&&<>
+<p>{t('每个计划分别新开进程，读取同一份七行样例。条形长度表示候选行数。四次精确复核均返回 B、C，结果摘要相同。','Each plan ran in a fresh process on the same seven rows. Bars show candidates. All four exact checks returned B and C with identical digests.')}</p>
+{['scan','space','time','both'].map((key,i)=><article><h2>{key} · {t(['全扫描','空间','时间','组合'][i],['Full scan','Spatial','Temporal','Combined'][i])}</h2>
+<p><meter min="0" max={m.plans[key].input} value={m.plans[key].candidates} aria-label={key}></meter> {m.plans[key].input} → {m.plans[key].candidates} → {m.plans[key].matched} · {t('输入 → 候选 → 命中','Input → candidates → matches')}</p>
+<pre tabindex="0">{'& $cli query fixtures/rain/query.json --plan '+key}</pre></article>)}
+<p>{t('本样例中空间计划未减少候选行数。时间和组合计划各减少一行。小样例不能用于延迟排名。','Here the spatial plan kept all rows. Time and combined plans each excluded one. This small case cannot rank latency.')}</p>
+<code>{m.plans.scan.digest}</code></>}
+{slug==='maps'&&<article><h2>{t('正式版输出','CLI output')} · v{release.databaseVersion}</h2>
+<figure><img src={files+'rain.png'} width="512" height="512" alt={t('降雨查询的栅格和站点图','Rainfall raster and station overlay')}/><figcaption>{t('静态 PNG · 下方交互地图使用独立实验数据。','Static PNG. The interactive layer below uses separate lab data.')}</figcaption></figure>
+<p>{t('B 站 46 mm，C 站 32 mm。像元采样值来自栅格，与站点观测分开。','B recorded 46 mm and C recorded 32 mm. Pixel samples come from a separate grid.')}</p>
+<pre tabindex="0">{steps[4][2]+'\n'+JSON.stringify(m.pixel,null,2)}</pre>
+<div class="actions"><a href={files+'rain.png'} download>PNG ↓</a><a href={files+'rain.geojson'} download>GeoJSON ↓</a><a href={root+'tutorial/'}>{t('复现实验','Reproduce')} →</a></div></article>}
+{slug==='lab'&&<article><h2>{t('正式版交叉验证','Cross-check against the release')} · v{release.databaseVersion}</h2>
+<p>{t('将实验网格 x、y 映射为经度 110 + x/100 和纬度 30 + y/100。2 个时刻 × 5 条东界 × 5 个雨量阈值，共 50 组。逐组核对返回站号，覆盖缺测、等于阈值和边界。只验证筛选语义，浏览器不执行持久化、权限或回执逻辑。','Grid coordinates map to longitude 110 + x/100 and latitude 30 + y/100. Compare station IDs across two hours, five eastern bounds and five thresholds. The 50 cases cover missing values, equality and edges. This checks filtering only. Storage, policy and receipts run separately in the CLI.')}</p></article>}
+{slug==='benchmarks'&&<article><h2>v{release.databaseVersion} · {t('本地读写与恢复','Local operations and recovery')}</h2>
+<p>{t('Windows x64，正式版提交的 Release 构建。7 轮，每轮新建数据库并导入 7 条合成记录。每条命令启动新进程，计时含进程启动，未清系统缓存。P50、P95 按升序就近向上取整，7 轮的 P95 即最大值。内存为进程峰值工作集最大值。','Windows x64 release build from the tagged source. Seven fresh databases, each with seven synthetic rows. Elapsed times include process startup. OS caches were retained. Nearest-rank P95 is the maximum of seven samples. Memory shows the largest process peak working set.')}</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>CLI</th><th>P50 ms</th><th>P95 ms</th><th>{t('峰值','Peak')} MiB</th></tr></thead><tbody>{stages.map(key=><tr><th>{key}</th><td>{quantile(key,'ms',0.5)}</td><td>{quantile(key,'ms',0.95)}</td><td>{(quantile(key,'peakBytes',1)/1048576).toFixed(2)}</td></tr>)}</tbody></table></div>
+<p>publish · P50 · WAL {quantile('publish','wal_bytes',0.5)} B · {t('数据文件','Data file')} {quantile('publish','data_bytes_written',0.5)} B</p>
+<p>{t('写入量不含元数据及文件系统放大。restore 表示从备份恢复，另行执行 doctor 和 verify。此处未测故障后日志回放。','Write counts exclude metadata and filesystem amplification. Restore measures recovery from backup. Doctor and receipt verification ran separately. Crash replay was not timed.')}</p></article>}
+{['benchmarks','plans','lab','maps','sql'].includes(slug)&&<p><a href={import.meta.env.BASE_URL+'api/measurements.json'}>{t('下载原始测量与查询结果','Raw measurements and results')} ↗</a> · <a href={source}>{t('输入样例','Input fixture')} ↗</a></p>}
+
+{(docs||['docs','developers','architecture','api','quickstart','faq','model'].includes(slug))&&<nav aria-label={t('技术手册','Technical guides')} class="guides">{guides.filter(([id])=>id!==slug).map(([id,z,e])=><a href={root+id+'/'}>{t(z,e)} →</a>)}</nav>}
+</section>}
+<style>
+.manual{min-width:0;margin:24px 0;overflow-wrap:anywhere}
+.manual article{border-top:1px solid var(--line);padding:20px 0}
+.manual h2{margin:8px 0;font-size:clamp(20px,3vw,26px)}
+.manual p{color:var(--muted);line-height:1.75}
+.manual pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#071824;border:1px solid var(--line);padding:16px;color:#defaf5;border-radius:10px;font-size:14px}
+.guides{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:24px}
+.manual a{color:var(--mint)}
+.manual img{max-width:100%;height:auto}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+meter{accent-color:var(--mint);width:100px;vertical-align:middle}
+</style>

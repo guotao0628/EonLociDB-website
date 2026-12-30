@@ -27,10 +27,14 @@ const family=[
 <h1>EonLoci<span>DB</span></h1>
 <h2>{t('面向智能体与地理应用的时空数据库','A spatiotemporal database for AI agents and geospatial applications')}</h2>
 <p>{desc}</p>
-<div class="actions"><a class="primary" href={root+'release/'}>{t('下载单机版','Get the CLI')} →</a><a href={root+'quickstart/'}>{t('快速开始','Quick start')}</a><a href={root+'docs/'}>{t('阅读文档','Read docs')}</a><a href={db}>{t('查看源码','View source')} ↗</a></div>
+<div class="actions"><a class="primary" href={root+'downloads/'}>{t('下载正式版','Download CLI')} →</a><a href={root+'quickstart/'}>{t('快速开始','Quick start')}</a><a href={root+'docs/'}>{t('阅读文档','Read docs')}</a><a href={db}>{t('查看源码','View source')} ↗</a></div>
 </div>
 <Scene client:load en={en}><Terrain/></Scene>
 </section>
+<section class="wrap block" aria-labelledby="core"><div class="label">CLI / v{release.databaseVersion}</div>
+<h2 id="core">{t('从导入观测到核验查询','From import to verified results')}</h2>
+<p>{t('导入 CSV 和地理数据，发布固定版本。对照四种查询计划，重算回执并用备份恢复。','Import CSV and geospatial data, publish a fixed version, compare four query plans and verify receipts after restoring a backup.')}</p>
+<div class="actions">{[['tutorial','完整教程','Walkthrough'],['kernel','数据库内核','Kernel'],['plans','查询计划','Query plans'],['cli','命令手册','CLI reference'],['developers','开发者','Developers']].map(([id,z,e])=><a href={root+id+'/'}>{t(z,e)} →</a>)}</div></section>
 <section class="wrap showcase">
  <div><div class="label">RUST / WEBASSEMBLY</div>
  <h2>{t('在浏览器里运行 Rust 查询','Run a Rust query in your browser')}</h2>

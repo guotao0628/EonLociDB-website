@@ -44,3 +44,16 @@ if(process.argv[2]){
  for(const file of ['ARCHITECTURE.md','ROADMAP.md','docs/TECHNICAL_ROADMAP.md'])check(join(dir,file),[db,'P0','P1','P2'])
 }
 console.log('Bilingual release, product scope, roadmap and README checks passed.')
+
+const help=JSON.parse(read('src/data/cli.json')).help.split('\n').slice(1).join(' | ').split(' | ')
+for(const lang of ['','en/']){
+ const page=(key,terms)=>check('dist/'+lang+key+'/index.html',terms)
+ page('cli',help)
+ page('tutorial',['--dry-run','publish','restore','verify','doctor'])
+ page('diagnostics',['DATABASE_BUSY','CORRUPT_WAL','CURSOR_EXPIRED'])
+ page('sql',['SELECT','$7','station_id','rain_mm'])
+ page('benchmarks',['P50','P95','MiB'])
+ page('maps',['110.025','30.075'])
+}
+
+assert.deepEqual(JSON.parse(read('dist/api/measurements.json')),JSON.parse(read('src/data/measurements.json')))
