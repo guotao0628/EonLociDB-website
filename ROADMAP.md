@@ -1,8 +1,8 @@
 # 官网与数据库路线图 · Website and database roadmap
 
-EonLociDB 是面向智能体与地理应用的时空数据库。单机 CLI 支持导入观测、按时空范围查询、核验结果来源和恢复备份。
+EonLociDB 是面向时空智能体的数据库。单机 CLI 支持导入观测、按时空范围查询、核验结果来源和恢复备份。
 
-EonLociDB is a spatiotemporal database for AI agents and geospatial applications. The local CLI imports observations, filters by place and time, verifies results and restores backups.
+EonLociDB is a database for spatiotemporal agents. The local CLI imports observations, filters by place and time, verifies results and restores backups.
 
 | 阶段 / Phase | 状态 / Status | 范围 / Scope |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Connect、Catalog、Maps 已提供本地导入、目录与地图功能。Compute
 
 Connect, Catalog and Maps run locally. Compute, Events, Cube, Exchange, Routing and Scene are planned. MCP, Studio and network services have not shipped.
 
-[正式版说明 / Release](https://github.com/guotao0628/EonLociDB/releases/tag/v0.3.0) · [开发清单 / Backlog](https://github.com/guotao0628/EonLociDB/blob/main/docs/BACKLOG.md)
+[正式版说明 / Release](https://github.com/guotao0628/EonLociDB/releases/tag/v0.3.4) · [开发清单 / Backlog](https://github.com/guotao0628/EonLociDB/blob/main/docs/BACKLOG.md)
 
 ## 官网维护 · Website maintenance
 

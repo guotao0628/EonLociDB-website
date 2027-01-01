@@ -1,20 +1,26 @@
 # EonLociDB Website · 中英文官网
 
-EonLociDB 是面向智能体与地理应用的时空数据库。单机 CLI 支持导入观测、按时空范围查询、核验结果来源和恢复备份。
+EonLociDB 是面向时空智能体的数据库。单机 CLI 支持导入观测、按时空范围查询、核验结果来源和恢复备份。
 
-EonLociDB is a spatiotemporal database for AI agents and geospatial applications. The local CLI imports observations, filters by place and time, verifies results and restores backups.
+EonLociDB is a database for spatiotemporal agents. The local CLI imports observations, filters by place and time, verifies results and restores backups.
 
-**官网 / Website v0.4.6 · 数据库 / Database v0.3.0 · 正式版 / Stable local CLI**
+**官网 / Website v0.4.7 · 数据库 / Database v0.3.4 · EonLoci Studio v0.1.3**
 
-[中文官网](https://guotao0628.github.io/EonLociDB-website/) · [English](https://guotao0628.github.io/EonLociDB-website/en/) · [Windows x64](https://guotao0628.github.io/EonLociDB-website/downloads/) · [Release notes](https://github.com/guotao0628/EonLociDB/releases/tag/v0.3.0) · [Apache-2.0](LICENSE) · [数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [品牌 / Brand](BRAND.md)
+[中文官网](https://guotao0628.github.io/EonLociDB-website/) · [English](https://guotao0628.github.io/EonLociDB-website/en/) · [Windows x64](https://guotao0628.github.io/EonLociDB-website/downloads/) · [Release notes](https://github.com/guotao0628/EonLociDB/releases/tag/v0.3.4) · [Apache-2.0](LICENSE) · [数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [品牌 / Brand](BRAND.md)
 
 限可信单用户环境和可重建数据。Windows x64 MSI 和 ZIP 未签名，Linux 仅验证了源码构建。请勿用于生产、多用户托管或唯一数据副本。
 
 Use reproducible data in a trusted single-user environment. The Windows x64 MSI and ZIP are unsigned. Linux is source-tested only. Keep original data separately. Production and multi-user hosting are unsupported.
 
+[EonLoci Studio 源码 / Source](https://github.com/guotao0628/EonLoci-Studio) · [Windows x64 下载 / Downloads](https://github.com/guotao0628/EonLoci-Studio/releases/tag/v0.1.3)
+
+本仓库是两款产品共用的中英文官网。数据库与 Studio 独立开发、测试和发行。Studio 内置本地引擎，命令行工具单独下载。
+
+This bilingual site covers both products. Studio includes the local engine. Download the CLI separately for automation.
+
 [技术手册](https://guotao0628.github.io/EonLociDB-website/docs/) · [Walkthrough](https://guotao0628.github.io/EonLociDB-website/en/tutorial/) · [CLI](https://guotao0628.github.io/EonLociDB-website/cli/) · [Benchmarks](https://guotao0628.github.io/EonLociDB-website/en/benchmarks/)
 
-[正式版 MSI 与 ZIP / Stable downloads](https://github.com/guotao0628/EonLociDB/releases/tag/v0.3.0) · [多指标序列 / Time series](https://github.com/guotao0628/EonLociDB/blob/v0.3.0/docs/SERIES.md) · [发布规约 / Release policy](docs/RELEASE_POLICY.md)
+[正式版 MSI 与 ZIP / Stable downloads](https://github.com/guotao0628/EonLociDB/releases/tag/v0.3.4) · [多指标序列 / Time series](https://github.com/guotao0628/EonLociDB/blob/v0.3.4/docs/SERIES.md) · [发布规约 / Release policy](docs/RELEASE_POLICY.md)
 
 ## 网站导览 · Site directory
 
@@ -69,7 +75,7 @@ Run `pnpm check` and `pnpm build` before submitting changes. Keep Chinese and En
 
 ~~~powershell
 $Main = "../database"
-$Release = "../work/release-v0.3.0"
+$Release = "../work/release-v0.3.4"
 cargo build --release --locked -p eonloci-cli --manifest-path "$Release/Cargo.toml"
 if ($LASTEXITCODE) { throw "Release build failed" }
 python scripts/measure.py $Release
@@ -85,7 +91,7 @@ node scripts/check-content.mjs $Main
 
 | 入口 / Entry | 验证内容 / Scope |
 | --- | --- |
-| [单机 CLI / Local CLI](https://guotao0628.github.io/EonLociDB-website/quickstart/) | v0.3.0，便携包自检或从源码构建 / Portable self-test or source build |
+| [单机 CLI / Local CLI](https://guotao0628.github.io/EonLociDB-website/quickstart/) | v0.3.4，便携包自检或从源码构建 / Portable self-test or source build |
 | [浏览器实验 / WASM](https://guotao0628.github.io/EonLociDB-website/en/lab/) | v0.1.0-dev.1，7 条固定记录，内存筛选 / Seven fixed rows in memory |
 | [模拟查询 / Simulator](https://guotao0628.github.io/EonLociDB-website/query/) | 3 站 × 4 时刻，本地交互 / Three stations at four times in JavaScript |
 
@@ -99,9 +105,9 @@ node scripts/check-content.mjs $Main
 | P1 | 规划中 / Planned | 并发事务、向量检索与 MCP / Concurrent transactions, vector retrieval and MCP |
 | P2 | 规划中 / Planned | 历史追溯与桌面核验 / Historical replay and desktop review |
 
-Connect、Catalog、Maps 已提供本地导入、目录与地图功能。Compute、Events、Cube、Exchange、Routing、Scene 仍在规划中。MCP、Studio 与网络服务尚未发布。
+Connect、Catalog、Maps 已提供本地导入、目录与地图功能。Compute、Events、Cube、Exchange、Routing、Scene 仍在规划中。MCP 与网络服务尚未发布。
 
-Connect, Catalog and Maps run locally. Compute, Events, Cube, Exchange, Routing and Scene are planned. MCP, Studio and network services have not shipped.
+Connect, Catalog and Maps run locally. Compute, Events, Cube, Exchange, Routing and Scene are planned. MCP and network services have not shipped.
 
 [官网路线图](ROADMAP.md) · [Database roadmap](https://github.com/guotao0628/EonLociDB/blob/main/ROADMAP.md) · [Issues](https://github.com/guotao0628/EonLociDB-website/issues)
 

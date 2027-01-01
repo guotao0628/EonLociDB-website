@@ -28,6 +28,8 @@ const release=JSON.parse(readFileSync('src/release.json'))
 const folder='public/evidence/'+release.databaseVersion+'/'
 const measured=JSON.parse(readFileSync('src/data/measurements.json'))
 assert.equal(measured.commit,release.databaseCommit)
+assert.equal(measured.cliVersion,release.databaseVersion)
+assert.match(measured.cliSha256,/^[a-f0-9]{64}$/)
 assert.equal(measured.rounds.length,7)
 for(const round of measured.rounds)for(const key of ['import','publish','query','backup','restore']){
  assert(round[key].peakBytes>0 && round[key].ms>0)

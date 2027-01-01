@@ -12,12 +12,12 @@ const root=base+(en?'en/':'')
 const db='https://github.com/guotao0628/EonLociDB'
 const repo='https://github.com/guotao0628/EonLociDB-website'
 const title=t('EonLociDB · 时空智能体数据库','EonLociDB · Spatiotemporal database for AI agents')
-const desc=t('在本地导入雨量站记录，按流域和时间筛选，重启后用回执复查结果。Windows x64 单机 CLI 已开放下载。','Import rainfall observations, filter by watershed and time, then replay a receipt after restarting. Download the Windows x64 CLI.')
+const desc=t('在本地导入雨量站记录，按流域和时间筛选，重启后用回执复查结果。Windows x64 提供命令行工具与桌面工作台。','Import rainfall observations, filter by watershed and time, then replay a receipt after restarting. Choose the Windows x64 CLI or desktop workspace.')
 const family=[
  ['DB',t('时空数据库','Spatiotemporal database'),t('组合空间范围、时间窗口和数值条件，返回匹配事件和来源。','Combine geometry, time windows and numeric filters to find events with sources.')],
- ['Studio',t('桌面工作台','Desktop workbench'),t('在地图上选区，沿时间轴对比观测，在表格中检查结果。','Select an area, compare observations over time and inspect results in a table.')],
+ ['Studio',t('桌面工作台','Desktop workspace'),t('管理本地连接，在 SQL 标签中查询并对照地图、表格与回执。','Manage connections, run SQL tabs and compare maps, rows and receipts.')],
  ['CLI',t('命令行工具','Command line'),t('建库、导入、筛选、备份和恢复本地数据。','Create, import, query, back up and restore a local database.')],
- ['Maps',t('地图服务','Map service'),t('叠加矢量和栅格，核对像元来源。','Overlay vectors and rasters to inspect pixel sources.')],
+ ['Maps',t('本地地图引擎','Local map engine'),t('叠加矢量和栅格，核对像元来源。','Overlay vectors and rasters to inspect pixel sources.')],
  ['MCP',t('智能体接口','Agent tools'),t('为智能体限定查询范围，随结果返回单位和数据来源。','Give agents scoped query tools that return units and provenance with each result.')]
 ]
 ---
@@ -25,9 +25,9 @@ const family=[
 <section class="wrap hero">
 <div class="words"><div class="label"><i></i>{t(release.stage==='stable'?'开源正式版':'开源预览版','OPEN SOURCE')} / {release.stage.toUpperCase()} / v{release.databaseVersion}</div>
 <h1>EonLoci<span>DB</span></h1>
-<h2>{t('面向智能体与地理应用的时空数据库','A spatiotemporal database for AI agents and geospatial applications')}</h2>
+<h2>{t('面向时空智能体的数据库','A database for spatiotemporal agents')}</h2>
 <p>{desc}</p>
-<div class="actions"><a class="primary" href={root+'downloads/'}>{t('下载正式版','Download CLI')} →</a><a href={root+'quickstart/'}>{t('快速开始','Quick start')}</a><a href={root+'docs/'}>{t('阅读文档','Read docs')}</a><a href={db}>{t('查看源码','View source')} ↗</a></div>
+<div class="actions"><a class="primary" href={root+'downloads/'}>{t('下载正式版','Downloads')} →</a><a href={root+'downloads/#desktop'}>EonLoci Studio v{release.studio.version}</a><a href={root+'quickstart/'}>{t('快速开始','Quick start')}</a><a href={root+'docs/'}>{t('阅读文档','Read docs')}</a><a href={db}>{t('查看源码','View source')} ↗</a></div>
 </div>
 <Scene client:load en={en}><Terrain/></Scene>
 </section>
@@ -42,13 +42,13 @@ const family=[
  <div class="actions"><a class="primary" href={root+'lab/'}>{t('进入实验','Open lab')} →</a><a href={root+'maps/'}>{t('地图实验','Map lab')} →</a><a href={root+'benchmarks/'}>{t('性能基准','Benchmarks')} →</a></div>
 </section>
 <section class="block" id="family"><div class="wrap"><div class="label">01 / EONLOCI</div>
-<h2>{t('产品家族','Product family')}</h2><p>{t('五个组件围绕同一份观测协作。当前可运行 CLI 离线示例。','Five components are designed to share the same observations. Try the offline CLI example today.')}</p>
+<h2>{t('产品家族','Product family')}</h2><p>{t('用 Studio 浏览观测、在地图上定位，再用 CLI 复核同一份回执。切换工具前请先关闭当前连接。','Explore observations on the map in Studio, then verify the same receipt with the CLI. Close the current connection before switching tools.')}</p>
 <div class="family">{family.map(([name,title,text],i)=><article>
 <svg viewBox="0 0 40 40" width="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d={['M3 12 20 3 37 12 20 21Z M3 20 20 29 37 20M3 28 20 37 37 28','M3 6H37V34H3ZM3 14H37M15 14V34M20 25 26 19 32 25','M4 7H36V33H4ZM10 14 16 20 10 26M20 26H30','M3 8L14 4L26 8L37 4V32L26 36L14 32L3 36ZM14 4V32M26 8V36','M6 18H15L25 7H34M15 18 25 31H34M6 14V22M34 3V11M34 27V35'][i]}/></svg>
-<h3><a href={root+'family/#'+name.toLowerCase()}>EonLoci{name==='DB'?'':' '}{name}</a></h3><b>{title}</b><em>{status(en)[[0,2,0,0,2][i]]}{i===3?t(' · 本地',' · local'):''}</em><p>{text}</p>
+<h3><a href={root+'family/#'+name.toLowerCase()}>EonLoci{name==='DB'?'':' '}{name}</a></h3><b>{title}</b><em>{status(en)[[0,0,0,0,2][i]]}{i===3?t(' · 本地',' · local'):''}</em><p>{text}</p>
 </article>)}</div>
 <div class="actions"><a href={root+'family/'}>{t('产品家族','Meet the family')} →</a><a href={root+'agents/'}>{t('智能体与证据','Agents and evidence')} →</a><a href={root+'ecosystem/'}>{t('产品生态','Ecosystem')} →</a><a href={root+'compare/'}>{t('技术对比','Compare')} →</a></div></div></section>
-<section class="wrap block split" id="plan"><div><div class="label">02 / ROADMAP</div><h2>{t('开发路线图','Development roadmap')}</h2><p>{t('P0 已交付单机 CLI。并发事务、智能体检索和桌面工作台属于后续阶段。','P0 ships a local CLI. Concurrent transactions, agent tools and desktop review are planned.')}</p><div class="actions"><a class="primary" href={root+'roadmap/'}>{t('完整路线图','Full roadmap')} ↗</a><a href={db+'/blob/main/docs/BACKLOG.md'}>{t('开发清单','Task list')} ↗</a></div></div>
+<section class="wrap block split" id="plan"><div><div class="label">02 / ROADMAP</div><h2>{t('开发路线图','Development roadmap')}</h2><p>{t('已提供单机 CLI 和 Studio。并发事务和智能体检索仍在规划中。','Local CLI and Studio are available. Concurrent transactions and agent tools are planned.')}</p><div class="actions"><a class="primary" href={root+'roadmap/'}>{t('完整路线图','Full roadmap')} ↗</a><a href={db+'/blob/main/docs/BACKLOG.md'}>{t('开发清单','Task list')} ↗</a></div></div>
 <div>{phases(en).map(([title,body],i)=><article class="step"><div class="label">P{i}</div><div><h3>{title} <em>{status(en)[i===0?0:2]}</em></h3><p>{body}</p></div></article>)}</div></section>
 <section class="block" id="source"><div class="wrap split"><div><div class="label">03 / APACHE-2.0</div><h2>{t('开源与参与','Open source')}</h2></div><div>
 <p>{t('数据库和官网的自研代码均采用 Apache-2.0。第三方组件保留各自的许可，品牌标识另行管理。','Original database and website code is licensed under Apache-2.0. Third-party components retain their licenses. Separate brand guidelines apply.')}</p>

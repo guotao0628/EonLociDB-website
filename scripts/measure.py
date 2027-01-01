@@ -1,4 +1,5 @@
 """Run on Windows with Python 3.10+ against a release build of the pinned checkout."""
+import hashlib
 import ctypes as ct
 import json
 import os
@@ -18,7 +19,7 @@ out = site / 'public/evidence' / release['databaseVersion']
 out.mkdir(parents=True, exist_ok=True)
 query = json.loads((repo / 'fixtures/rain/query.json').read_text())
 sql, params = [line.split("'")[1] for line in (repo / 'docs/P0_PREVIEW.md').read_text('utf8').splitlines() if line.startswith(('$sql = ', '$params = '))]
-data = dict(commit=commit, query=query, sql=sql, params=params, rounds=[], cases=[], plans={})
+data = dict(commit=commit, cliVersion=release["databaseVersion"], cliSha256=hashlib.sha256(exe.read_bytes()).hexdigest(), query=query, sql=sql, params=params, rounds=[], cases=[], plans={})
 
 class Counters(ct.Structure):
     _fields_ = [('size', ct.c_uint32), ('faults', ct.c_uint32), ('peak', ct.c_size_t), ('rest', ct.c_size_t * 7)]

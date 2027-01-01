@@ -5,7 +5,7 @@ import {join,dirname} from 'node:path'
 const read=file=>readFileSync(file,'utf8')
 const release=JSON.parse(read('src/release.json'))
 const db='v'+release.databaseVersion, lab='v'+release.labVersion
-const names=['面向智能体与地理应用的时空数据库','spatiotemporal database for AI agents and geospatial applications']
+const names=['面向时空智能体的数据库','database for spatiotemporal agents']
 const unsupported=/(?:参考|仿照|重写|复刻|rewrite|reimplement|modelled on|based on).{0,70}(?:postgresql|postgis|pgvector|openlayers)|(?:postgresql|postgis|pgvector|openlayers).{0,70}(?:重写|复刻|源码参考|source code reference|rewrite|reimplementation)/i
 function check(file,terms=[]){
  const value=read(file).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')
@@ -22,7 +22,7 @@ function readme(dir,terms){
 }
 assert.equal(release.stage,'stable')
 assert.notEqual(db,lab)
-readme('.',['v'+release.websiteVersion,lab])
+readme('.',['v'+release.websiteVersion,lab,'EonLoci Studio v'+release.studio.version,'https://github.com/guotao0628/EonLoci-Studio'])
 check('ROADMAP.md',names)
 for(const file of readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('index.html'))) check(join('dist',file))
 for(const [i,root] of ['dist','dist/en'].entries()){
@@ -31,7 +31,7 @@ for(const [i,root] of ['dist','dist/en'].entries()){
  page('about',[names[i],'WAL','SELECT'])
  page('release',[db,'64 MiB','256 MiB','--role','publisher','reader','doctor','verify','restore','backup',i?'rollback':'回退',i?'no authentication':'不能据此认证'])
  page('docs',[db,lab,'WASM','JavaScript'])
- page('downloads',[release.packages[0].sha256,lab,i?'Lab source ZIP':'实验源码 ZIP',i?'Release source ZIP':'正式版源码 ZIP'])
+ page('downloads',['EonLoci Studio','v'+release.studio.version,...release.studio.packages.flatMap(p=>[p.name,p.sha256]),release.packages[0].sha256,lab,i?'Lab source ZIP':'实验源码 ZIP',i?'Release source ZIP':'正式版源码 ZIP'])
  const start=page('quickstart',['portable-check.ps1','cargo test',release.databaseCommit])
  assert(start.indexOf('portable-check.ps1')<start.indexOf('cargo test'))
  const planned=i?'Planned':'规划中'

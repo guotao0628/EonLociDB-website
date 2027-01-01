@@ -106,49 +106,49 @@
   },
   {
     "name": "eonloci-catalog",
-    "version": "0.3.0",
+    "version": "0.3.4",
     "license": "Apache-2.0",
     "source": null,
     "repository": null
   },
   {
     "name": "eonloci-cli",
-    "version": "0.3.0",
+    "version": "0.3.4",
     "license": "Apache-2.0",
     "source": null,
     "repository": null
   },
   {
     "name": "eonloci-connect",
-    "version": "0.3.0",
+    "version": "0.3.4",
     "license": "Apache-2.0",
     "source": null,
     "repository": null
   },
   {
     "name": "eonloci-core",
-    "version": "0.3.0",
+    "version": "0.3.4",
     "license": "Apache-2.0",
     "source": null,
     "repository": null
   },
   {
     "name": "eonloci-domain",
-    "version": "0.3.0",
+    "version": "0.3.4",
     "license": "Apache-2.0",
     "source": null,
     "repository": null
   },
   {
     "name": "eonloci-engine",
-    "version": "0.3.0",
+    "version": "0.3.4",
     "license": "Apache-2.0",
     "source": null,
     "repository": null
   },
   {
     "name": "eonloci-maps",
-    "version": "0.3.0",
+    "version": "0.3.4",
     "license": "Apache-2.0",
     "source": null,
     "repository": null

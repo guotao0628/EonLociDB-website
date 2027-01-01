@@ -4,11 +4,21 @@
 
 ## 当前决定 · Current release policy
 
-本次维护窗口对应数据库 v0.3.0 与官网 v0.4.6。GitHub 仅发布核验通过的正式版 MSI、ZIP 和 SHA-256 校验文件。预览版只在内部测试。正式包发布后再统一更新中英文官网及两份 README。
+本次集中发布对应 EonLociDB v0.3.4、EonLoci Studio v0.1.3 和官网 v0.4.7。前序本地开发迭代合并发行，未单独创建公开标签。此后各产品独立顺延补丁版本。仅发布核验通过的正式版 MSI、ZIP 和 SHA-256 校验文件。
 
-This window pairs database v0.3.0 with website v0.4.6. Publish only verified stable packages and checksums. Keep preview packages internal. Update both site languages and both READMEs after release verification.
+The database and Studio have separate source repositories, checks, stable releases and tags. Both products share one bilingual website. Verify software assets before updating download links.
 
-两仓使用同一路径 `docs/RELEASE_POLICY.md`。规约变更时同步两份正文，并核对内容一致。此文件记录维护安排，不会自动创建发布任务。
+数据库与官网使用同一路径 `docs/RELEASE_POLICY.md`。规约变更时同步两份正文，并核对内容一致。此文件记录维护安排，不会自动创建发布任务。
+
+## 小步迭代与连续发版
+
+- 数据库和官网分别以各自最近一次正式发布为基线。常规发布只将末位加一，修复、性能优化和向后兼容的小功能都遵循此规则。每版聚焦一个可独立测试、可回退的主题。
+- 数据库从 v0.3.0 依次规划 v0.3.1、v0.3.2、v0.3.3。末位按整数递增，v0.3.9 之后为 v0.3.10。官网从 v0.4.6 开始，下次发布为 v0.4.7。两者无需同步升号。
+- 日常提交、失败构建和内部预览不占用正式版号。未公开的候选修复后仍使用本次目标号。已公开的版本、标签和附件不得覆盖或复用，修订顺延一号。
+- P0、P1、P2 只表示优先级。完成一个阶段、增加模块或提高发布频率，均不自动升次版本或主版本。只有明确批准的重大里程碑或不兼容升级才调整上级版本，逐级递增并附兼容性、迁移及回退说明。
+- 发布前核对上一正式版、目标号、变更记录、标签和制品。官网仅在维护窗口独立发版。示例序列不代表已发行版本。
+
+Each product increments its own patch number for routine releases, including small compatible features. Internal builds do not consume public versions. Minor and major changes require an explicit milestone decision and migration review.
 
 ## 一、开发期默认安排
 
@@ -34,7 +44,7 @@ This window pairs database v0.3.0 with website v0.4.6. Publish only verified sta
 - 数据库维护者提供正式发布记录、版本标签、不可变提交、平台、文件大小、SHA-256、签名状态、依赖清单、升级风险及验证记录。官网维护者按证据同步并验收。由同一人维护时仍分两次核对。
 - 发行事实以 GitHub 正式 Release、标签和该提交的 Cargo.toml、CLI 实际行为为准。数据库 main 负责最新开发和社区治理。标签负责对应发行版的构建与版本说明。两者不要求内容完全一致。
 - 官网维护独立版本。package.json 与 src/release.json 的 websiteVersion 一致。数据库版本和提交独立固定。labVersion 和 labCommit 仅在实验本身改变时更新。每份性能记录标注自己的标签、提交和运行条件。
-- 产品定位统一为“面向智能体与地理应用的时空数据库”。以实际能力和限制介绍产品。保留必要的构建、兼容性、依赖和许可事实。公开区分单机 CLI、浏览器模拟、WASM 实验、规划能力和真实服务。
+- 产品定位统一为“面向时空智能体的数据库”，英文为“A database for spatiotemporal agents”。以实际能力和限制介绍产品。保留必要的构建、兼容性、依赖和许可事实。公开区分单机 CLI、浏览器模拟、WASM 实验、规划能力和真实服务。
 
 ## 四、集中维护流程
 

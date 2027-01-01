@@ -18,7 +18,7 @@ const products=[
  ['Connect',0,t('校验站点与观测 CSV、流域 GeoJSON 和 GeoTIFF，按批次导入。','Validate and import CSV, GeoJSON and GeoTIFF batches.'),notes+'docs/P0_PREVIEW.md'],
  ['Catalog',0,t('按数据版本、范围和时次查看资产。','Inspect assets by version, extent and time.'),notes+'docs/P0_PREVIEW.md'],
  ...['Compute','Events','Cube','Exchange','Routing','Scene'].map((label,i)=>[label,2,t(['空间计算 · 汇总流域内站点的降雨量','时空事件订阅 · 雨量越过阈值时通知订阅者','多时相遥感 · 按日期比较同一区域的影像','快照数据交换 · 在两个工作区间传递固定版本','路网分析 · 评估救援站点到受灾区域的路径','三维场景 · 联动地形、时间与监测站点'][i],['Aggregate station rainfall by watershed.','Notify subscribers when rain crosses a threshold.','Compare imagery of the same region across dates.','Transfer a fixed snapshot between workspaces.','Plan routes from emergency stations to affected areas.','Review terrain, time and stations in a 3D scene.'][i]),notes+'docs/MIDDLEWARE_OPTIONS.md'] as const),
- ['Studio',2,t('沿时间轴检查地图和证据表，重现地块边界变化。','Review maps and evidence along a timeline and replay parcel boundary changes.'),'roadmap'],
+ ['Studio',0,t('在本地浏览数据集，执行参数化查询并核验回执。','Browse datasets, run parameterized queries and verify receipts.'),'downloads'],
  ['MCP',2,t('为智能体提供受限的只读查询和回执读取。','Expose scoped, read-only queries and receipt retrieval to agents.'),'agents'],
  ['Maps',0,t('本地叠加矢量和栅格，输出 PNG、GeoJSON，点查像元。网络服务仍在规划。','Overlay local vectors and rasters, export PNG and GeoJSON, and sample pixels. Network serving is planned.'),notes+'docs/MAP_SERVICE.md']
 ] as const
@@ -29,6 +29,7 @@ const compare=[
  ['EonLociDB',root+'architecture/',t('单机 CLI','Local CLI'),t('支持本地时空查询与回执核验，限可信单用户实验。','Local spatiotemporal queries with verifiable receipts for trusted single-user experiments.')]
 ]
 const history=[
+ ['v0.4.7',t('统一提供 EonLociDB v0.3.4 与 EonLoci Studio v0.1.3 的下载、校验和操作文档。','Downloads, checksums and guides for EonLociDB v0.3.4 and EonLoci Studio v0.1.3.'),website+'/commits/main/'],
  ['v0.4.6',t('同步数据库 v0.3.0，提供 MSI、ZIP、校验文件与多指标操作指南。','Database v0.3.0 with MSI, ZIP, checksums and a time series guide.'),website+'/commits/main/'],
  ['v0.4.5',t('同步 v0.1.2 与容量测试，新增版本化文档、工作台、样例、中间件与供应链。','Updated v0.1.2 capacity tests, versioned docs, workbench, samples, middleware and supply chain.'),website+'/commits/main/'],
  ['v0.4.4',t('新增正式版技术手册、地图输出、查询计划对照和可复核测量。','Added release guides, rendered maps, plan comparisons and reproducible measurements.'),website+'/commit/b2ae031'],

@@ -23,7 +23,7 @@ const docs=[
  [notes+'docs/DATA_AND_API.md',t('数据与接口草案','Draft data and API contracts'),t('设计文档，接口尚未发布','Design notes for future interfaces')]
 ]
 const layers=[
- [t('调用端','Clients'),'CLI · MCP · Studio',t('CLI 已能运行样例。规划中的 MCP 和桌面端将复用查询入口。','The CLI runs the demo. Future MCP and desktop clients will share the query entry point.')],
+ [t('调用端','Clients'),'CLI · MCP · Studio',t('CLI 和 Studio 共用本地查询接口。MCP 仍在规划中。','CLI and Studio share local query operations. MCP is planned.')],
  [t('应用服务','Application services'),t('身份与查询计划','Identity and query planning'),t('绑定身份、数据版本、允许字段与结果上限，生成受限查询。','Bind identity, version, permitted fields and result limits to a scoped query.')],
  [t('Rust 内核','Rust engine'),t('事务与执行器','Transactions and execution'),t('在一致快照中按空间与时间筛选，再对授权结果做可选的语义排序。','Apply spatial and temporal predicates on one snapshot. Optionally rank permitted results by similarity.')],
  [t('存储层','Storage'),t('数据文件与索引','Files and indexes'),t('管理数据页、索引和恢复日志，保留观测 ID 与来源版本。','Manage pages, indexes and recovery logs. Preserve observation IDs and source versions.')]

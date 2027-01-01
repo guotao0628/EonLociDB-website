@@ -6,11 +6,11 @@
     "component": {
       "type": "application",
       "name": "EonLociDB CLI",
-      "version": "0.3.0",
+      "version": "0.3.4",
       "externalReferences": [
         {
           "type": "vcs",
-          "url": "https://github.com/guotao0628/EonLociDB/tree/8c5f069180f516f4f8b53e0fe45151d0b55dc41a"
+          "url": "https://github.com/guotao0628/EonLociDB/tree/50520e23c7b18e26fa85be38b4683dd6d7cdf8db"
         }
       ]
     }
@@ -184,8 +184,8 @@
     {
       "type": "library",
       "name": "eonloci-catalog",
-      "version": "0.3.0",
-      "purl": "pkg:cargo/eonloci-catalog@0.3.0",
+      "version": "0.3.4",
+      "purl": "pkg:cargo/eonloci-catalog@0.3.4",
       "licenses": [
         {
           "expression": "Apache-2.0"
@@ -195,8 +195,8 @@
     {
       "type": "library",
       "name": "eonloci-cli",
-      "version": "0.3.0",
-      "purl": "pkg:cargo/eonloci-cli@0.3.0",
+      "version": "0.3.4",
+      "purl": "pkg:cargo/eonloci-cli@0.3.4",
       "licenses": [
         {
           "expression": "Apache-2.0"
@@ -206,8 +206,8 @@
     {
       "type": "library",
       "name": "eonloci-connect",
-      "version": "0.3.0",
-      "purl": "pkg:cargo/eonloci-connect@0.3.0",
+      "version": "0.3.4",
+      "purl": "pkg:cargo/eonloci-connect@0.3.4",
       "licenses": [
         {
           "expression": "Apache-2.0"
@@ -217,8 +217,8 @@
     {
       "type": "library",
       "name": "eonloci-core",
-      "version": "0.3.0",
-      "purl": "pkg:cargo/eonloci-core@0.3.0",
+      "version": "0.3.4",
+      "purl": "pkg:cargo/eonloci-core@0.3.4",
       "licenses": [
         {
           "expression": "Apache-2.0"
@@ -228,8 +228,8 @@
     {
       "type": "library",
       "name": "eonloci-domain",
-      "version": "0.3.0",
-      "purl": "pkg:cargo/eonloci-domain@0.3.0",
+      "version": "0.3.4",
+      "purl": "pkg:cargo/eonloci-domain@0.3.4",
       "licenses": [
         {
           "expression": "Apache-2.0"
@@ -239,8 +239,8 @@
     {
       "type": "library",
       "name": "eonloci-engine",
-      "version": "0.3.0",
-      "purl": "pkg:cargo/eonloci-engine@0.3.0",
+      "version": "0.3.4",
+      "purl": "pkg:cargo/eonloci-engine@0.3.4",
       "licenses": [
         {
           "expression": "Apache-2.0"
@@ -250,8 +250,8 @@
     {
       "type": "library",
       "name": "eonloci-maps",
-      "version": "0.3.0",
-      "purl": "pkg:cargo/eonloci-maps@0.3.0",
+      "version": "0.3.4",
+      "purl": "pkg:cargo/eonloci-maps@0.3.4",
       "licenses": [
         {
           "expression": "Apache-2.0"

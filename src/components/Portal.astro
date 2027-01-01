@@ -1,4 +1,5 @@
 ---
+import DesktopRelease from './DesktopRelease.astro'
 import Studio from './Studio.vue'
 import {catalog,modules,samples,records} from '../portal'
 import {posts} from '../resources'
@@ -11,7 +12,7 @@ const base=import.meta.env.BASE_URL,root=base+(en?'en/':'')
 const pages=catalog(en)
 const mod=modules.find(([name])=>slug==='module-'+name.toLowerCase())
 const ready=mod&&modules.indexOf(mod)<3
-const version=slug==='docs-030'?'0.3.0':slug==='docs-010'?'0.1.0':slug==='docs-011'?'0.1.1':'0.1.2'
+const version=slug==='docs-034'?'0.3.4':slug==='docs-030'?'0.3.0':slug==='docs-010'?'0.1.0':slug==='docs-011'?'0.1.1':'0.1.2'
 const tag=db+'/blob/v'+version+'/'
 const post=posts(en).find(([id])=>slug==='post-'+id)
 const csv=(i:number)=>'data:text/csv;charset=utf-8,'+encodeURIComponent('id,x,y,hour,'+samples[i][3]+'\n'+records(i).map(r=>[r.id,r.x,r.y,r.h,r.value].join(',')).join('\n')+'\n')
@@ -27,13 +28,19 @@ const experiments=[
 const topics=[t('内核','Kernel'),t('空间索引','Indexes'),t('智能体','Agents')]
 ---
 <div class="portal">
+{['downloads','release','docs','family','workbench','docs-034'].includes(slug)&&<DesktopRelease slug={slug} en={en}/>}
+{['docs-034','sdk','versions','docs'].includes(slug)&&<article>
+<h2>EonLociDB v0.3.4 · {t('本地 SDK 与排序回执','Local SDK and ordered receipts')}</h2>
+<p>{t('directory 查看字段和观测时间。sql-file 执行参数化查询。export-receipt 按原版本和选列导出 JSONL。交互排序上限为 10,000 行。','Use directory to inspect fields and time ranges, sql-file to run parameterized queries and export-receipt to write matching rows to JSONL. Interactive sorts support up to 10,000 rows.')}</p>
+<a href={db+'/blob/v0.3.4/docs/STUDIO.md'}>{t('SDK 与跨仓库测试','SDK and joint tests')} ↗</a>
+</article>}
 {['docs-030','docs','sdk','cases','versions'].includes(slug)&&<article>
 <h2>{t('多指标时空序列','Local time series')} · v0.3.0</h2>
 <p>{t('在一个库中按区域和时间桶统计气温、流量和降雨。只读会话可限制数据集和候选行数。使用增量快照恢复到已保存的发布点。','Group temperature, flow and rainfall by region and time bucket. Scope read sessions to a dataset and row budget. Restore a saved point from incremental snapshots.')}</p>
 <p>{t('在解压目录运行，使用新的样例库。两小时气温均值分别为 12.25 和 −2 °C。','Run in the extracted folder with a new database. The two hourly means are 12.25 and −2 °C.')}</p>
 <pre tabindex="0">{'./eonloci-cli --db demo init\n./eonloci-cli --db demo series append fixtures/series/rows.jsonl\n./eonloci-cli --db demo series ask temperature fixtures/series/query.json'}</pre>
 <a href={db+'/blob/v0.3.0/docs/SERIES.md'}>{t('查询、回放与恢复指南','Query and recovery guide')} ↗</a></article>}
-{(slug==='versions'||slug.startsWith('docs-')||slug==='docs')&&<div class="actions">{['0.1.0','0.1.1','0.1.2','0.3.0'].map(v=><a aria-current={slug==='docs-'+v.replaceAll('.','')?'page':undefined} href={root+'docs-'+v.replaceAll('.','')+'/'}>CLI v{v} {v===release.databaseVersion?t('当前','Current'):t('历史','Archive')}</a>)}</div>}
+{(slug==='versions'||slug.startsWith('docs-')||slug==='docs')&&<div class="actions">{['0.1.0','0.1.1','0.1.2','0.3.0','0.3.4'].map(v=><a aria-current={slug==='docs-'+v.replaceAll('.','')?'page':undefined} href={root+'docs-'+v.replaceAll('.','')+'/'}>CLI v{v} {v===release.databaseVersion?t('当前','Current'):t('历史','Archive')}</a>)}</div>}
 {slug.startsWith('docs-')&&<>
 {version==='0.1.2'&&<article><h2>{t('目录更新和顺序读取','Directory updates and sequential reads')}</h2><p>{t('当目录布局稳定且增量更小时，发布和切换可只编码目录区。核对 encoded_pages、dirty_pages 和 wal_bytes。EONLOCI_BUFFER_PAGES 支持 1–4096，默认 32。顺序预读最多 8 页。','Publication and switching can encode only the directory when its layout is stable and the delta is smaller. Check encoded_pages, dirty_pages and wal_bytes. EONLOCI_BUFFER_PAGES accepts 1–4096 with a default of 32. Read-ahead is capped at eight pages.')}</p></article>}
 <h2>{version==='0.1.0'?t('首次稳定发布','First stable release'):t('变化页与缓存','Changed pages and cache')}</h2>

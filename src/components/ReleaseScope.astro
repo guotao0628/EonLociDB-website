@@ -30,7 +30,7 @@ const recovery=[
 <div class="label">EonLociDB · v{release.databaseVersion} / CLI</div>
 <h2>{t('单机正式版能做什么','What the local release supports')}</h2>
 <div class="features">{groups.map(([name,text])=><article><h3>{name}</h3><p>{text}</p></article>)}</div>
-<p>{t('规划中 · 多用户并发、向量检索、MCP 和桌面工作台。','Planned · Multi-user concurrency, vector retrieval, MCP and the desktop workbench.')}</p>
+<p>{t('规划中 · 多用户并发、向量检索、MCP 和远程连接。','Planned · Multi-user concurrency, vector retrieval, MCP and remote connections.')}</p>
 {slug!=='release'&&<a href={root+'release/#limits'}>{t('查看使用限制','Review limits')} →</a>}
 </section>}
 {slug==='release'&&<>

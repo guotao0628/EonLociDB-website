@@ -1,0 +1,39 @@
+---
+import release from '../release.json'
+const {en,slug}=Astro.props as {en:boolean,slug:string}
+const t=(zh:string,eng:string)=>en?eng:zh
+const studio=release.studio
+const engine='v'+release.databaseVersion
+const url='https://github.com/guotao0628/EonLoci-Studio'
+const download=['downloads','release'].includes(slug)
+const root=import.meta.env.BASE_URL+(en?'en/':'')
+---
+{download&&<div class="actions"><a href="#desktop">EonLoci Studio v{studio.version} ↓</a><a href="#database-cli">EonLociDB CLI v{release.databaseVersion} ↓</a></div>}
+<section class="desktop" id="desktop">
+ <div class="label">WINDOWS x64 · GPUI · APACHE-2.0</div>
+ <h2>EonLoci Studio <span>v{studio.version}</span></h2>
+ <p>{t('Studio 内置 EonLociDB '+engine+' 和 EonLoci Maps，可独立安装。需要脚本或自动化时，再下载数据库命令行工具。','Browse observations in a desktop workspace. Studio includes EonLociDB '+engine+' and EonLoci Maps. Install the separate CLI for scripts and automation.')}</p>
+ <p>{t('新建库 → 导入样例 → 查询样例 → 核验回执。应看到 B、C 两站。切换到 CLI 前请先关闭同库连接。','Create → Import demo → Run demo → Verify. Expect stations B and C. Close the connection before opening the same database in the CLI.')}</p>
+ {download&&<>
+ <p>{t('两种安装方式均未签名，仅用于可信本机的可重建数据。请先核对文件名、大小和 SHA-256。','Both packages are unsigned. Use reproducible data on a trusted local machine. Check the filename, size and SHA-256 first.')}</p>
+ <div class="choices">
+ {studio.packages.slice().reverse().map(p=><article>
+ <a href={p.url}>{p.name.endsWith('.msi')?t('下载安装包 MSI','Download MSI'):t('下载便携版 ZIP','Download portable ZIP')} ↓</a>
+ <small>{p.name} · {p.size.toLocaleString('en-US')} B</small>
+ <code>SHA-256 {p.sha256}</code></article>)}
+ </div>
+ </>}
+ <div class="actions">
+ {download?<a href={studio.packages[0].checksums}>SHA-256 ↓</a>:<a class="primary" href={root+'downloads/#desktop'}>{t('下载 Studio','Download Studio')} →</a>}
+ <a href={url+'/blob/v'+studio.version+'/docs/STUDIO.md'}>{t('桌面手册','Desktop guide')} ↗</a>
+ <a href={url}>GitHub ↗</a>
+ <a href={url+'/releases/tag/v'+studio.version}>{t('发行说明','Release notes')} ↗</a>
+ </div>
+</section>
+<style>
+.desktop{margin-block:2rem;padding:clamp(1rem,3vw,2rem);border:1px solid #35958e66;border-radius:18px;background:linear-gradient(120deg,#26aa970f,transparent);scroll-margin-top:6rem}
+.desktop h2{margin-block:.65rem}.desktop span{font-size:.62em;white-space:nowrap}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.choices article{min-width:0;border-top:2px solid #309e8e;padding-block:1rem}
+.choices a{font-weight:700}.choices small,.choices code{display:block;margin-top:.6rem;white-space:normal;overflow-wrap:anywhere;font-size:.82rem;line-height:1.6}
+</style>
