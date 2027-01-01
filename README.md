@@ -4,7 +4,7 @@ EonLociDB 是面向时空智能体的数据库。单机 CLI 支持导入观测�
 
 EonLociDB is a database for spatiotemporal agents. The local CLI imports observations, filters by place and time, verifies results and restores backups.
 
-**官网 / Website v0.4.7 · 数据库 / Database v0.3.4 · EonLoci Studio v0.1.3**
+**官网 / Website v0.4.8 · 数据库 / Database v0.3.4 · EonLoci Studio v0.1.3**
 
 [中文官网](https://guotao0628.github.io/EonLociDB-website/) · [English](https://guotao0628.github.io/EonLociDB-website/en/) · [Windows x64](https://guotao0628.github.io/EonLociDB-website/downloads/) · [Release notes](https://github.com/guotao0628/EonLociDB/releases/tag/v0.3.4) · [Apache-2.0](LICENSE) · [数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [品牌 / Brand](BRAND.md)
 

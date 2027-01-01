@@ -1,0 +1,48 @@
+---
+import {sources,lines} from '../scale'
+const {en}=Astro.props as {en:boolean}
+const t=(zh:string,eng:string)=>en?eng:zh
+const fmt=(n:number)=>n.toLocaleString('en-US')
+const phases=[
+ [t('单机产品化','Production on one node'),t('35 万～60 万','350,000–600,000'),t('先完善事务隔离、SQL、索引与备份。验证离线运行、崩溃恢复和版本回退，保留无需外部协调服务的嵌入式模式。','Build out transaction isolation, SQL, indexes and backups. Test offline use, crash recovery and rollback. Embedded mode must work without an external coordinator.')],
+ [t('集群原型','Cluster prototype'),t('约 80 万','About 800,000'),t('在至少三个节点上验证分片、复制、选主和迁移。模拟断网与节点故障，核对已确认的写入，检查跨分片事务是否原子提交。','Test sharding, replication, elections and migration on at least three nodes. Interrupt connections and stop nodes to verify acknowledged writes and atomic commits across shards.')],
+ [t('分布式产品化','Production clusters'),t('150 万～300 万','1.5–3 million'),t('验证并行查询、弹性扩缩容、滚动升级与灾难恢复。对照同一快照的单机结果，记录长时间运行的尾延迟和故障恢复时间。','Test parallel queries, scaling, rolling upgrades and disaster recovery. Compare results with a single node on the same snapshot. Measure tail latency and recovery time under sustained load.')]
+]
+---
+<section id="scale" class="scale">
+ <div class="label">{t('实测 · 源码快照','MEASURED · SOURCE SNAPSHOT')}</div>
+ <h2>{lines} {t('行代码','lines of code')}</h2>
+ <div class="counts">
+ {sources.map(s=><div>
+   <a href={'https://github.com/guotao0628/'+s.repo+'/tree/'+s.commit}>{s.name} · {s.commit.slice(0,7)} ↗</a>
+   <strong>{fmt(s.rust+s.ps)}</strong>
+   <small>Rust {fmt(s.rust)} + PowerShell {fmt(s.ps)}</small>
+ </div>)}
+ </div>
+ <p>{t('按上方两个提交统计受 Git 跟踪的 .rs 与 .ps1 文件物理行数，含测试、示例、注释和空行，排除依赖、构建产物、文档及官网。数据库 v0.3.4 与 Studio v0.1.3 的发行标签合计 11,086 行，之后 Studio 的版本校验脚本净增 12 行。','Physical lines in tracked .rs and .ps1 files at the two commits above include tests, examples, comments and blank lines. Dependencies, build output, documentation and this website are excluded. The v0.3.4 database and v0.1.3 Studio tags total 11,086 lines. Studio version checks subsequently added 12 net lines.')}</p>
+</section>
+<section id="distributed" class="scale">
+ <div class="label">{t('规划 · 部署架构','PLANNED · DEPLOYMENT')}</div>
+ <h2>{t('从本地数据库到分布式集群','From local databases to distributed clusters')}</h2>
+ <p>{t('当前版本只支持本地独占连接。分布式部署是长期目标。两种模式将共用内核、数据目录、事务和查询回执。Studio 将通过同一套 SDK 管理本地库与集群。','The current release supports exclusive local connections only. Distributed deployment is a long-term goal. Both modes will share a kernel, catalog, transaction semantics and query receipts. Studio will use one SDK for local databases and clusters.')}</p>
+ <p>{t('面向时空智能体，计划在同一授权范围和快照下关联关系表、空间要素、时序与轨迹、向量、遥感影像和多维数组。跨分片查询需要标明数据来源和缺失范围。','Spatiotemporal agents will query relational tables, spatial features, time series, trajectories, vectors, imagery and multidimensional arrays under one snapshot and permission scope. Cross-shard queries must report provenance and gaps in coverage.')}</p>
+ <p class="caveat">{t('以下为两个软件仓库的累计行数估算，包含测试和工程脚本。各阶段不相加。规模估算用于资源规划，不能据此计算完成率或判断能否上线。','These cumulative estimates cover both products, tests and engineering scripts. Do not add stages together. The estimates inform staffing and budgeting. They do not measure progress or release readiness.')}</p>
+ <ol>{phases.map(([name,size,detail],i)=><li>
+  <div class="phase"><h3>0{i+1} · {name}</h3><b>{size} {t('行','lines')}</b></div>
+  <p>{detail}</p>
+ </li>)}</ol>
+ <p>{t('单机和分布式的规划基线分别约为 50 万行和 200 万行。实际交付取决于正确性、性能与恢复演练。多租户、跨地域容灾和托管服务将另行评估。','Planning baselines are about 500,000 lines for standalone use and 2 million for distributed deployment. Delivery depends on correctness, performance and recovery drills. Multi-tenancy, cross-region recovery and managed hosting require separate assessment.')}</p>
+ <h2>{t('功能优先级','Feature priorities')}</h2>
+</section>
+<style>
+.scale{scroll-margin-top:6rem;margin-block:2rem}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.counts div{padding:1rem 1.25rem;background:#122630;border-radius:.75rem}
+.counts strong{display:block;font-size:1.75rem;font-variant-numeric:tabular-nums}
+.counts small{color:var(--muted)}
+.scale ol{list-style:none;padding:0}
+.scale li{border-top:1px solid var(--line);padding:1rem 0}
+.phase{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+.phase h3{margin:0}.phase b{color:var(--mint)}
+.caveat{padding-left:1rem;border-left:3px solid var(--mint)}
+</style>

@@ -6,7 +6,7 @@ export function feed(en:boolean):APIRoute{
  return ({site})=>{
   const root=new URL(import.meta.env.BASE_URL+(en?'en/':''),site).href
   const items=[
-   ['changelog/#v'+release.websiteVersion.replaceAll('.',''),'EonLociDB website v'+release.websiteVersion,en?'Verified downloads and release notes for v'+release.databaseVersion:'更新 v'+release.databaseVersion+' 的下载与发行说明。'],
+   ['changelog/#v'+release.websiteVersion.replaceAll('.',''),'EonLociDB website v'+release.websiteVersion,en?'Source counts and the roadmap for standalone and distributed deployments.':'新增代码量统计、单机与分布式部署路线图。'],
    ...posts(en).map(([id,title,a,b])=>['post-'+id+'/',title,a+' '+b]),
    ['release/','EonLociDB v'+release.databaseVersion,(en?'Verified source ':'验证基线 ')+release.databaseCommit]
   ]

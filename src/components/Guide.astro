@@ -1,4 +1,5 @@
 ---
+import Scale from './Scale.astro'
 import {db,website,status,phases} from '../site'
 import release from '../release.json'
 interface Props{en:boolean;slug:string}
@@ -40,8 +41,9 @@ const layers=[
 <h2>{t('用一次查询串起数据流','Trace one query')}</h2>
 <p>{t('流域边界 + 16:00 + 小时雨量 > 30 mm → 检查访问范围 → 筛选观测 → 返回 B、C 两站。单机版支持查询与回执复算，网络服务与智能体权限集成仍在规划。','Watershed + 16:00 + hourly rain above 30 mm → check scope → filter observations → return B and C. The local CLI supports queries and receipt replay. Network access and agent authorization are planned.')}</p>
 <div class="actions"><a href={db+'/blob/main/ARCHITECTURE.md'}>{t('架构设计','Architecture notes')} ↗</a><a href={db+'/blob/main/docs/TECHNICAL_ROADMAP.md'}>{t('内核技术路线','Engine design')} ↗</a></div></>}
+{slug==='roadmap'&&<Scale en={en}/>}
 {(slug==='roadmap'||slug==='release')&&<>
-<div class="milestones">{[t('离线 CLI 与模拟观测','Offline CLI and fixtures'),t('增量日志与数据块筛选','Incremental logging and block pruning'),t('MCP 与桌面核验','MCP and desktop review')].map((title,i)=><div><em>{status(en)[i===2?2:0]}</em><b>{title}</b></div>)}</div>
+<div class="milestones">{[t('离线 CLI 与模拟观测','Offline CLI and fixtures'),t('增量日志与数据块筛选','Incremental logging and block pruning'),t('MCP 与集群访问','MCP and cluster access')].map((title,i)=><div><em>{status(en)[i===2?2:0]}</em><b>{title}</b></div>)}</div>
 <p>{t('v0.1.2 在目录页数稳定时只编码目录区。大批次在导入时生成时空摘要，检查点分批写入。通过 EONLOCI_BUFFER_PAGES 配置 1 至 4096 个缓冲页，默认 32。用 --plan scan 对照查询摘要，用 doctor 检查完整活动页集。','v0.1.2 encodes eligible directory changes incrementally, builds block summaries during import and streams checkpoints. Set EONLOCI_BUFFER_PAGES to 1–4096 pages. The default is 32. Compare digests with --plan scan and check all active pages with doctor.')}</p>
 <p>{t('验证基线','Verified source')} · <a href={db+'/tree/'+ref}>v{release.databaseVersion} / {ref.slice(0,7)} ↗</a></p></>}
 {slug==='roadmap'&&<>
