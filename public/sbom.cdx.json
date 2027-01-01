@@ -6,11 +6,11 @@
     "component": {
       "type": "application",
       "name": "EonLociDB CLI",
-      "version": "0.1.2",
+      "version": "0.3.0",
       "externalReferences": [
         {
           "type": "vcs",
-          "url": "https://github.com/guotao0628/EonLociDB/tree/c49dc5a6200334fb76a9f1d9a2da71d1f40a5671"
+          "url": "https://github.com/guotao0628/EonLociDB/tree/8c5f069180f516f4f8b53e0fe45151d0b55dc41a"
         }
       ]
     }
@@ -184,8 +184,8 @@
     {
       "type": "library",
       "name": "eonloci-catalog",
-      "version": "0.1.2",
-      "purl": "pkg:cargo/eonloci-catalog@0.1.2",
+      "version": "0.3.0",
+      "purl": "pkg:cargo/eonloci-catalog@0.3.0",
       "licenses": [
         {
           "expression": "Apache-2.0"
@@ -195,8 +195,8 @@
     {
       "type": "library",
       "name": "eonloci-cli",
-      "version": "0.1.2",
-      "purl": "pkg:cargo/eonloci-cli@0.1.2",
+      "version": "0.3.0",
+      "purl": "pkg:cargo/eonloci-cli@0.3.0",
       "licenses": [
         {
           "expression": "Apache-2.0"
@@ -206,8 +206,8 @@
     {
       "type": "library",
       "name": "eonloci-connect",
-      "version": "0.1.2",
-      "purl": "pkg:cargo/eonloci-connect@0.1.2",
+      "version": "0.3.0",
+      "purl": "pkg:cargo/eonloci-connect@0.3.0",
       "licenses": [
         {
           "expression": "Apache-2.0"
@@ -217,8 +217,8 @@
     {
       "type": "library",
       "name": "eonloci-core",
-      "version": "0.1.2",
-      "purl": "pkg:cargo/eonloci-core@0.1.2",
+      "version": "0.3.0",
+      "purl": "pkg:cargo/eonloci-core@0.3.0",
       "licenses": [
         {
           "expression": "Apache-2.0"
@@ -228,8 +228,8 @@
     {
       "type": "library",
       "name": "eonloci-domain",
-      "version": "0.1.2",
-      "purl": "pkg:cargo/eonloci-domain@0.1.2",
+      "version": "0.3.0",
+      "purl": "pkg:cargo/eonloci-domain@0.3.0",
       "licenses": [
         {
           "expression": "Apache-2.0"
@@ -239,8 +239,8 @@
     {
       "type": "library",
       "name": "eonloci-engine",
-      "version": "0.1.2",
-      "purl": "pkg:cargo/eonloci-engine@0.1.2",
+      "version": "0.3.0",
+      "purl": "pkg:cargo/eonloci-engine@0.3.0",
       "licenses": [
         {
           "expression": "Apache-2.0"
@@ -250,11 +250,22 @@
     {
       "type": "library",
       "name": "eonloci-maps",
-      "version": "0.1.2",
-      "purl": "pkg:cargo/eonloci-maps@0.1.2",
+      "version": "0.3.0",
+      "purl": "pkg:cargo/eonloci-maps@0.3.0",
       "licenses": [
         {
           "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fastrand",
+      "version": "2.5.0",
+      "purl": "pkg:cargo/fastrand@2.5.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR MIT"
         }
       ]
     },
@@ -524,6 +535,17 @@
     },
     {
       "type": "library",
+      "name": "once_cell",
+      "version": "1.21.4",
+      "purl": "pkg:cargo/once_cell@1.21.4",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "png",
       "version": "0.17.16",
       "purl": "pkg:cargo/png@0.17.16",
@@ -711,6 +733,17 @@
     },
     {
       "type": "library",
+      "name": "tempfile",
+      "version": "3.27.0",
+      "purl": "pkg:cargo/tempfile@3.27.0",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "thiserror",
       "version": "2.0.27",
       "purl": "pkg:cargo/thiserror@2.0.27",
@@ -802,6 +835,17 @@
       "name": "windows-link",
       "version": "0.2.1",
       "purl": "pkg:cargo/windows-link@0.2.1",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "windows-sys",
+      "version": "0.61.2",
+      "purl": "pkg:cargo/windows-sys@0.61.2",
       "licenses": [
         {
           "expression": "MIT OR Apache-2.0"

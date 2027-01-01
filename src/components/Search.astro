@@ -7,7 +7,7 @@ const base=import.meta.env.BASE_URL
 <input id="term" name="q" type="search" autocomplete="off" placeholder={en?'Try rainfall or MCP':'试试「降雨」或 MCP'}/>
 <button class="primary">{en?'Search':'搜索'}</button>
 <label>{en?'Category':'分类'} <select id="category"><option value="">{en?'All':'全部'}</option>{['guides','lab','family','blog','more'].map((v,i)=><option value={v}>{en?['Guides','Experiments','Products','Blog','Other'][i]:['技术文档','实验','产品','博客','其他'][i]}</option>)}</select></label>
-<label>{en?'Version':'版本'} <select id="version"><option value="">{en?'All':'全部'}</option><option>0.1.2</option><option>0.1.1</option><option>0.1.0</option></select></label>
+<label>{en?'Version':'版本'} <select id="version"><option value="">{en?'All':'全部'}</option><option>0.3.0</option><option>0.1.2</option><option>0.1.1</option><option>0.1.0</option></select></label>
 </form>
 <p role="status" id="count"></p>
 <ul id="results"></ul>
@@ -42,7 +42,7 @@ if(form){
   const matches=data.filter(row=>{
    const key=row.url.split('/').at(-2)||''
    const kind=key.startsWith('module-')||key==='family'?'family':key.startsWith('post-')||key==='blog'?'blog':['samples','workbench','performance','teaching','maps','lab','query','benchmarks'].includes(key)?'lab':/^(docs|cli|sql|kernel|tutorial|storage|import|sdk|diagnostics|indexes|model|versions|plans|architecture|quickstart|api|release)/.test(key)?'guides':'more'
-   const versions=['benchmarks','versions','docs','changelog'].includes(key)?['0.1.0','0.1.1','0.1.2']:key==='performance'?['0.1.0','0.1.1','0.1.2']:[key==='docs-010'?'0.1.0':key==='docs-011'?'0.1.1':'0.1.2']
+   const versions=['versions','docs','changelog'].includes(key)?['0.1.0','0.1.1','0.1.2','0.3.0']:key==='benchmarks'?['0.1.0','0.1.1','0.1.2']:key==='performance'?['0.1.0','0.1.1','0.1.2']:[key==='docs-010'?'0.1.0':key==='docs-011'?'0.1.1':key==='docs-012'?'0.1.2':'0.3.0']
    return (!category.value||kind===category.value)&&(!version.value||versions.includes(version.value))&&words.every(w=>(row.title+' '+row.body).toLowerCase().includes(w))})
   const score=(r:Item)=>words.filter(w=>r.title.toLowerCase().includes(w)).length
   matches.sort((a,b)=>score(b)-score(a))

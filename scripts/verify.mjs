@@ -19,7 +19,7 @@ for(const lang of ['zh','en']){
 }
 const map=readFileSync('dist/sitemap.xml','utf8')
 assert(readFileSync('dist/robots.txt','utf8').includes('Sitemap: '+base+'sitemap.xml'))
-const paths=['','about/','scenarios/','release/','quickstart/','docs/','architecture/','license/','roadmap/','family/','query/','model/','agents/','ecosystem/','compare/','developers/','changelog/','faq/','search/','lab/','maps/','benchmarks/','api/','downloads/','blog/','community/','integrations/','subscribe/','kernel/','storage/','indexes/','plans/','sql/','cli/','import/','tutorial/','diagnostics/',...['versions','docs-010','docs-011','docs-012','workbench','samples','performance','sdk','cases','teaching','supply','module-connect','module-catalog','module-maps','module-compute','module-events','module-cube','module-exchange','module-routing','module-scene','post-filter','post-index','post-evidence'].map(x=>x+'/')]
+const paths=['','about/','scenarios/','release/','quickstart/','docs/','architecture/','license/','roadmap/','family/','query/','model/','agents/','ecosystem/','compare/','developers/','changelog/','faq/','search/','lab/','maps/','benchmarks/','api/','downloads/','blog/','community/','integrations/','subscribe/','kernel/','storage/','indexes/','plans/','sql/','cli/','import/','tutorial/','diagnostics/',...['versions','docs-010','docs-011','docs-012','docs-030','workbench','samples','performance','sdk','cases','teaching','supply','module-connect','module-catalog','module-maps','module-compute','module-events','module-cube','module-exchange','module-routing','module-scene','post-filter','post-index','post-evidence'].map(x=>x+'/')]
 assert.equal(map.split('<loc>').length-1,paths.length*2)
 for(const lang of ['','en/'])for(const part of paths){
  const html=readFileSync('dist/'+lang+part+'index.html','utf8')
@@ -61,14 +61,14 @@ for(const lang of ['','en/'])for(const part of paths){
   tokens.push('api/cli-0.1.2.json',...raw.records.map(r=>r.stats.operators[0].pages+' / '+r.stats.database_pages))
  }
  if(part==='api/')tokens.push('receipt_get','eonloci-cli example')
- if(part==='downloads/')tokens.push('source.zip','SHA256SUMS',release.packages[0].url,release.packages[0].sha256)
+ if(part==='downloads/')tokens.push('source.zip','SHA256SUMS',...release.packages.flatMap(p=>[p.url,p.sha256]))
  if(part==='community/')tokens.push('/discussions','case.yml')
  if(part==='agents/')tokens.push('observations_query','receipt_get')
  if(part==='docs/')tokens.push('/v1/query','/v1/datasets','/v1/receipts/')
  if(part==='query/')tokens.push('type="range"','B + C','<table')
  if(part==='family/')tokens.push('EonLoci Maps','EonLoci Studio','EonLoci MCP','EonLoci CLI')
  if(part==='search/')tokens.push('type="search"',(lang?'en':'zh')+'-search.json')
- if(part==='release/')tokens.push(release.packages[0].url,release.packages[0].sha256,'portable-check.ps1')
+ if(part==='release/')tokens.push(...release.packages.flatMap(p=>[p.url,p.sha256]),'portable-check.ps1')
  if(part==='license/')for(const repo of [db,db+'-website'])for(const name of ['LICENSE','NOTICE'])tokens.push(repo+'/blob/main/'+name)
  if(part==='quickstart/')tokens.push(release.databaseCommit,'cargo build','cargo test','cargo run','B 16:00 46 mm','C 16:00 32 mm')
  if(part==='architecture/')tokens.push('class="layers"', 'ARCHITECTURE.md')

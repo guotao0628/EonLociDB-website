@@ -16,15 +16,16 @@ const links=resources(en)
 const items=Object.entries(links)
 const source=db+'/blob/'+api.commit+'/'
 const labels=[t('源码快照','Source snapshot'),'Rust WASM',t('模拟观测','Station fixture'),t('复测脚本','Runner'),t('原始结果','Raw results'),t('接口元数据','API metadata'),t('容器构建配方','Build recipe'),t('Python 核验','Python check'),'Apache-2.0','NOTICE']
-const win=release.packages[0]
+const [win,msi]=release.packages
 const max=Math.max(...bench.samples)
 ---
 {['downloads','release','quickstart'].includes(slug)&&<section class="note">
 <h2>Windows x64 · v{release.databaseVersion}</h2>
-<p>{t('未签名便携包，仅在可信单机上使用可重建数据。核对摘要后解压，用 PowerShell 7 运行 portable-check.ps1。无需安装 Rust。Linux 仅验证了源码构建。','Unsigned portable CLI for reproducible data on a trusted machine. Verify the digest, extract and run portable-check.ps1 in PowerShell 7. No Rust installation is needed. Linux is source-tested only.')}</p>
-<div class="actions"><a class="primary" href={win.url}>{t('下载便携包','Portable ZIP')} ↓</a><a href={win.checksums}>SHA256SUMS.txt ↗</a><a href={db+'/releases/tag/v'+release.databaseVersion}>{t('发行说明','Release notes')} ↗</a><a href={db+'/archive/refs/tags/v'+release.databaseVersion+'.zip'}>{t('正式版源码 ZIP','Release source ZIP')} ↓</a><a href={db+'/tree/'+release.databaseCommit}>{t('版本源码','Source code')} ↗</a></div>
-<p>{win.size.toLocaleString('en-US')} B · SHA-256 · <code>{win.sha256}</code></p>
-<pre tabindex="0">Get-FileHash {win.name} -Algorithm SHA256</pre>
+<p>{t('安装包和便携包均未签名。MSI 安装到当前用户，开始菜单打开程序目录。ZIP 仅在可信单机上使用可重建数据。核对摘要后解压，用 PowerShell 7 运行 portable-check.ps1。无需安装 Rust。Linux 仅验证了源码构建。','Both packages are unsigned. MSI installs for the current user. Its Start menu shortcut opens the installation folder. Use the ZIP for reproducible data on a trusted machine. Verify the digest, extract and run portable-check.ps1 in PowerShell 7. No Rust installation is needed. Linux is source-tested only.')}</p>
+<div class="actions"><a class="primary" href={msi.url}>{t('下载安装包','Installer')} MSI ↓</a><a href={win.url}>{t('下载便携包','Portable ZIP')} ↓</a><a href={win.checksums}>SHA256SUMS.txt ↗</a><a href={db+'/releases/tag/v'+release.databaseVersion}>{t('发行说明','Release notes')} ↗</a><a href={db+'/archive/refs/tags/v'+release.databaseVersion+'.zip'}>{t('正式版源码 ZIP','Release source ZIP')} ↓</a><a href={db+'/tree/'+release.databaseCommit}>{t('版本源码','Source code')} ↗</a></div>
+<p>MSI · {msi.size.toLocaleString('en-US')} B · SHA-256 · <code>{msi.sha256}</code></p>
+<p>ZIP · {win.size.toLocaleString('en-US')} B · SHA-256 · <code>{win.sha256}</code></p>
+<pre tabindex="0">Get-FileHash {msi.name} -Algorithm SHA256{'\n'}Get-FileHash {win.name} -Algorithm SHA256</pre>
 <p>{t('核验后在解压目录自检，脚本将建库、导入模拟数据、出图并恢复备份。','After verification, run the self-test in the extracted folder to create a database, import fixtures, render a map and restore a backup.')}</p>
 <pre tabindex="0"><code>.\portable-check.ps1</code></pre>
 </section>}

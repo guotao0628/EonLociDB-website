@@ -14,7 +14,7 @@ Connect、Catalog、Maps 已提供本地导入、目录与地图功能。Compute
 
 Connect, Catalog and Maps run locally. Compute, Events, Cube, Exchange, Routing and Scene are planned. MCP, Studio and network services have not shipped.
 
-[正式版说明 / Release](https://github.com/guotao0628/EonLociDB/releases/tag/v0.1.2) · [开发清单 / Backlog](https://github.com/guotao0628/EonLociDB/blob/main/docs/BACKLOG.md)
+[正式版说明 / Release](https://github.com/guotao0628/EonLociDB/releases/tag/v0.3.0) · [开发清单 / Backlog](https://github.com/guotao0628/EonLociDB/blob/main/docs/BACKLOG.md)
 
 ## 官网维护 · Website maintenance
 

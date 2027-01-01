@@ -1,4 +1,5 @@
 ---
+import cliHelp from '../data/cli.json'
 import measured from '../data/measurements.json'
 import {guides,commands,errors} from '../manual'
 import {db} from '../site'
@@ -58,7 +59,7 @@ const blocks:Record<string,string[][]>={
 <pre tabindex="0">{ "$sql = '"+m.sql+"'\n$params = '"+m.params+"'\n& $cli sql $sql $params" }</pre>
 <ol>{JSON.parse(m.params).map((v:unknown,i:number)=><li><b>${i+1}</b> · {t(['数据集','版本','矩形范围','起始时刻','结束时刻','雨量下界','页长'][i],['Dataset','Version','Bounds','Start','End','Exclusive threshold','Page size'][i])} · <code>{JSON.stringify(v)}</code></li>)}</ol>
 <h2>{t('实测投影行','Measured projection')}</h2><pre tabindex="0">{JSON.stringify(m.sqlRows,null,2)}</pre></>}
-{slug==='cli'&&<><p>{t('命令前使用 --db DIR 或设置 EONLOCI_DB，默认 data/local。--role 默认为 admin，可选 publisher 或 reader，仅用于可信单机。大写参数替换为实际值，方括号表示可选项。','Prefix a command with --db DIR or set EONLOCI_DB. The default is data/local. Local --role defaults to admin, with publisher and reader also available for trusted use. Replace capitals with values. Brackets indicate optional arguments.')}</p>
+{slug==='cli'&&<><h2>CLI · v{release.databaseVersion}</h2><pre tabindex="0">{cliHelp.help}</pre><a href={db+'/blob/v'+release.databaseVersion+'/docs/SERIES.md'}>{t('多指标序列与恢复命令','Series and recovery commands')} ↗</a><p>{t('命令前使用 --db DIR 或设置 EONLOCI_DB，默认 data/local。--role 默认为 admin，可选 publisher 或 reader，仅用于可信单机。大写参数替换为实际值，方括号表示可选项。','Prefix a command with --db DIR or set EONLOCI_DB. The default is data/local. Local --role defaults to admin, with publisher and reader also available for trusted use. Replace capitals with values. Brackets indicate optional arguments.')}</p>
 {commands.map(([cmd,z,e,cz,ce])=><article id={cmd.split(' ')[0]}><h2><code>{cmd}</code></h2><p>{t(z,e)}</p><p><b>{t('排错','Troubleshooting')}</b> · {t(cz,ce)}</p></article>)}</>}
 {slug==='diagnostics'&&errors.map(([id,z,e])=><article id={id}><h2><code>{id}</code></h2><p>{t(z,e)}</p></article>)}
 {slug==='plans'&&<>

@@ -4,20 +4,17 @@ EonLociDB 是面向智能体与地理应用的时空数据库。单机 CLI 支�
 
 EonLociDB is a spatiotemporal database for AI agents and geospatial applications. The local CLI imports observations, filters by place and time, verifies results and restores backups.
 
-**官网 / Website v0.4.5 · 数据库 / Database v0.1.2 · 正式版 / Stable local CLI**
+**官网 / Website v0.4.6 · 数据库 / Database v0.3.0 · 正式版 / Stable local CLI**
 
-[中文官网](https://guotao0628.github.io/EonLociDB-website/) · [English](https://guotao0628.github.io/EonLociDB-website/en/) · [Windows x64](https://guotao0628.github.io/EonLociDB-website/downloads/) · [Release notes](https://github.com/guotao0628/EonLociDB/releases/tag/v0.1.2) · [Apache-2.0](LICENSE) · [数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [品牌 / Brand](BRAND.md)
+[中文官网](https://guotao0628.github.io/EonLociDB-website/) · [English](https://guotao0628.github.io/EonLociDB-website/en/) · [Windows x64](https://guotao0628.github.io/EonLociDB-website/downloads/) · [Release notes](https://github.com/guotao0628/EonLociDB/releases/tag/v0.3.0) · [Apache-2.0](LICENSE) · [数据库源码 / Database](https://github.com/guotao0628/EonLociDB) · [品牌 / Brand](BRAND.md)
 
-限可信单用户环境和可重建数据。Windows x64 便携包未签名，Linux 仅验证了源码构建。请勿用于生产、多用户托管或唯一数据副本。
+限可信单用户环境和可重建数据。Windows x64 MSI 和 ZIP 未签名，Linux 仅验证了源码构建。请勿用于生产、多用户托管或唯一数据副本。
 
-Use reproducible data in a trusted single-user environment. The Windows x64 ZIP is unsigned. Linux is source-tested only. Keep original data separately. Production and multi-user hosting are unsupported.
+Use reproducible data in a trusted single-user environment. The Windows x64 MSI and ZIP are unsigned. Linux is source-tested only. Keep original data separately. Production and multi-user hosting are unsupported.
 
 [技术手册](https://guotao0628.github.io/EonLociDB-website/docs/) · [Walkthrough](https://guotao0628.github.io/EonLociDB-website/en/tutorial/) · [CLI](https://guotao0628.github.io/EonLociDB-website/cli/) · [Benchmarks](https://guotao0628.github.io/EonLociDB-website/en/benchmarks/)
 
-**软件优先 · 官网冻结在 v0.4.5**
-当前集中开发 EonLociDB 数据库。下一正式版公开并通过核验后，再集中更新中英文官网及两份 README。详见[软件优先与官网维护规约](docs/RELEASE_POLICY.md)。
-
-**Database development takes priority.** Website v0.4.5 is frozen until the next stable database release is published and verified. See the [release policy](docs/RELEASE_POLICY.md).
+[正式版 MSI 与 ZIP / Stable downloads](https://github.com/guotao0628/EonLociDB/releases/tag/v0.3.0) · [多指标序列 / Time series](https://github.com/guotao0628/EonLociDB/blob/v0.3.0/docs/SERIES.md) · [发布规约 / Release policy](docs/RELEASE_POLICY.md)
 
 ## 网站导览 · Site directory
 
@@ -72,7 +69,7 @@ Run `pnpm check` and `pnpm build` before submitting changes. Keep Chinese and En
 
 ~~~powershell
 $Main = "../database"
-$Release = "../work/release-v0.1.2"
+$Release = "../work/release-v0.3.0"
 cargo build --release --locked -p eonloci-cli --manifest-path "$Release/Cargo.toml"
 if ($LASTEXITCODE) { throw "Release build failed" }
 python scripts/measure.py $Release
@@ -88,7 +85,7 @@ node scripts/check-content.mjs $Main
 
 | 入口 / Entry | 验证内容 / Scope |
 | --- | --- |
-| [单机 CLI / Local CLI](https://guotao0628.github.io/EonLociDB-website/quickstart/) | v0.1.2，便携包自检或从源码构建 / Portable self-test or source build |
+| [单机 CLI / Local CLI](https://guotao0628.github.io/EonLociDB-website/quickstart/) | v0.3.0，便携包自检或从源码构建 / Portable self-test or source build |
 | [浏览器实验 / WASM](https://guotao0628.github.io/EonLociDB-website/en/lab/) | v0.1.0-dev.1，7 条固定记录，内存筛选 / Seven fixed rows in memory |
 | [模拟查询 / Simulator](https://guotao0628.github.io/EonLociDB-website/query/) | 3 站 × 4 时刻，本地交互 / Three stations at four times in JavaScript |
 

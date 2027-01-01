@@ -4,9 +4,9 @@
 
 ## 当前决定 · Current release policy
 
-官网暂时冻结在 **v0.4.5**，对应数据库正式版 **v0.1.2**。集中开发 EonLociDB 数据库。下一次数据库正式版公开且核验通过后，再集中评估变化，一次性同步中英文官网和两份 README。未发布的开发进展留在数据库仓库。仅本规约第二节列明的紧急纠错可提前处理。
+本次维护窗口对应数据库 v0.3.0 与官网 v0.4.6。GitHub 仅发布核验通过的正式版 MSI、ZIP 和 SHA-256 校验文件。预览版只在内部测试。正式包发布后再统一更新中英文官网及两份 README。
 
-Website **v0.4.5** stays frozen on database release **v0.1.2**. Focus development on EonLociDB. After the next stable database release is public and verified, review the changes together and update both site languages and both READMEs in one maintenance window. Keep unreleased work in the database repository. Urgent corrections listed below may be handled earlier.
+This window pairs database v0.3.0 with website v0.4.6. Publish only verified stable packages and checksums. Keep preview packages internal. Update both site languages and both READMEs after release verification.
 
 两仓使用同一路径 `docs/RELEASE_POLICY.md`。规约变更时同步两份正文，并核对内容一致。此文件记录维护安排，不会自动创建发布任务。
 
@@ -50,7 +50,7 @@ Website **v0.4.5** stays frozen on database release **v0.1.2**. Focus developmen
 
 ~~~powershell
 $Main = "../database"
-$Tag = "v0.1.2"
+$Tag = "v0.3.0"
 $Release = "../work/release-$Tag"
 git -C $Main worktree add --detach (Join-Path (Get-Location) $Release) $Tag
 if ($LASTEXITCODE) { throw "Cannot create the release checkout" }

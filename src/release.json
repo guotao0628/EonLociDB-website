@@ -1,17 +1,26 @@
 {
-  "websiteVersion": "0.4.5",
-  "databaseVersion": "0.1.2",
-  "databaseCommit": "c49dc5a6200334fb76a9f1d9a2da71d1f40a5671",
+  "websiteVersion": "0.4.6",
+  "databaseVersion": "0.3.0",
+  "databaseCommit": "8c5f069180f516f4f8b53e0fe45151d0b55dc41a",
   "stage": "stable",
   "packages": [
     {
       "platform": "windows-x86_64",
       "signed": false,
-      "url": "https://github.com/guotao0628/EonLociDB/releases/download/v0.1.2/EonLociDB-v0.1.2-windows-x86_64.zip",
-      "size": 1442982,
-      "sha256": "cdbadb3b1f5035f61b12d2f5b8bc506a7ddb785552cadafb8108213e8bffa5a1",
-      "checksums": "https://github.com/guotao0628/EonLociDB/releases/download/v0.1.2/SHA256SUMS.txt",
-      "name": "EonLociDB-v0.1.2-windows-x86_64.zip"
+      "url": "https://github.com/guotao0628/EonLociDB/releases/download/v0.3.0/EonLociDB-v0.3.0-windows-x86_64.zip",
+      "size": 1804543,
+      "sha256": "0e60b4c9d2fff5ba9e082d741250d999d790f2d74af0be2972c01f84c60de1bc",
+      "checksums": "https://github.com/guotao0628/EonLociDB/releases/download/v0.3.0/EonLociDB-v0.3.0-windows-x86_64-SHA256SUMS.txt",
+      "name": "EonLociDB-v0.3.0-windows-x86_64.zip"
+    },
+    {
+      "platform": "windows-x86_64",
+      "signed": false,
+      "url": "https://github.com/guotao0628/EonLociDB/releases/download/v0.3.0/EonLociDB-v0.3.0-windows-x86_64.msi",
+      "size": 1896607,
+      "sha256": "e74d937167b28d2e9240b3c05074e9d722f3a0ec054f382ae633a707a031809d",
+      "checksums": "https://github.com/guotao0628/EonLociDB/releases/download/v0.3.0/EonLociDB-v0.3.0-windows-x86_64-SHA256SUMS.txt",
+      "name": "EonLociDB-v0.3.0-windows-x86_64.msi"
     }
   ],
   "labVersion": "0.1.0-dev.1",

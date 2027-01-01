@@ -1,5 +1,5 @@
 {
-  "commit": "c49dc5a6200334fb76a9f1d9a2da71d1f40a5671",
+  "commit": "8c5f069180f516f4f8b53e0fe45151d0b55dc41a",
   "query": {
     "schema": "eonloci.query.v1",
     "dataset_id": "00000000-0000-4000-8000-000000000001",
@@ -25,175 +25,175 @@
     },
     "limit": 100
   },
-  "sql": "SELECT station_id,rain_mm FROM observations WHERE dataset_id=$1 AND version_id=$2 AND bbox($3) AND observed_at >= $4 AND observed_at < $5 AND rain_mm > $6 ORDER BY observed_at,station_id,observation_id LIMIT $7",
+  "sql": "SELECT station_id,rain_mm FROM observations WHERE dataset_id=$1 AND version_id=$2 AND bbox($3) AND observed_at >= $4 AND period_end <= $5 AND rain_mm > $6 ORDER BY observed_at,station_id,observation_id LIMIT $7",
   "params": "[\"00000000-0000-4000-8000-000000000001\",\"00000000-0000-4000-8000-000000000002\",[110,30,110.1,30.1],\"2026-01-01T08:00:00Z\",\"2026-01-01T09:00:00Z\",30,100]",
   "rounds": [
     {
       "import": {
-        "ms": 51.968,
-        "peakBytes": 4702208
+        "ms": 26.145,
+        "peakBytes": 5165056
       },
       "publish": {
-        "ms": 105.124,
-        "peakBytes": 4349952,
+        "ms": 23.809,
+        "peakBytes": 5169152,
         "wal_bytes": 16396,
         "data_bytes_written": 24576
       },
       "query": {
-        "ms": 38.666,
-        "peakBytes": 4362240
+        "ms": 12.961,
+        "peakBytes": 5189632
       },
       "backup": {
-        "ms": 53.018,
-        "peakBytes": 4042752
+        "ms": 36.781,
+        "peakBytes": 5197824
       },
       "restore": {
-        "ms": 46.736,
-        "peakBytes": 4091904
+        "ms": 27.593,
+        "peakBytes": 5201920
       }
     },
     {
       "import": {
-        "ms": 60.28,
-        "peakBytes": 4718592
+        "ms": 16.69,
+        "peakBytes": 4943872
       },
       "publish": {
-        "ms": 34.06,
-        "peakBytes": 4366336,
+        "ms": 23.941,
+        "peakBytes": 4583424,
         "wal_bytes": 16396,
         "data_bytes_written": 24576
       },
       "query": {
-        "ms": 45.432,
-        "peakBytes": 4370432
+        "ms": 10.756,
+        "peakBytes": 4628480
       },
       "backup": {
-        "ms": 44.334,
-        "peakBytes": 4067328
+        "ms": 46.729,
+        "peakBytes": 4231168
       },
       "restore": {
-        "ms": 140.661,
-        "peakBytes": 4055040
-      }
-    },
-    {
-      "import": {
-        "ms": 45.381,
-        "peakBytes": 4714496
-      },
-      "publish": {
-        "ms": 55.642,
-        "peakBytes": 4349952,
-        "wal_bytes": 16396,
-        "data_bytes_written": 24576
-      },
-      "query": {
-        "ms": 29.505,
-        "peakBytes": 4370432
-      },
-      "backup": {
-        "ms": 39.306,
-        "peakBytes": 4050944
-      },
-      "restore": {
-        "ms": 55.225,
-        "peakBytes": 4005888
-      }
-    },
-    {
-      "import": {
-        "ms": 68.106,
-        "peakBytes": 4718592
-      },
-      "publish": {
-        "ms": 34.914,
-        "peakBytes": 4345856,
-        "wal_bytes": 16396,
-        "data_bytes_written": 24576
-      },
-      "query": {
-        "ms": 45.459,
-        "peakBytes": 4362240
-      },
-      "backup": {
-        "ms": 53.902,
-        "peakBytes": 4055040
-      },
-      "restore": {
-        "ms": 61.967,
+        "ms": 31.45,
         "peakBytes": 4063232
       }
     },
     {
       "import": {
-        "ms": 46.283,
-        "peakBytes": 4714496
+        "ms": 33.107,
+        "peakBytes": 4935680
       },
       "publish": {
-        "ms": 71.037,
-        "peakBytes": 4349952,
+        "ms": 20.234,
+        "peakBytes": 4583424,
         "wal_bytes": 16396,
         "data_bytes_written": 24576
       },
       "query": {
-        "ms": 32.865,
-        "peakBytes": 4374528
+        "ms": 13.333,
+        "peakBytes": 4628480
       },
       "backup": {
-        "ms": 70.491,
-        "peakBytes": 4001792
+        "ms": 35.232,
+        "peakBytes": 4218880
       },
       "restore": {
-        "ms": 56.087,
-        "peakBytes": 4046848
+        "ms": 22.899,
+        "peakBytes": 4079616
       }
     },
     {
       "import": {
-        "ms": 43.819,
-        "peakBytes": 4702208
+        "ms": 27.881,
+        "peakBytes": 4931584
       },
       "publish": {
-        "ms": 54.237,
-        "peakBytes": 4354048,
+        "ms": 25.335,
+        "peakBytes": 4583424,
         "wal_bytes": 16396,
         "data_bytes_written": 24576
       },
       "query": {
-        "ms": 44.49,
-        "peakBytes": 4370432
+        "ms": 10.446,
+        "peakBytes": 4640768
       },
       "backup": {
-        "ms": 62.845,
-        "peakBytes": 4055040
+        "ms": 30.038,
+        "peakBytes": 4222976
       },
       "restore": {
-        "ms": 43.326,
-        "peakBytes": 4075520
+        "ms": 24.369,
+        "peakBytes": 4071424
       }
     },
     {
       "import": {
-        "ms": 42.889,
-        "peakBytes": 4702208
+        "ms": 17.649,
+        "peakBytes": 4939776
       },
       "publish": {
-        "ms": 52.906,
-        "peakBytes": 4345856,
+        "ms": 17.951,
+        "peakBytes": 4583424,
         "wal_bytes": 16396,
         "data_bytes_written": 24576
       },
       "query": {
-        "ms": 30.607,
-        "peakBytes": 4366336
+        "ms": 10.922,
+        "peakBytes": 4636672
       },
       "backup": {
-        "ms": 39.928,
-        "peakBytes": 4091904
+        "ms": 29.054,
+        "peakBytes": 4276224
       },
       "restore": {
-        "ms": 51.09,
-        "peakBytes": 4005888
+        "ms": 21.853,
+        "peakBytes": 4079616
+      }
+    },
+    {
+      "import": {
+        "ms": 18.271,
+        "peakBytes": 4943872
+      },
+      "publish": {
+        "ms": 17.847,
+        "peakBytes": 4583424,
+        "wal_bytes": 16396,
+        "data_bytes_written": 24576
+      },
+      "query": {
+        "ms": 11.262,
+        "peakBytes": 4632576
+      },
+      "backup": {
+        "ms": 28.314,
+        "peakBytes": 4251648
+      },
+      "restore": {
+        "ms": 21.267,
+        "peakBytes": 4083712
+      }
+    },
+    {
+      "import": {
+        "ms": 23.081,
+        "peakBytes": 4943872
+      },
+      "publish": {
+        "ms": 20.621,
+        "peakBytes": 4579328,
+        "wal_bytes": 16396,
+        "data_bytes_written": 24576
+      },
+      "query": {
+        "ms": 10.942,
+        "peakBytes": 4632576
+      },
+      "backup": {
+        "ms": 31.907,
+        "peakBytes": 4239360
+      },
+      "restore": {
+        "ms": 25.255,
+        "peakBytes": 4067328
       }
     }
   ],
@@ -594,75 +594,116 @@
   ],
   "plans": {
     "scan": {
-      "access_us": 1,
+      "access_us": 7,
+      "before_output_us": 2716,
       "buffer_pages": 32,
       "cache_evictions": 0,
       "cache_hits": 7,
       "candidates": 7,
       "database_pages": 3,
+      "execution": {
+        "actual": "scan",
+        "block_rows": 256,
+        "blocks": 0,
+        "fallback": null,
+        "groups_skipped": 0,
+        "logical_pages": 7,
+        "metadata_us": 70,
+        "page_loads": 1,
+        "pagination": "first",
+        "planning_us": 0,
+        "query_us": 89,
+        "read_decode_other_us": 7,
+        "requested": "scan",
+        "row_buffer_bound": 100,
+        "selected_blocks": 0,
+        "summary_bytes": 0
+      },
       "input": 7,
       "loaded_rows": 7,
       "matched": 2,
-      "micros": 17,
+      "micros": 12,
+      "open_us": 639,
       "operators": [
         {
-          "micros": 1058,
+          "micros": 639,
           "name": "load_snapshot",
           "pages": 3
         },
         {
           "input": 7,
-          "micros": 1,
+          "micros": 7,
           "name": "access",
           "output": 7,
           "pages": 0
         },
         {
-          "micros": 1,
+          "micros": 0,
           "name": "predicate",
           "pages": 0,
           "rejected": 5
         },
         {
-          "micros": 15,
+          "micros": 5,
           "name": "order_limit",
           "output": 2,
           "pages": 0
         }
       ],
-      "order_us": 15,
+      "order_us": 5,
       "plan": "scan",
-      "predicate_us": 1,
+      "predicate_us": 0,
+      "receipt_us": 1874,
       "sequential_reads": 0,
       "zone_pruning": false,
       "digest": "eba701c3f705def58ae0770e56e34ca1c40792f771fec7003a52c073dba527d1"
     },
     "space": {
-      "access_us": 4,
+      "access_us": 7,
+      "before_output_us": 2678,
       "buffer_pages": 32,
       "cache_evictions": 0,
       "cache_hits": 11,
       "candidates": 7,
       "database_pages": 3,
+      "execution": {
+        "actual": "space",
+        "block_rows": 256,
+        "blocks": 0,
+        "fallback": null,
+        "groups_skipped": 0,
+        "logical_pages": 11,
+        "metadata_us": 154,
+        "page_loads": 1,
+        "pagination": "first",
+        "planning_us": 0,
+        "query_us": 207,
+        "read_decode_other_us": 32,
+        "requested": "space",
+        "row_buffer_bound": 100,
+        "selected_blocks": 0,
+        "summary_bytes": 0
+      },
       "input": 7,
       "loaded_rows": 7,
       "matched": 2,
-      "micros": 27,
+      "micros": 21,
+      "open_us": 1050,
       "operators": [
         {
-          "micros": 1036,
+          "micros": 1050,
           "name": "load_snapshot",
           "pages": 3
         },
         {
           "input": 7,
-          "micros": 4,
+          "micros": 7,
           "name": "access",
           "output": 7,
           "pages": 0
         },
         {
-          "micros": 9,
+          "micros": 0,
           "name": "predicate",
           "pages": 0,
           "rejected": 5
@@ -676,95 +717,138 @@
       ],
       "order_us": 14,
       "plan": "space",
-      "predicate_us": 9,
+      "predicate_us": 0,
+      "receipt_us": 1317,
       "sequential_reads": 0,
       "zone_pruning": false,
       "digest": "eba701c3f705def58ae0770e56e34ca1c40792f771fec7003a52c073dba527d1"
     },
     "time": {
-      "access_us": 8,
+      "access_us": 15,
+      "before_output_us": 2732,
       "buffer_pages": 32,
       "cache_evictions": 0,
       "cache_hits": 11,
       "candidates": 6,
       "database_pages": 3,
+      "execution": {
+        "actual": "time",
+        "block_rows": 256,
+        "blocks": 0,
+        "fallback": null,
+        "groups_skipped": 0,
+        "logical_pages": 11,
+        "metadata_us": 106,
+        "page_loads": 1,
+        "pagination": "first",
+        "planning_us": 0,
+        "query_us": 165,
+        "read_decode_other_us": 37,
+        "requested": "time",
+        "row_buffer_bound": 100,
+        "selected_blocks": 0,
+        "summary_bytes": 0
+      },
       "input": 7,
       "loaded_rows": 7,
       "matched": 2,
-      "micros": 29,
+      "micros": 22,
+      "open_us": 823,
       "operators": [
         {
-          "micros": 1294,
+          "micros": 823,
           "name": "load_snapshot",
           "pages": 3
         },
         {
           "input": 7,
-          "micros": 8,
+          "micros": 15,
           "name": "access",
           "output": 6,
           "pages": 0
         },
         {
-          "micros": 4,
+          "micros": 1,
           "name": "predicate",
           "pages": 0,
           "rejected": 4
         },
         {
-          "micros": 17,
+          "micros": 6,
           "name": "order_limit",
           "output": 2,
           "pages": 0
         }
       ],
-      "order_us": 17,
+      "order_us": 6,
       "plan": "time",
-      "predicate_us": 4,
+      "predicate_us": 1,
+      "receipt_us": 1631,
       "sequential_reads": 0,
       "zone_pruning": false,
       "digest": "eba701c3f705def58ae0770e56e34ca1c40792f771fec7003a52c073dba527d1"
     },
     "both": {
-      "access_us": 10,
+      "access_us": 16,
+      "before_output_us": 2363,
       "buffer_pages": 32,
       "cache_evictions": 0,
       "cache_hits": 11,
       "candidates": 6,
       "database_pages": 3,
+      "execution": {
+        "actual": "both",
+        "block_rows": 256,
+        "blocks": 0,
+        "fallback": null,
+        "groups_skipped": 0,
+        "logical_pages": 11,
+        "metadata_us": 105,
+        "page_loads": 1,
+        "pagination": "first",
+        "planning_us": 0,
+        "query_us": 162,
+        "read_decode_other_us": 34,
+        "requested": "both",
+        "row_buffer_bound": 100,
+        "selected_blocks": 0,
+        "summary_bytes": 0
+      },
       "input": 7,
       "loaded_rows": 7,
       "matched": 2,
-      "micros": 27,
+      "micros": 23,
+      "open_us": 722,
       "operators": [
         {
-          "micros": 1453,
+          "micros": 722,
           "name": "load_snapshot",
           "pages": 3
         },
         {
           "input": 7,
-          "micros": 10,
+          "micros": 16,
           "name": "access",
           "output": 6,
           "pages": 0
         },
         {
-          "micros": 3,
+          "micros": 1,
           "name": "predicate",
           "pages": 0,
           "rejected": 4
         },
         {
-          "micros": 14,
+          "micros": 6,
           "name": "order_limit",
           "output": 2,
           "pages": 0
         }
       ],
-      "order_us": 14,
+      "order_us": 6,
       "plan": "both",
-      "predicate_us": 3,
+      "predicate_us": 1,
+      "receipt_us": 1387,
       "sequential_reads": 0,
       "zone_pruning": false,
       "digest": "eba701c3f705def58ae0770e56e34ca1c40792f771fec7003a52c073dba527d1"

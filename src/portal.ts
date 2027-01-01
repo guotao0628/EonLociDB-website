@@ -22,7 +22,7 @@ export const catalog=(en:boolean)=>{
  const t=(z:string,e:string)=>en?e:z
  return Object.fromEntries([
  ['versions',t('版本化文档','Versioned docs'),t('按数据库版本阅读','Choose your database version'),t('查看版本差异、固定源码和迁移检查项。','Compare version changes, pinned sources and migration checks.')],
- ...['0.1.0','0.1.1','0.1.2'].map(v=>['docs-'+v.replaceAll('.',''),'CLI v'+v,t('单机操作指南','Local operations')+' · v'+v,t('按此版本固定查询、存储与恢复行为。','Use the matching query, storage and recovery behavior.')]),
+ ...['0.1.0','0.1.1','0.1.2','0.3.0'].map(v=>['docs-'+v.replaceAll('.',''),'CLI v'+v,t('单机操作指南','Local operations')+' · v'+v,t('按此版本固定查询、存储与恢复行为。','Use the matching query, storage and recovery behavior.')]),
  ['workbench',t('查询工作台','Workbench'),t('从条件到命中站点','Follow a query to its matches'),t('编辑本地 JSON 条件，对照候选行、结果和地图。使用合成网格，无需连接服务器。','Edit local JSON filters and compare candidates, results and the map on a synthetic grid. No server connection required.')],
  ['samples',t('样例数据','Samples'),t('五组时空数据','Five spatial datasets'),t('每组七行，采用同一模拟日的小时与本地平面坐标。每组包含边界点、缺测和另一时刻的记录。','Each seven-row fixture uses local grid coordinates and hours on a synthetic day. Each includes a boundary, a missing reading and a second time.')],
  ['performance',t('性能实验室','Performance lab'),t('比较同一查询的两次发行','Compare two CLI releases'),t('在相同规模、分布与时间窗下比较查询实测值。','Compare measured queries at the same scale, distribution and time window.')],

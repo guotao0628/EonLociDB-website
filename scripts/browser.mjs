@@ -41,7 +41,7 @@ async function cards(){
       line.setAttribute('stroke-width',i===12?'4':'1.6')
       svg.append(line)
     }
-  },{title,en,v:r.endsWith('docs-010/')?'v0.1.0':r.endsWith('docs-011/')?'v0.1.1':'v'+release.databaseVersion})
+  },{title,en,v:r.endsWith('docs-010/')?'v0.1.0':r.endsWith('docs-011/')?'v0.1.1':r.endsWith('docs-012/')?'v0.1.2':'v'+release.databaseVersion})
   await page.screenshot({path:file})
   assert(statSync(file).size<350000,file+' exceeds 350 kB')
  }

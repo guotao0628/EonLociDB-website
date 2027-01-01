@@ -6,6 +6,7 @@ const {slug,en}=Astro.props
 const t=(z:string,e:string)=>en?e:z
 const root=import.meta.env.BASE_URL+(en?'en/':'')
 const groups=[
+ [t('多指标序列','Time series'),t('按区域与时段汇总气温、流量和降雨，核验查询结果并比较两期栅格。','Aggregate temperature, flow and rain by area and time, verify results and compare two grids.')],
  [t('存储与恢复','Storage and recovery'),t('8 KiB 数据页、单写事务与 WAL 恢复，支持备份和恢复到新目录。','8 KiB pages, a single writer and WAL recovery. Back up and restore into a new directory.')],
  [t('时空查询','Spatiotemporal queries'),t('按数据版本、区域与时段筛选。可用时间、空间或组合计划，并以全扫描核对结果。','Filter by version, area and time. Check time, spatial and combined query plans against a full scan.')],
  [t('SQL 与回执','SQL and receipts'),t('支持规定字段和条件的参数化 SELECT 子集。普通 JSON 查询生成回执，可用 verify 重算摘要。','A limited parameterized SELECT supports defined fields and predicates. Standard JSON queries create receipts for digest replay with verify.')],
@@ -13,14 +14,14 @@ const groups=[
 ]
 const limits=[
  [t('可信单用户','Trusted single user'),t('只在可信单机使用可重建数据。保留原始输入。暂不支持生产托管、并发写入或网络数据库服务。','Use reproducible data on a trusted machine. Retain the originals. Production hosting, concurrent writers and network database services are unsupported.')],
- [t('容量与写入','Capacity and writes'),t('单个输入文件上限 64 MiB，事务页集上限 256 MiB。单条观测须放入一页。管理与写入需要额外内存。','Each input file is limited to 64 MiB and the transaction page set to 256 MiB. A single observation must fit on one page. Reserve extra memory for writes and administration.')],
+ [t('容量与写入','Capacity and writes'),t('原降雨批次单个输入文件上限 64 MiB，事务页集上限 256 MiB。单条观测须放入一页。管理与写入需要额外内存。','Each rainfall batch input file is limited to 64 MiB and the transaction page set to 256 MiB. A single observation must fit on one page. Reserve extra memory for writes and administration.')],
  [t('角色与访问','Roles and access'),t('--role 默认为 admin，可选择 publisher 或 reader。调用者能自行指定角色，不能据此认证身份或隔离用户。请用操作系统权限限制目录访问。','--role defaults to admin. The caller may select publisher or reader. These roles provide no authentication or user isolation. Restrict directory access through the OS.')],
  [t('翻页与导出','Pagination and export'),t('游标有效 15 分钟。CSV 仅导出当前页。只读查询不写回执，不能跨进程翻页。策略变更会使先前的回执失效。','Cursors expire after 15 minutes. CSV exports only the current page. Read-only queries create no receipts and cannot page across processes. Policy changes invalidate earlier receipts.')]
 ]
 const recovery=[
  t('停写并保留原始数据，用旧程序执行 backup，核对备份清单。','Stop writes, keep original inputs, run backup with the old CLI and check the manifest.'),
  t('用新版 restore 到新目录，运行 doctor、catalog，并用 verify 复核已有回执。确认无误后再切换 --db。','Use the new CLI to restore into a fresh directory. Run doctor and catalog, then verify a known receipt before switching --db.'),
- t('增量日志须由 v0.1.2 或兼容版本恢复。','Replay incremental logs with v0.1.2 or a compatible release.'),
+ t('增量日志须由 v0.3.0 或兼容版本恢复。','Replay incremental logs with v0.3.0 or a compatible release.'),
  t('发生校验错误时立即停写，保留故障目录与日志。不要用旧版写入升级后的库。','On integrity errors, stop writes and preserve the affected directory and logs. Never write to the upgraded database with an older CLI.'),
  t('回退前单独保存升级后的新数据。用旧程序把升级前备份恢复至另一空目录，再核对代表性查询。','Save any new data separately. To roll back, restore the pre-upgrade backup with the old CLI in another empty directory and compare representative queries.')
 ]
